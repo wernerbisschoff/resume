@@ -167,3 +167,34 @@ echo "Pushing tag: $TAG"
 git push origin "$TAG"
 echo "Published $TAG"
 """
+
+# ──────────────────────────────────────────────
+# Job scraping (cua-driver) tasks
+# ──────────────────────────────────────────────
+
+[tasks.jobs-extract]
+description = "Scrape job cards + descriptions (and AI-match with JOBS_SCORED=1) for one site"
+run = "SITE=${SITE:-linkedin}; eval \"$(python3 jobs/resolve_session.py \"$SITE\")\"; python3 jobs/drive_extract.py \"$SITE\" \"$JOBS_SESSION\" \"$JOBS_TARGET\" \"$JOBS_TAB\" \"$JOBS_PID\" \"$JOBS_WINDOW_ID\" --window=${JOBS_WINDOW:-1w} --max-jobs=${JOBS_MAX:-25} --scored"
+
+[tasks.jobs-extract-all]
+description = "Scrape linkedin + indeed + pnet in sequence (drive_extract navigates each)"
+run = """
+open -a "Google Chrome" 2>/dev/null || true
+sleep 3
+for SITE in linkedin indeed pnet; do
+  echo \"== $SITE ==\"
+  SITE=$SITE mise run jobs-extract || true
+done
+"""
+
+[tasks.jobs-match]
+description = "Display scraped jobs ranked by stored match score (window: 2d/1w/1m)"
+run = "python3 jobs/match_jobs.py --window ${JOBS_WINDOW:-1w} --rescore"
+
+[tasks.jobs-clean]
+description = "Remove job-scraper bytecode"
+run = "rm -rf jobs/__pycache__ jobs/sites/__pycache__"
+
+[tasks.jobs-view]
+description = "Show scraped jobs as a readable table"
+run = "python3 jobs/view_jobs.py"

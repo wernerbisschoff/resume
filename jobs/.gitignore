@@ -1,0 +1,7 @@
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Live scraped results (not versioned)
+jobs_scraped.json
+jobs_*.json

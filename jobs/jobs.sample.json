@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Senior Embedded Firmware Engineer (C/FreeRTOS/ESP32)",
+    "company": "SomeIoT Ltd",
+    "location": "Cape Town (Hybrid)",
+    "url": "https://linkedin.com/jobs/view/1",
+    "snippet": "Develop embedded firmware in C and C++ on ESP32 using FreeRTOS and ESP-IDF with NFC and BLE. Hardware-in-the-loop testing, Python automation, bare-metal runtimes."
+  },
+  {
+    "title": "Cloud Infrastructure Engineer / Platform Developer",
+    "company": "CloudCo",
+    "location": "Remote",
+    "url": "https://linkedin.com/jobs/view/2",
+    "snippet": "Design high-availability AWS infrastructure, PostgreSQL tuning with row-level security, Docker containerization, Pulumi IaC, Linux administration and CI/CD pipelines."
+  },
+  {
+    "title": "Frontend React Developer",
+    "company": "Upfront Agency",
+    "location": "Cape Town",
+    "url": "https://linkedin.com/jobs/view/3",
+    "snippet": "Build React UIs, Next.js marketing sites, CSS and design systems. No embedded or backend focus."
+  },
+  {
+    "title": "Full-Stack Elixir/Phoenix Engineer",
+    "company": "Distributed Systems Inc",
+    "location": "Remote (SA)",
+    "url": "https://linkedin.com/jobs/view/4",
+    "snippet": "Elixir/OTP, Phoenix LiveView, PostgreSQL with Ecto.Multi, CRDT-based real-time editing, Oban background jobs, Docker and CI/CD."
+  }
+]
