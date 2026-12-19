@@ -3,10 +3,10 @@ import { CONTACT_INFO } from './config/contact';
 
 export const headerData = {
   links: [
-    { text: 'Home', href: getPermalink('/') },
     { text: 'Work', href: getPermalink('/work') },
-    { text: 'Resume', href: getPermalink('/resume') },
     { text: 'Notes', href: getBlogPermalink() },
+    { text: 'Cambium', href: getPermalink('/cambium') },
+    { text: 'CV', href: getPermalink('/resume') },
     { text: 'Contact', href: getPermalink('/contact') },
   ],
   actions: [],

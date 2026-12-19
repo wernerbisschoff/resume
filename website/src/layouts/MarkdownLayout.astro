@@ -1,6 +1,5 @@
 ---
-import Layout from '~/layouts/PageLayout.astro';
-import ScrollReveal from '~/components/anim/ScrollReveal.astro';
+import Layout from '~/layouts/Layout.astro';
 
 import type { MetaData } from '~/types';
 import { CONTACT_INFO } from '~/config/contact';
@@ -23,14 +22,14 @@ const metadata: MetaData = {
 ---
 
 <Layout metadata={metadata}>
-  <section class="px-4 py-16 sm:px-6 mx-auto lg:px-8 lg:py-20 max-w-4xl">
-    <ScrollReveal direction="up" delay={0} duration={0.6}>
-      <h1 class="text-4xl md:text-5xl leading-tighter tracking-tighter text-ink-heading">{frontmatter.title}</h1>
-    </ScrollReveal>
+  <div class="page-cover">
+    <header class="wrap page-intro">
+      <h1>{frontmatter.title}</h1>
+    </header>
+  </div>
 
-    <div
-      class="mx-auto prose prose-lg nb-prose max-w-4xl prose-md prose-a:text-amber prose-img:border prose-img:border-hairline mt-8"
-    >
+  <section class="wrap section-tight">
+    <div class="note-body">
       <slot />
     </div>
   </section>

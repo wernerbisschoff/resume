@@ -1,11 +1,11 @@
 ---
 import '~/assets/styles/tailwind.css';
+import '~/assets/styles/site.css';
 
 import { I18N } from 'astrowind:config';
 
 import CommonMeta from '~/components/common/CommonMeta.astro';
 import Favicons from '~/components/Favicons.astro';
-import CustomStyles from '~/components/CustomStyles.astro';
 import Metadata from '~/components/common/Metadata.astro';
 import SiteVerification from '~/components/common/SiteVerification.astro';
 import Analytics from '~/components/common/Analytics.astro';
@@ -17,29 +17,38 @@ import type { MetaData as MetaDataType } from '~/types';
 
 export interface Props {
   metadata?: MetaDataType;
+  /** Show the personal site header, skip link and footer. Cambium turns this off for its own chrome. */
+  chrome?: boolean;
+  bodyClass?: string;
 }
 
-const { metadata = {} } = Astro.props;
+const { metadata = {}, chrome = true, bodyClass = '' } = Astro.props;
 const { language, textDirection } = I18N;
 ---
 
 <!doctype html>
-<html lang={language} dir={textDirection} data-theme="notebook" class="text-base">
+<html lang={language} dir={textDirection} data-theme="notebook">
   <head>
     <CommonMeta />
     <Favicons />
-    <CustomStyles />
     <Metadata {...metadata} />
     <SiteVerification />
     <Analytics />
   </head>
 
-  <body class="antialiased text-default bg-page flex flex-col min-h-screen relative">
-    <Header />
-    <main class="flex-grow relative z-10" transition:animate="fade">
+  <body class:list={['site-body', bodyClass]}>
+    {
+      chrome && (
+        <a class="skip-link" href="#main">
+          Skip to main content
+        </a>
+      )
+    }
+    {chrome && <Header />}
+    <main id="main" class="site-main" transition:animate="fade">
       <slot />
     </main>
-    <Footer />
+    {chrome && <Footer />}
     <BasicScripts />
   </body>
 </html>

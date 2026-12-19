@@ -1,43 +1,47 @@
 ---
 /**
- * Footer Component — Engineer's Notebook
- *
- * Single-line footer with location, email, and social links.
- * Hairline border, mono labels, no glow, no scale animation.
+ * Site footer — shared charcoal footer for all personal pages.
  */
 
-import { footerData } from '~/navigation';
-import { Icon } from 'astro-icon/components';
+import { footerData, headerData } from '~/navigation';
+import { CONTACT_INFO } from '~/config/contact';
+
+const role = CONTACT_INFO.jobTitle.replace(' — Available for Contract', '');
+const cvLink = headerData.links.find((link) => link.text === 'CV');
+const year = new Date().getFullYear();
 ---
 
-<footer class="relative border-t border-hairline mt-auto bg-paper">
-  <div class="max-w-6xl mx-auto px-6 lg:px-8 py-6">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-      <!-- Location + email -->
-      <div class="flex flex-col md:flex-row items-center gap-3 md:gap-6 text-sm font-mono">
-        <span class="text-ink-muted">Cape Town, South Africa</span>
-        <span class="hidden md:inline text-ink-faint">·</span>
-        <a href={`mailto:${footerData.email}`} class="text-ink hover:text-amber">
-          {footerData.email}
-        </a>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="site-footer__name">{CONTACT_INFO.name}</p>
+        <p class="site-footer__role">{role} · {CONTACT_INFO.location}, {CONTACT_INFO.country}</p>
       </div>
-
-      <!-- Social links -->
-      <div class="flex items-center gap-5">
+      <ul class="footer-links" aria-label="Elsewhere">
         {
           footerData.socialLinks.map((social) => (
-            <a
-              href={social.href}
-              target="_blank"
-              rel="me noopener noreferrer"
-              aria-label={social.ariaLabel}
-              class="text-ink-muted hover:text-amber"
-            >
-              <Icon name={social.icon} class="w-5 h-5" />
-            </a>
+            <li>
+              <a href={social.href} target="_blank" rel="me noopener noreferrer" aria-label={social.ariaLabel}>
+                {social.ariaLabel}
+              </a>
+            </li>
           ))
         }
-      </div>
+        {
+          cvLink && (
+            <li>
+              <a href={cvLink.href}>CV</a>
+            </li>
+          )
+        }
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href={`mailto:${footerData.email}`}>Email</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© {year} {CONTACT_INFO.name}</p>
     </div>
   </div>
 </footer>

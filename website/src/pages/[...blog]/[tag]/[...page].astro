@@ -1,12 +1,8 @@
 ---
 import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
+import Layout from '~/layouts/Layout.astro';
+import NoteList from '~/components/blog/NoteList.astro';
 import { blogTagRobots, getStaticPathsBlogTag } from '~/utils/blog';
-
-import Layout from '~/layouts/PageLayout.astro';
-import BlogList from '~/components/blog/List.astro';
-import Headline from '~/components/blog/Headline.astro';
-import Pagination from '~/components/blog/Pagination.astro';
-import ScrollReveal from '~/components/anim/ScrollReveal.astro';
 
 export const prerender = true;
 
@@ -32,11 +28,17 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <section class="px-4 md:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-4xl">
-    <ScrollReveal direction="up" delay={0} duration={0.6}>
-      <Headline>Tag: {tag.title}</Headline>
-    </ScrollReveal>
-    <BlogList posts={page.data} />
-    <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+  <div class="page-cover">
+    <header class="wrap page-intro">
+      <p class="study-crumbs">
+        <a href="/notes">Notes</a>
+        <span aria-hidden="true">/</span> Tag
+      </p>
+      <h1>{tag.title}</h1>
+    </header>
+  </div>
+
+  <section class="wrap section-tight" aria-label={`Notes tagged ${tag.title}`}>
+    <NoteList posts={page.data} prevUrl={page.url.prev} nextUrl={page.url.next} />
   </section>
 </Layout>

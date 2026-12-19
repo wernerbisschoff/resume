@@ -1,0 +1,110 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import { CONTACT_INFO } from '~/config/contact';
+
+const metadata = {
+  title: 'Cambium — Work in progress',
+  description:
+    'Cambium is in development: a design and a runnable check example today, with no runner yet. By Werner Bisschoff.',
+  ignoreTitleTemplate: true,
+};
+---
+
+<Layout metadata={metadata} chrome={false} bodyClass="cambium-page theme-cambium">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="wrap cambium-header">
+    <a class="cambium-back" href="/"><span aria-hidden="true">←</span> Werner Bisschoff</a>
+    <a class="cambium-header__logo" href="#main" aria-label="Cambium, this page">
+      <img src="/brand/logos/cambium-horizontal-light.svg" alt="" width="180" height="39" />
+    </a>
+    <p class="cambium-header__return">
+      <a href="/work">Work</a>
+      <span aria-hidden="true">·</span>
+      <a href="/notes">Notes</a>
+    </p>
+  </header>
+
+  <main id="main">
+    <section class="wrap cambium-hero" aria-labelledby="cambium-title">
+      <div class="cambium-hero__copy">
+        <p class="eyebrow">Work in progress · by Werner Bisschoff</p>
+        <h1 id="cambium-title">The living engineering layer for your codebase.</h1>
+        <p class="lead">Turn a software request into a change you can verify in one command.</p>
+        <p class="cambium-honesty">
+          Cambium is in development: a design and a runnable check example today. There is no runner yet.
+        </p>
+        <div class="btn-row">
+          <a class="cb-btn" href="#status">What exists today <span aria-hidden="true">↓</span></a>
+          <a class="cb-link" href={`mailto:${CONTACT_INFO.email}`}>Ask about Cambium</a>
+        </div>
+      </div>
+
+      <aside class="cambium-hero__card" aria-label="Cambium at a glance">
+        <svg
+          class="cambium-hero__symbol"
+          viewBox="0 0 72 72"
+          width="88"
+          height="88"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <g transform="translate(4 4)">
+            <g fill="currentColor">
+              <path d="M0 0H29V17L9 37V64H0Z"></path>
+              <path d="M36 0H48V24.5L28 44.5V64H16V39.5L36 19.5Z"></path>
+              <path transform="rotate(180 32 32)" d="M0 0H29V17L9 37V64H0Z"></path>
+            </g>
+          </g>
+        </svg>
+        <p class="cambium-tagline">Seed. Grow. Verify. Learn.</p>
+        <dl class="cambium-facts">
+          <div><dt>Status</dt><dd>In development</dd></div>
+          <div><dt>Present today</dt><dd>Design + runnable check example</dd></div>
+          <div><dt>Not yet present</dt><dd>Runner, hosted service</dd></div>
+          <div><dt>Scope of design</dt><dd>One operator · one local Git project · one issue at a time</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="wrap cambium-section cambium-status" id="status" aria-labelledby="status-title">
+      <div class="cambium-status__main">
+        <p class="eyebrow">Current state</p>
+        <h2 id="status-title">Work in progress</h2>
+        <ul class="cambium-status__list">
+          <li><strong>Design:</strong> constitution and first proof specification in the repository.</li>
+          <li>
+            <strong>Existing example:</strong> a runnable check that shows a test catching a deliberately broken implementation.
+          </li>
+          <li>
+            <strong>Not yet present:</strong> runner, capture tooling, supervised loop implementation and any hosted service.
+          </li>
+          <li><strong>Scope:</strong> one operator, one local Git project, one issue at a time.</li>
+        </ul>
+      </div>
+      <div class="cambium-status__aside">
+        <p class="eyebrow">Links</p>
+        <p>No public documentation or demo is linked yet.</p>
+        <p><a class="cb-link" href="/work">See Werner's engineering work <span aria-hidden="true">→</span></a></p>
+        <p><a class="cb-link" href={`mailto:${CONTACT_INFO.email}`}>Ask about Cambium</a></p>
+        <p class="cambium-origin">Cambium by <a href="/">Werner Bisschoff</a>, Cape Town.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cambium-footer">
+    <div class="wrap cambium-footer__inner">
+      <p><strong>Cambium</strong> · by <a href="/">Werner Bisschoff</a> · Cape Town, South Africa</p>
+      <p>
+        <a href="/">Personal site</a>
+        <span aria-hidden="true">·</span>
+        <a href="/work">Work</a>
+        <span aria-hidden="true">·</span>
+        <a href="/notes">Notes</a>
+        <span aria-hidden="true">·</span>
+        <a href={`mailto:${CONTACT_INFO.email}`}>Email</a>
+      </p>
+      <p class="cambium-footer__status">Work in progress</p>
+    </div>
+  </footer>
+</Layout>
