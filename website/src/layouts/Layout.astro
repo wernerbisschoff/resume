@@ -45,9 +45,15 @@ const { language, textDirection } = I18N;
       )
     }
     {chrome && <Header />}
-    <main id="main" class="site-main" transition:animate="fade">
-      <slot />
-    </main>
+    {
+      chrome ? (
+        <main id="main" class="site-main" tabindex="-1" transition:animate="fade">
+          <slot />
+        </main>
+      ) : (
+        <slot />
+      )
+    }
     {chrome && <Footer />}
     <BasicScripts />
   </body>

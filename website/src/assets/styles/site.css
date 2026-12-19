@@ -215,9 +215,15 @@ main {
   text-decoration: none;
   border-radius: var(--radius);
 }
-.skip-link:focus {
+.skip-link:focus,
+.skip-link:focus-visible {
   transform: translateY(0);
   color: var(--paper);
+}
+
+.site-main:focus,
+.cambium-page main:focus {
+  outline: none;
 }
 
 /* ---------- Shared atoms -------------------------------------------------- */
