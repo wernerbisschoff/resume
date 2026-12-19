@@ -6,14 +6,14 @@
     "label": "Website CV",
     "eyebrow": "Curriculum vitae",
     "title": "Werner Bisschoff",
-    "subtitle": "Systems engineer · firmware, backend systems & developer tooling",
-    "summary": "Systems engineer with a background in embedded firmware, automotive networking, backend services and infrastructure. I work on making software changes checkable — from Python hardware mocks and development containers to DeviaTDD and Cambium, tools for keeping AI-assisted changes tied to intent and proof.",
-    "bio": "I also founded Divergent Tabletop, a neurodivergent-focused peer community where I build the community's collaborative software and run its operations. Before moving into industry, I lectured introductory Python and C++ at North-West University.",
+    "subtitle": "Software engineer working across backend systems, embedded software and developer tooling.",
+    "summary": "Software engineer with a background in embedded firmware, IPC layers, backend services and infrastructure. I work on making software changes checkable — from Python hardware mocks and development containers to DeviaTDD and Cambium, tools for keeping AI-assisted changes tied to intent and proof.",
+    "bio": "I also founded Divergent Tabletop, a neurodivergent-focused peer community where I build Gremoire, its collaborative wiki and knowledge base, and run the community's operations. The work I enjoy most is owning a feature end to end, from the first investigation to the check that proves it works.",
     "employment": ["fivewest", "faro-africa", "ingenics-digital", "uman-technologies", "nwu-junior-lecturer"],
     "highlights": {
-      "fivewest": ["fivewest-outbox", "fivewest-ai-workflow"],
-      "faro-africa": ["faro-erpnext", "faro-nfc-app", "faro-nfc-reverse", "faro-aws-infra", "faro-retool", "faro-testing", "faro-ux", "faro-llm", "faro-device-services", "faro-nfc-arch", "faro-hw-sims"],
-      "ingenics-digital": ["ingenics-fsm", "ingenics-esp32", "ingenics-wbus3", "ingenics-capproto", "ingenics-tooling", "ingenics-pipelines", "ingenics-active-object"],
+      "fivewest": ["fivewest-outbox", "fivewest-withdrawals", "fivewest-ai-workflow"],
+      "faro-africa": ["faro-erpnext", "faro-nfc-app", "faro-nfc-reverse", "faro-aws-infra", "faro-testing", "faro-llm", "faro-device-services", "faro-nfc-arch", "faro-hw-sims"],
+      "ingenics-digital": ["ingenics-fsm", "ingenics-esp32", "ingenics-wbus3", "ingenics-tooling", "ingenics-pipelines", "ingenics-active-object"],
       "uman-technologies": ["uman-logging", "uman-redesign", "uman-ipc", "uman-mocks", "uman-docker", "uman-ipc-team"],
       "nwu-junior-lecturer": ["nwu-lecturing"]
     },
@@ -30,15 +30,15 @@
   },
   "professional": {
     "label": "Professional two-page PDF",
-    "eyebrow": "Systems engineer · Cape Town, South Africa",
-    "headline": "Firmware, backend systems and developer tooling",
-    "summary": "Systems engineer with experience across embedded firmware, automotive networking, backend services and infrastructure. My work centres on making software changes observable and verifiable: profiling and fixing a latency bottleneck in a C++ SOME/IP service, replacing hardware dependencies with mocks in CI, and building tools that separate agent generation from verification. Currently a Software Engineer at FiveWest and author of DeviaTDD and Cambium.",
+    "eyebrow": "Software Engineer · Cape Town, South Africa",
+    "headline": "Backend systems, embedded software and developer tooling",
+    "summary": "Software engineer with experience across embedded firmware, IPC layers, backend services and infrastructure. My work centres on making software changes observable and verifiable: profiling a latency bottleneck in a C++ SOME/IP service, replacing hardware dependencies with mocks in CI, and building tools that separate agent generation from verification. Currently a Software Engineer at FiveWest and author of DeviaTDD and Cambium.",
     "employment": ["fivewest", "faro-africa", "ingenics-digital", "uman-technologies", "nwu-junior-lecturer"],
     "highlights": {
-      "fivewest": ["fivewest-outbox", "fivewest-ai-workflow"],
-      "faro-africa": ["faro-erpnext", "faro-nfc-app", "faro-nfc-reverse", "faro-aws-infra", "faro-retool", "faro-testing", "faro-ux"],
-      "ingenics-digital": ["ingenics-fsm", "ingenics-wbus3", "ingenics-esp32", "ingenics-capproto"],
-      "uman-technologies": ["uman-logging", "uman-redesign", "uman-ipc", "uman-mocks", "uman-docker"],
+      "fivewest": ["fivewest-outbox", "fivewest-withdrawals", "fivewest-ai-workflow"],
+      "faro-africa": ["faro-erpnext", "faro-nfc-app", "faro-nfc-reverse", "faro-aws-infra", "faro-testing"],
+      "ingenics-digital": ["ingenics-fsm", "ingenics-wbus3", "ingenics-esp32"],
+      "uman-technologies": ["uman-logging", "uman-redesign", "uman-ipc", "uman-mocks", "uman-docker", "uman-ipc-team"],
       "nwu-junior-lecturer": ["nwu-lecturing"]
     },
     "independent": ["deviatdd", "cambium", "divergent-tabletop"],
@@ -49,20 +49,20 @@
     },
     "skills": ["languages", "embedded-protocols", "systems-infrastructure", "practices"],
     "showWriting": true,
-    "showPhone": true,
+    "showPhone": false,
     "showPortrait": false
   },
   "ats": {
     "label": "ATS single-column PDF",
-    "eyebrow": "Systems Engineer",
+    "eyebrow": "Software Engineer",
     "headline": "Werner Bisschoff",
-    "summary": "Systems engineer with experience across embedded firmware, automotive networking, backend services and Linux/AWS infrastructure. Works with C/C++, Python and Elixir/OTP; builds test automation, hardware mocks and CI pipelines; uses performance profiling and spec-driven development. Author of DeviaTDD, an MIT-licensed Python CLI for spec-and-test-driven agent loops. Currently developing Cambium.",
+    "summary": "Software engineer with experience across embedded firmware, IPC layers, backend services and infrastructure. Works with C/C++, Python and Elixir/OTP; builds test automation, hardware mocks and CI pipelines; uses performance profiling and spec-driven development. Author of DeviaTDD, an MIT-licensed Python CLI for spec-and-test-driven agent loops. Currently developing Cambium.",
     "employment": ["fivewest", "faro-africa", "ingenics-digital", "uman-technologies", "nwu-junior-lecturer"],
     "highlights": {
-      "fivewest": ["fivewest-outbox", "fivewest-ai-workflow"],
-      "faro-africa": ["faro-erpnext", "faro-nfc-app", "faro-aws-infra", "faro-testing", "faro-ux"],
-      "ingenics-digital": ["ingenics-fsm", "ingenics-wbus3", "ingenics-esp32", "ingenics-capproto"],
-      "uman-technologies": ["uman-logging", "uman-redesign", "uman-ipc", "uman-mocks", "uman-docker"],
+      "fivewest": ["fivewest-outbox", "fivewest-withdrawals", "fivewest-ai-workflow"],
+      "faro-africa": ["faro-erpnext", "faro-nfc-app", "faro-aws-infra", "faro-testing"],
+      "ingenics-digital": ["ingenics-fsm", "ingenics-wbus3", "ingenics-esp32"],
+      "uman-technologies": ["uman-logging", "uman-redesign", "uman-ipc", "uman-mocks", "uman-docker", "uman-ipc-team"],
       "nwu-junior-lecturer": ["nwu-lecturing"]
     },
     "independent": ["deviatdd", "cambium", "divergent-tabletop"],
@@ -73,7 +73,7 @@
     },
     "skills": ["languages", "embedded-protocols", "systems-infrastructure", "practices"],
     "showWriting": true,
-    "showPhone": true,
+    "showPhone": false,
     "showPortrait": false
   }
 }

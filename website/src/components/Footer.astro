@@ -6,7 +6,7 @@
 import { footerData, headerData } from '~/navigation';
 import { CONTACT_INFO } from '~/config/contact';
 
-const role = CONTACT_INFO.jobTitle.replace(' — Available for Contract', '');
+const role = CONTACT_INFO.jobTitle;
 const cvLink = headerData.links.find((link) => link.text === 'CV');
 const year = new Date().getFullYear();
 ---

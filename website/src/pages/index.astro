@@ -10,7 +10,7 @@ import yaml from 'js-yaml';
 const metadata = {
   title: 'Werner Bisschoff — Software Engineer',
   description:
-    'Werner Bisschoff is a software engineer in Cape Town, South Africa, specializing in embedded systems, systems engineering, infrastructure engineering, test-driven development (TDD), and agentic AI workflows. Available for contract and remote work.',
+    'Werner Bisschoff is a software engineer in Cape Town, South Africa, working across backend systems, embedded software and developer tooling.',
   ignoreTitleTemplate: true,
 };
 
@@ -21,16 +21,13 @@ const posts = (await fetchPosts()).slice(0, 2);
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(date));
 
-// Existing featured case study from the canonical STAR source.
-const starStories = yaml.load(fs.readFileSync('../content/star-stories.yaml', 'utf-8')) as Array<{
+// Featured lead study from the public work source.
+const work = yaml.load(fs.readFileSync('../content/work.yaml', 'utf-8')) as Array<{
   id: string;
-  situation: string;
-  task: string;
+  summary: string;
 }>;
-const featuredStory = starStories.find((story) => story.id === 'some-ip-performance-investigation');
-const featuredProblem = featuredStory
-  ? `${featuredStory.situation} ${featuredStory.task}`.replace(/\s+/g, ' ').trim()
-  : '';
+const featuredStudy = work.find((study) => study.id === 'some-ip-performance-investigation');
+const featuredProblem = featuredStudy?.summary || '';
 ---
 
 <Layout metadata={metadata} bodyClass="home-page">
@@ -40,18 +37,17 @@ const featuredProblem = featuredStory
   <div class="page-cover home-cover">
     <section class="wrap home-hero" aria-labelledby="home-title">
       <div class="home-hero__intro">
-        <h1 id="home-title">Embedded systems to full-stack infrastructure.</h1>
+        <h1 id="home-title">I own features end to end, from the first investigation to the proof it works.</h1>
         <div class="home-hero__copy">
           <p class="lead">
-            Werner Bisschoff is a software engineer in Cape Town specializing in embedded systems, systems engineering,
-            and infrastructure engineering — with test-driven development and agentic AI workflows as the default
-            practice.
+            I'm Werner Bisschoff, a software engineer in Cape Town. I've worked across embedded firmware, IPC layers,
+            backend services and developer tooling; most recently I'm working on payment and wallet systems at FiveWest.
+            I like taking a problem from the first investigation to a change I can verify.
           </p>
-          <p>Spec-driven. Tested. Reliable.</p>
         </div>
         <div class="btn-row home-hero__actions">
-          <a class="btn btn--primary" href="/work">View My Work <span aria-hidden="true">↓</span></a>
-          <a class="btn" href="/contact">Get in Touch</a>
+          <a class="btn btn--primary" href="/work">View selected work <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="/contact">Get in touch</a>
           <a class="text-link" href={`mailto:${CONTACT_INFO.email}`}>{CONTACT_INFO.email}</a>
         </div>
       </div>
@@ -59,10 +55,20 @@ const featuredProblem = featuredStory
       <aside class="home-hero__now" aria-labelledby="now-title">
         <p class="eyebrow" id="now-title">Currently</p>
         <ul>
-          <li>Software engineer at <strong>FiveWest</strong>.</li>
-          <li>Building <strong>Divergent Tabletop</strong>, a neurodivergent-focused peer community.</li>
-          <li>Author of <a href="https://github.com/wernerbisschoff/deviatdd">DeviaTDD</a>.</li>
-          <li><a href="/cambium">Cambium</a> is in development.</li>
+          <li>
+            Software engineer at <strong>FiveWest</strong>, working on a dedicated outbox for durable webhook delivery
+            and an AI-assisted development workflow.
+          </li>
+          <li>
+            Building <strong>Gremoire</strong> for <strong>Divergent Tabletop</strong>, a community wiki and knowledge
+            base the community can edit together.
+          </li>
+          <li>
+            Author of <a href="https://github.com/wernerbisschoff/deviatdd">DeviaTDD</a>.
+          </li>
+          <li>
+            <a href="/cambium">Cambium</a> is in development.
+          </li>
         </ul>
       </aside>
     </section>
@@ -153,12 +159,15 @@ const featuredProblem = featuredStory
         <p class="eyebrow">
           <span class="home-contact__num" aria-hidden="true">03</span> Contact
         </p>
-        <h2 id="contact-title">Ready to build something reliable?</h2>
-        <p>Let's discuss how I can help strengthen your engineering foundations.</p>
+        <h2 id="contact-title">Let's talk.</h2>
+        <p>
+          I'm open to interesting projects. Whether it's a role, a project, a technical question or something about
+          Cambium, send me a message.
+        </p>
       </div>
       <div class="btn-row home-contact__actions">
-        <a class="btn btn--primary" href="/contact">Start a Conversation</a>
-        <a class="btn" href="/work">See Case Studies</a>
+        <a class="btn btn--primary" href="/contact">Send a message</a>
+        <a class="btn" href="/work">View selected work</a>
         <a class="text-link" href={`mailto:${CONTACT_INFO.email}`}>{CONTACT_INFO.email}</a>
       </div>
     </section>

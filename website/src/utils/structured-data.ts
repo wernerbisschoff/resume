@@ -55,7 +55,6 @@ const sameAsUrls = [
  *   - knowsLanguage (Language)
  *   - nationality (Country)
  *   - sameAs (canonical social profile URLs)
- *   - seeks (Demand) — contract availability
  */
 export const getPersonSchema = (): object => ({
   '@id': id.person,
@@ -68,8 +67,7 @@ export const getPersonSchema = (): object => ({
   jobTitle: CONTACT_INFO.jobTitle,
   description:
     `${CONTACT_INFO.name} is a software engineer based in ${CONTACT_INFO.location}, ` +
-    `${CONTACT_INFO.country}, specializing in embedded systems, systems engineering, ` +
-    `infrastructure engineering, test-driven development, and agentic AI workflows.`,
+    `${CONTACT_INFO.country}, working across backend systems, embedded software and developer tooling.`,
   url: CONTACT_INFO.siteUrl,
   image: `${CONTACT_INFO.siteUrl}/images/werner-bisschoff-software-engineer.webp`,
   email: CONTACT_INFO.email,
@@ -87,7 +85,6 @@ export const getPersonSchema = (): object => ({
   knowsLanguage: ['en', 'af'],
   nationality: { '@type': 'Country', name: CONTACT_INFO.country },
   sameAs: sameAsUrls,
-  seeks: CONTACT_INFO.availability,
 });
 
 // ---------------------------------------------------------------------------
@@ -116,22 +113,15 @@ export const getOccupationSchema = (): object => ({
   '@context': 'https://schema.org',
   '@type': 'Occupation',
   name: CONTACT_INFO.jobTitle,
-  description:
-    'Software engineering across embedded systems, infrastructure, and agentic AI workflows ' +
-    'with spec-driven, test-driven development practices.',
+  description: 'Software engineering across backend systems, embedded software and developer tooling.',
   occupationLocation: { '@id': id.workLocation },
   skills: CONTACT_INFO.expertise,
   responsibilities: [
-    'Design and implement embedded firmware (ESP32, FreeRTOS)',
-    'Build and operate cloud infrastructure (AWS, Docker, Pulumi)',
-    'Develop agentic AI workflows and tooling',
-    'Practice test-driven development across the stack',
+    'Build and maintain backend services',
+    'Develop embedded software and hardware-adjacent tooling',
+    'Build testing infrastructure and developer tooling',
+    'Investigate and improve software performance',
   ],
-  estimatedSalary: {
-    '@type': 'MonetaryAmountDistribution',
-    name: 'Open to negotiation',
-    currency: 'USD',
-  },
 });
 
 // ---------------------------------------------------------------------------
@@ -186,8 +176,7 @@ export const getProfilePageSchema = (): object => ({
   name: `${CONTACT_INFO.name} — ${CONTACT_INFO.jobTitle}`,
   description:
     `${CONTACT_INFO.name} is a software engineer based in ${CONTACT_INFO.location}, ` +
-    `${CONTACT_INFO.country}, specializing in embedded systems, systems engineering, ` +
-    `infrastructure engineering, test-driven development, and agentic AI workflows.`,
+    `${CONTACT_INFO.country}, working across backend systems, embedded software and developer tooling.`,
   inLanguage: 'en',
   about: { '@id': id.person },
   mainEntity: { '@id': id.person },
@@ -236,25 +225,22 @@ export const getFaqSchema = (): object => ({
   mainEntity: [
     {
       '@type': 'Question',
-      name: `Is ${CONTACT_INFO.name} available for contract or freelance work?`,
+      name: `Is ${CONTACT_INFO.name} open to new opportunities?`,
       acceptedAnswer: {
         '@type': 'Answer',
         text:
-          `Yes — currently open to freelance, contract, part-time, and full-time ` +
-          `opportunities. Based in ${CONTACT_INFO.location}, ${CONTACT_INFO.country}, ` +
-          `available for remote work internationally. Specializes in embedded systems, ` +
-          `systems engineering, infrastructure engineering, test-driven development, ` +
-          `and agentic AI workflows.`,
+          `Werner is open to interesting projects and conversations about roles, projects and technical questions. ` +
+          `Based in ${CONTACT_INFO.location}, ${CONTACT_INFO.country}.`,
       },
     },
     {
       '@type': 'Question',
-      name: `What type of work is ${CONTACT_INFO.name} available for?`,
+      name: `What kind of work does ${CONTACT_INFO.name} do?`,
       acceptedAnswer: {
         '@type': 'Answer',
         text:
-          `Open to freelance, contract, part-time, full-time, and remote work ` +
-          `opportunities. Based in ${CONTACT_INFO.location}, ${CONTACT_INFO.country}.`,
+          'Software engineering across backend systems, embedded software and developer tooling, ' +
+          'with experience in C/C++, Python and Elixir/OTP.',
       },
     },
     {
@@ -263,11 +249,8 @@ export const getFaqSchema = (): object => ({
       acceptedAnswer: {
         '@type': 'Answer',
         text:
-          'Specializes in embedded systems, systems engineering, infrastructure ' +
-          'engineering, and spec-driven development with AI-assisted workflows. ' +
-          'Practices test-driven development across the stack. Expert in C/C++, Python, ' +
-          'JavaScript/TypeScript, Elixir, embedded systems (ESP32, FreeRTOS, BLE), and ' +
-          'cloud technologies (AWS, Docker, Pulumi).',
+          'Works with C/C++, Python and Elixir/OTP; builds test automation, hardware mocks and CI pipelines; ' +
+          'uses performance profiling, test-driven development and spec-driven development.',
       },
     },
     {
@@ -283,7 +266,7 @@ export const getFaqSchema = (): object => ({
       name: `Where is ${CONTACT_INFO.name} located?`,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Based in ${CONTACT_INFO.location}, ${CONTACT_INFO.country}. Open to remote work internationally.`,
+        text: `Based in ${CONTACT_INFO.location}, ${CONTACT_INFO.country}. Remote roles are preferred.`,
       },
     },
   ],
@@ -299,7 +282,7 @@ export const getContactPageSchema = (): object => ({
   '@type': 'ContactPage',
   url: `${CONTACT_INFO.siteUrl}/contact`,
   name: `Contact ${CONTACT_INFO.name}`,
-  description: 'Get in touch to discuss software engineering needs, freelance opportunities, or contract work.',
+  description: 'Get in touch about roles, projects, technical questions or Cambium.',
   about: { '@id': id.person },
   mainEntity: { '@id': id.person },
   contactPoint: {

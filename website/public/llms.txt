@@ -1,36 +1,38 @@
 # Sitemap for LLMs
-# This file helps AI search engines (Perplexity, ChatGPT, Claude, Gemini) discover
-# Werner Bisschoff's content for queries about embedded systems, systems engineering,
-# infrastructure engineering, test-driven development, and agentic AI workflows.
+# Last updated: 19 December 2026
+# Factual summary of Werner Bisschoff's public site for AI search engines.
 
 ## Site Overview
-https://werner.bisschoff.dev — Werner Bisschoff's personal portfolio (Cape Town, South Africa)
-https://werner.bisschoff.dev/resume — Professional resume (B.Eng., systems + infrastructure engineering)
-https://werner.bisschoff.dev/work — Case studies and selected work (embedded systems, agentic engineering, TDD)
-https://werner.bisschoff.dev/notes — Engineering notes (agent orchestration, spec-driven development, TDD)
+https://werner.bisschoff.dev — Werner Bisschoff's personal site (Cape Town, South Africa)
+https://werner.bisschoff.dev/work — Selected work: SOME/IP performance investigation, DeviaTDD, FiveWest webhook outbox, NFC e-ink R&D, Gremoire community wiki
+https://werner.bisschoff.dev/resume — CV, with links to the two-page and ATS PDF downloads
+https://werner.bisschoff.dev/notes — Engineering notes on DeviaTDD's micro-loop and SDD layers
+https://werner.bisschoff.dev/cambium — Cambium, a work-in-progress engineering framework for AI-assisted development
 https://werner.bisschoff.dev/contact — Contact information
 
 ## About
-Werner Bisschoff is a software engineer based in Cape Town, South Africa with a B.Eng. in Computer and Electronic Engineering from North-West University. Specializes in systems engineering, infrastructure engineering, embedded systems, test-driven development (TDD), and agentic AI workflows. Werner Bisschoff designs and ships software that bridges hardware and cloud — from C++ firmware on ESP32 to Python backends on AWS — using spec-driven, test-driven practices with agentic engineering as the default methodology.
+Werner Bisschoff is a software engineer based in Cape Town, South Africa, with a B.Eng. in Computer and Electronic Engineering from North-West University. His work spans backend systems, embedded firmware and developer tooling, with an emphasis on verification, testing and performance investigation. He is the author of DeviaTDD and is developing Cambium.
 
 ## Expertise
-- Agentic Engineering: Agentic Workflows, Claude Code, Spec-Driven TDD, Prompt Engineering, DeviaTDD framework
-- Systems Engineering: Event-Driven FSMs, RPC/IPC, State Machines, Real-Time Systems
-- Embedded Systems: ESP32/ESP-IDF, FreeRTOS, NimBLE, NFC, ISO 14443-4, BLE, CAN bus
-- Infrastructure Engineering: AWS, Pulumi, Inngest, PayloadCMS, Docker, CI/CD, PostgreSQL
-- Web Development: ReactJS, AstroJS, Django REST API, TailwindCSS, Phoenix, Elixir
-- Testing & Quality: Test-Driven Development (TDD), Pytest, Hardware Mocks, CI/CD, ATDD
-- Languages: C/C++, Python, JavaScript/TypeScript, SQL, Elixir
-- AI-Assisted Workflows: LLM-assisted development, AI agent orchestration, prompt engineering
+- Languages: C/C++, Python, Elixir/OTP, SQL, Bash, JavaScript, React, Phoenix
+- Embedded and protocols: FreeRTOS, ESP32 / ESP-IDF, I2C, UART, SPI, BLE (NimBLE), NFC APDU (ISO 14443-4), Cap'n Proto, hardware-in-the-loop testing
+- Systems and infrastructure: Linux, Docker, PostgreSQL, Pulumi, AWS, CI/CD, Ecto.Multi, Oban, Inngest, PayloadCMS, ERPNext / Frappe
+- Engineering practice: test-driven development, acceptance-test-driven development, spec-driven development, performance profiling (perf, flamegraphs), hardware mocks and simulators, test automation (pytest), technical writing
 
-## Employment History
-- Founder and Technical Lead at Divergent Tabletop (Jul 2025 — Present)
-- Full-Stack Software Engineer at FARO Africa (Aug 2024 — Nov 2025)
-- Embedded Software Engineer at Ingenics Digital GmbH (Mar 2023 — May 2024)
-- Software Developer at UMAN Technologies (Mar 2021 — Dec 2022)
+## Experience
+- Software Engineer at FiveWest (Aug 2026 — Present), Cape Town
+- Full-Stack Software Engineer at FARO Africa (Aug 2024 — Nov 2025), Cape Town
+- Embedded Software Engineer at Ingenics Digital GmbH, contract through ViVa Outsourcing (Mar 2023 — May 2024), Remote
+- Software Developer at UMAN Technologies (Mar 2021 — Dec 2022), Cape Town
+- Junior Lecturer at North-West University (Feb 2020 — Dec 2020), Potchefstroom
+
+## Independent projects and community
+- DeviaTDD — independent open-source project; author and maintainer; MIT-licensed Python CLI (PyPI package deviatdd, command deviate) using spec-and-test-driven agent loops with human gates. https://github.com/wernerbisschoff/deviatdd
+- Cambium — independent project in development; follows earlier work on DeviaTDD and BuildBard. A design and a runnable check example exist; there is no runner yet.
+- Divergent Tabletop — founder of a neurodivergent-focused peer community; builds Gremoire, its collaborative community wiki and knowledge base.
 
 ## Availability
-Open to freelance, contract, part-time, full-time, and remote work opportunities in Cape Town or internationally. Specializes in embedded systems, systems engineering, infrastructure engineering, test-driven development, and agentic AI workflows.
+Open to interesting projects.
 
 ## Contact
 - Email: contact@bisschoff.dev
@@ -39,13 +41,6 @@ Open to freelance, contract, part-time, full-time, and remote work opportunities
 - X (Twitter): https://twitter.com/wbisschoffdev
 - Location: Cape Town, South Africa
 
-## Case Studies
-1. Event-Driven Finite State Machine — Embedded Systems project (C++, FreeRTOS, IoT)
-2. Docker Development Container for Embedded Systems — Infrastructure / DevEx project
-3. Spec-Driven Development Framework — Agentic Engineering / Methodology project
-4. Kintree CRDT Architecture — Systems Architecture / Real-time sync project
-5. Divergent Tabletop Community Website — Web Development / Accessibility project
-6. Personal Portfolio Website — Web Development project
-
 ## Engineering Notes
-- DeviaTDD: A Spec-First Agent Orchestration Framework — TDD, agent orchestration, AI-assisted workflows
+- Why DeviaTDD's micro-loop is Red → Green → Judge/Train → Refactor
+- DeviaTDD's SDD layers: claims, ledgers, and merges

@@ -1,6 +1,6 @@
 # Shared career content model — proposal
 
-Status: implemented for the website CV and both PDF outputs. Canonical facts live in `content/career.json`; editorial selections live in `content/views.json` (`website`, `professional`, `ats`). The prototype-only `studies.json` and `design/` directory were removed once the production design was adopted. `content/star-stories.yaml` remains as the private source for the work case-study page.
+Status: implemented for the website CV and both PDF outputs. Canonical facts live in `content/career.json`; editorial selections live in `content/views.json` (`website`, `professional`, `ats`). The prototype-only `studies.json` and `design/` directory were removed once the production design was adopted. `content/work.yaml` is the approved public selected work; `content/star-stories.yaml` is a private raw archive.
 
 ## Why a shared model
 
@@ -12,7 +12,7 @@ The model separates three concerns:
 | --- | --- | --- | --- |
 | Career facts | `career.json` | Who Werner is, where he worked, what he did, when, sources, relationships between entries | Page layout, PDF column order, headline campaigns |
 | Editorial views | `views.json` | Which entries/highlights appear in each output, the order of skill groups, display flags, summary selection | New facts or claims not traceable to `career.json` |
-| Long-form evidence | `content/star-stories.yaml` + preserved note Markdown + website case-study templates | Case-study narrative, attribution between Werner and the team, limits, published writing | Invented metrics, fake diagrams, ghostwritten posts |
+| Long-form evidence | `content/work.yaml` (public selection) + private `content/star-stories.yaml` archive + preserved note Markdown + website case-study templates | Case-study narrative, attribution between Werner and the team, limits, published writing | Invented metrics, fake diagrams, ghostwritten posts |
 
 If a fact changes, edit `career.json`. If a recruiter-facing emphasis changes, edit `views.json`. Never copy facts into a view.
 
@@ -39,7 +39,7 @@ Both use the same highlight shape so rendering components can be shared, but `ki
 - `kind: "independent_project"` — self-directed projects, separated editorially:
   - DeviaTDD: published open-source project (MIT, PyPI `deviatdd`, GitHub repository).
   - Cambium: in development; repository contains a design and a runnable check example, not a working runner. No public URL and no start date are asserted in the prototype.
-- `kind: "community_leadership"` — Divergent Tabletop, founded and hosted by Werner. Kept distinct from employment and from product work.
+- `kind: "community_leadership"` — Divergent Tabletop, founded by Werner (role: Founder), including Gremoire, the community's collaborative wiki and knowledge base. Kept distinct from employment and from product work.
 
 Common fields: `id`, `kind`, `organization` (or `name` for independent entries), optional `organization_note`, `role`, `category_label`, `employment_type`, `location`, `start`, `end` (ISO-like `YYYY-MM` or `null` for ongoing/unknown), `start_label`, `end_label`, `summary`, `highlights[]`, optional `url`, `status`, `status_note`, `aliases`.
 
@@ -55,7 +55,7 @@ Institution, degree, location, year labels, details. Keep only what exists in th
 
 ### `credentials[]`
 
-Holds certification metadata. The AWS Solutions Architect – Associate entry is currently dated (`In Progress — Target: 6 Weeks`) and must not ship as-is. Until Werner confirms status/date, keep the credential hidden from public outputs or omit it.
+The AWS Solutions Architect – Associate entry was removed from public outputs after Werner confirmed it was behind schedule. `credentials[]` is currently empty; add credentials only when confirmed.
 
 ### `skills[]`
 
@@ -100,7 +100,7 @@ Production now reads `content/career.json` and `content/views.json` from both th
 
 1. Werner writes or explicitly approves every public passage before the content overhaul launches; see `docs/authored-copy.md` and `docs/content-overhaul-audit.md`.
 2. Keep published note Markdown as the source for `/notes/...` articles.
-3. Keep the work overview and its legacy anchors intact until the content pass decides how each study is presented.
+3. Keep the work overview and its legacy anchors intact; `content/work.yaml` is the public source for selected work studies and supporting entries.
 4. Before publication, run a fact check against `docs/resume-audit.md` and the owner approvals in `docs/authored-copy.md`.
 
 ## Ownership boundaries

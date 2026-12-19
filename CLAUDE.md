@@ -28,11 +28,12 @@ Generated output lives in `build/` (ignored): `build/cv/print/{professional,ats}
 
 - `content/career.json` — canonical career facts: person, positioning, employment, independent/community work, skills, education, writing, credentials.
 - `content/views.json` — per-output editorial views (`website`, `professional`, `ats`): selected entry and highlight IDs, summary/bio, skills groups, display flags. Facts stay in `career.json`.
-- `content/star-stories.yaml` — raw STAR interview stories and the source for the website's work case-study page. Private raw source: do not publish wholesale.
+- `content/work.yaml` — public selected work (lead studies and supporting entries) rendered by the website work page and homepage.
+- `content/star-stories.yaml` — private raw STAR interview archive. It contains unverified claims and is not rendered directly; do not publish wholesale.
 - `resume/build-print.mjs` — renders the professional two-page A4 and ATS single-column Letter HTML from `content/`; validates view IDs.
 - `resume/print.css` — print styles, including `@font-face` paths into `website/public/brand/fonts/`.
 - `resume/export-resume.py` — Playwright export of both PDFs.
-- `website/` — Astro 5 + Tailwind 4 + DaisyUI site. Shared design tokens/components live in `src/assets/styles/site.css`; fonts, logos and portrait live in `public/brand/`. Pages: `/`, `/work`, `/notes` (and note detail), `/cambium`, `/cv`, `/contact`, `/privacy`, `/terms`.
+- `website/` — Astro 5 + Tailwind 4 + DaisyUI site. Shared design tokens/components live in `src/assets/styles/site.css`; fonts, logos and portrait live in `public/brand/`. Pages: `/`, `/work`, `/notes` (and note detail), `/cambium`, `/resume`, `/contact`, `/privacy`, `/terms`.
 - `website/src/pages/resume.astro` consumes `content/career.json` + `content/views.json` (`website` view) and links to the two PDFs via `src/config/contact.ts`.
 - `website/src/pages/cambium.astro` — standalone Cambium-branded WIP page; uses scoped `.cambium-*` styles and its own chrome/theme.
 - `docs/` — content and résumé audits, authored-copy commissioning checklist, content model. These are working documents, not public copy.
@@ -41,7 +42,7 @@ Generated output lives in `build/` (ignored): `build/cv/print/{professional,ats}
 ## Rules
 
 - Do not duplicate career facts between `content/career.json`, templates or generated files.
-- Never alter `content/star-stories.yaml` casually: it feeds work case-study copy and is the only remaining YAML content source.
+- Never render `content/star-stories.yaml` directly or copy its unverified claims; public selected work belongs in `content/work.yaml`. Preserve published note Markdown as the source for `/notes/...` articles.
 - Keep the Cambium page in its own brand theme while sharing fonts/assets; the personal site uses paper/charcoal/copper, Lora/IBM Plex Sans/DM Mono.
 - Do not change the contact form's Formspree endpoint or Turnstile site key; do not submit forms during tests.
 - Website deploy is a manual Cloudflare Pages upload of `website/dist`; see `website/DEPLOYMENT.md`. Do not deploy without an explicit request.

@@ -8,7 +8,7 @@
 export const CONTACT_INFO = {
   // Personal details
   name: 'Werner Bisschoff',
-  jobTitle: 'Software Engineer — Available for Contract',
+  jobTitle: 'Software Engineer',
   location: 'Cape Town',
   country: 'South Africa',
 
@@ -18,34 +18,17 @@ export const CONTACT_INFO = {
 
   // Professional focus — used in knowsAbout, hero, llms.txt, footer, OG descriptions
   expertise: [
-    'Embedded Systems',
+    'Backend Systems',
+    'Embedded Software',
+    'Developer Tooling',
     'Systems Engineering',
-    'System Architecture',
-    'Infrastructure Engineering',
+    'Performance Profiling',
     'Test-Driven Development',
-    'TDD',
-    'Agentic Engineering',
-    'AI Engineering',
-    'AI-Assisted Workflows',
     'Spec-Driven Development',
-    'Performance Optimization',
+    'AI-Assisted Engineering',
   ],
   // Short-form keywords for places that need compact lists (hero, footers)
-  expertiseShort: [
-    'Embedded Systems',
-    'Systems Engineering',
-    'Infrastructure Engineering',
-    'Agentic Engineering',
-    'TDD',
-  ],
-  availability: {
-    '@type': 'Demand',
-    itemOffered: {
-      '@type': 'Service',
-      name: 'Software Engineering Contract',
-      description: 'Freelance software engineer available for contract work, consulting, and part-time engagements.',
-    },
-  },
+  expertiseShort: ['Backend Systems', 'Embedded Software', 'Developer Tooling', 'Systems Engineering', 'TDD'],
 
   // Resume PDF
   resume: {

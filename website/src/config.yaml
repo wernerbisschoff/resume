@@ -13,7 +13,7 @@ metadata:
   title:
     default: Werner Bisschoff — Software Engineer
     template: '%s — Werner Bisschoff'
-  description: 'Werner Bisschoff is a software engineer in Cape Town, South Africa — embedded systems, systems engineering, infrastructure engineering, test-driven development, and agentic AI workflows. Open to freelance, contract, and remote work internationally.'
+  description: 'Werner Bisschoff is a software engineer in Cape Town, South Africa, working across backend systems, embedded software and developer tooling.'
   robots:
     index: true
     follow: true

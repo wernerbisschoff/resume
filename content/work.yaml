@@ -1,0 +1,117 @@
+# Public selected work for /work and the homepage.
+#
+# Approved editorial selection (19 Dec 2026):
+#   Lead studies: SOME/IP performance investigation, DeviaTDD.
+#   Supporting: FiveWest webhook outbox, FARO NFC e-ink R&D, Gremoire community wiki.
+#
+# Raw STAR notes remain in content/star-stories.yaml for future writing; this file is the
+# fact-checked public selection. Do not add metrics or outcomes without evidence.
+
+- id: some-ip-performance-investigation
+  tier: lead
+  title: SOME/IP Performance Investigation
+  category: Systems performance · UMAN Technologies
+  tech:
+    - C++
+    - SOME/IP
+    - perf
+    - Flamegraphs
+  summary: >-
+    Profiling severe latency in a C++ SOME/IP request loop, tracing it to JSON
+    serialization and verbose logging, and helping drive a redesign that phased out JSON.
+  problem: >-
+    A C++ library for customer hardware had severe latency problems. I investigated the
+    performance bottleneck and helped address it.
+  constraints:
+    - Severe latency affected use of the C++ library for customer hardware
+    - The root cause was hidden in the request-handling path
+    - The investigation spanned production and reproduction environments
+  solution: >-
+    I used perf to profile hot paths, generated flamegraphs, and traced the problem to
+    JSON serialization in the request-handling loop. Verbose logging on every JSON
+    operation made it worse. We reduced unnecessary logging as a first step. I then
+    participated in the design discussion and helped drive the architecture redesign that
+    phased out JSON serialization for dynamic payload creation, self-teaching SOME/IP from
+    its specifications to check the new approach's compliance.
+  outcome:
+    - We reduced unnecessary logging in the request loop
+    - The investigation contributed to the team's wider redesign to phase out JSON serialization
+  evidence_note: >-
+    No benchmark data from the original investigation was preserved. The effect is
+    described qualitatively rather than as a measured percentage.
+
+- id: deviatdd
+  tier: lead
+  title: DeviaTDD
+  category: Developer tooling · Independent project
+  tech:
+    - Python
+    - Spec-driven development
+    - TDD
+    - Agent loops
+  link:
+    label: "GitHub: wernerbisschoff/deviatdd"
+    url: https://github.com/wernerbisschoff/deviatdd
+  summary: >-
+    An MIT-licensed Python CLI that orchestrates spec-and-test-driven agent loops with
+    human gates, separating generation from verification.
+  problem: >-
+    AI-assisted development could drift from the intended outcome, and generation and
+    verification were not cleanly separated. I wanted a framework that kept work aligned
+    with the intended outcome and applied across projects and languages.
+  constraints:
+    - AI-assisted development needed structured specifications before coding
+    - Generation and verification needed to be separated
+    - The approach needed to be repeatable across projects and languages
+  solution: >-
+    I designed and published DeviaTDD, a Spec-Driven Development framework that combines
+    Acceptance Test Driven Development, Test Driven Development and Test Driven Agentic
+    Development. Structured specifications before coding create checkpoints that surface
+    misalignment earlier. Generation is separated from verification: Judge is isolated from
+    Green, and failed verification rolls Git back to the red commit.
+  outcome:
+    - Published as an MIT-licensed Python CLI (PyPI package deviatdd, command deviate)
+    - Published technical notes on the micro-loop and SDD layers
+
+- id: fivewest-webhook-outbox
+  tier: supporting
+  title: Durable webhook delivery outbox
+  category: Current work · FiveWest
+  status: In progress
+  summary: >-
+    At FiveWest I am building a dedicated outbox for durable webhook delivery and
+    bringing in an AI-assisted development workflow. I am also working on automated
+    crypto withdrawals.
+
+- id: nfc-e-ink-label-app
+  tier: supporting
+  title: NFC E-Ink Label Application
+  category: Hardware R&D · FARO Africa
+  status: R&D viability study
+  tech:
+    - Expo
+    - Android
+    - NFC
+    - ISO 14443-4
+    - APDU
+  summary: >-
+    As an R&D viability study at FARO Africa, I reverse-engineered a proprietary e-ink
+    image format and built an Expo Android app that generated compatible images and sent
+    them to a display over NFC APDU. The project explored whether e-paper price tags were
+    viable for the retailer.
+
+- id: gremoire-community-wiki
+  tier: supporting
+  title: Gremoire community wiki
+  category: Community software · Divergent Tabletop
+  status: Community project
+  tech:
+    - Elixir/OTP
+    - Phoenix
+    - LiveView
+    - PostgreSQL
+    - CRDT
+  summary: >-
+    Gremoire is the collaborative wiki and knowledge base for Divergent Tabletop, intended
+    for community members to edit and add to as they see fit. I founded the community and
+    built Gremoire as a real-time editing system using Elixir/OTP and CRDTs.

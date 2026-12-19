@@ -6,154 +6,30 @@ import yaml from 'js-yaml';
 const metadata = {
   title: 'Werner Bisschoff — Selected Work',
   description:
-    'Werner Bisschoff is a Cape Town software engineer whose case studies span systems engineering, infrastructure engineering, embedded systems, and test-driven development with agentic AI workflows. Available for contract and remote work.',
+    'Selected work by Werner Bisschoff, a software engineer in Cape Town working across backend systems, embedded software and developer tooling.',
   ignoreTitleTemplate: true,
 };
 
-interface StarStory {
+interface WorkEntry {
   id: string;
-  situation: string;
-  task: string;
-  action: string;
-  result: string;
-  metrics?: string[];
-}
-
-interface CaseStudy {
-  id: string;
+  tier: 'lead' | 'supporting';
   title: string;
   category: string;
-  problem: string;
-  constraints: string[];
-  solution: string;
-  outcome: string[];
-  tech: string[];
+  summary: string;
+  tech?: string[];
+  status?: string;
+  link?: { label: string; url: string };
+  problem?: string;
+  constraints?: string[];
+  solution?: string;
+  outcome?: string[];
+  evidence_note?: string;
 }
 
-interface FeaturedMapping {
-  starId: string;
-  title: string;
-  category: string;
-  tech: string[];
-  constraints: string[];
-}
-
-const starStories = yaml.load(fs.readFileSync('../content/star-stories.yaml', 'utf-8')) as StarStory[];
-
-// Existing curated selection from the work page; kept as-is for the design refresh.
-const featuredMappings: FeaturedMapping[] = [
-  {
-    starId: 'some-ip-performance-investigation',
-    title: 'SOME/IP Performance Investigation',
-    category: 'Systems Performance',
-    tech: ['C++', 'SOME/IP', 'perf', 'Flamegraphs'],
-    constraints: [
-      "Customers couldn't use the software due to severe latency",
-      'Root cause was hidden in complex request handling paths',
-      'Required deep profiling without disrupting production traffic',
-    ],
-  },
-  {
-    starId: 'docker-development-container',
-    title: 'Docker Development Container for Embedded Systems',
-    category: 'Development Infrastructure',
-    tech: ['Docker', 'Embedded Linux', 'CI/CD', 'Networking'],
-    constraints: [
-      'Remote teams needed exact hardware environment replication',
-      'Manual environment setup led to inconsistencies and slow onboarding',
-      'Team skepticism toward local-first Docker approach',
-    ],
-  },
-  {
-    starId: 'finite-state-machine-framework',
-    title: 'Event-Driven FSM Framework',
-    category: 'Embedded Systems',
-    tech: ['C++', 'FreeRTOS', 'IoT', 'State Machines'],
-    constraints: [
-      "Existing C-based approach wasn't memory-safe enough for industrial IoT",
-      'Framework needed to be generic enough for customer to adapt to any system',
-      'Required modern C++ features — templates, RAII, smart pointers',
-    ],
-  },
-  {
-    starId: 'nfc-e-ink-label-app',
-    title: 'NFC E-Ink Label Application',
-    category: 'Mobile & Hardware',
-    tech: ['Expo', 'NFC', 'Android', 'ISO 14443-4', 'APDU'],
-    constraints: [
-      'Proprietary e-ink display protocol with unknown image format',
-      'No documentation available — had to reverse engineer the format',
-      'Part of R&D project with tight exploration timeline',
-    ],
-  },
-  {
-    starId: 'kintree-crdt-architecture',
-    title: 'Kintree CRDT Architecture',
-    category: 'Systems Architecture',
-    tech: ['Elixir', 'Phoenix', 'LiveView', 'CRDT', 'PostgreSQL', 'Rust'],
-    constraints: [
-      'Edit locking would create friction for concurrent users',
-      'Required efficient full-text search alongside CRDT editing state',
-      'Needed real-time sync with sub-second convergence across sessions',
-    ],
-  },
-  {
-    starId: 'deviatdd',
-    title: 'DeviaTDD',
-    category: 'Methodology',
-    tech: ['AI Agentic Workflows', 'TDD', 'ATDD', 'Agentic Coding'],
-    constraints: [
-      'AI-assisted development produced outputs misaligned with intended outcomes',
-      'Vibe-coding lacked deterministic guardrails to keep AI on track',
-      'Needed a repeatable framework applicable across any project or language',
-    ],
-  },
-  {
-    starId: 'astro-website-accessibility',
-    title: 'Divergent Tabletop Community Website',
-    category: 'Web Development',
-    tech: ['Astro', 'WCAG', 'Web Accessibility', 'Lighthouse'],
-    constraints: [
-      'Community includes sensitive content requiring trigger warnings',
-      'Needed WCAG compliance with full keyboard navigation',
-      'Had to handle edge cases like invisible Unicode characters in content',
-    ],
-  },
-];
-
-const caseStudies: CaseStudy[] = featuredMappings.map((mapping) => {
-  const story = starStories.find((s) => s.id === mapping.starId);
-
-  if (!story) {
-    console.warn(`STAR story not found: ${mapping.starId}`);
-    return {
-      id: mapping.starId,
-      title: mapping.title,
-      category: mapping.category,
-      problem: 'Story data not found.',
-      constraints: mapping.constraints,
-      solution: '',
-      outcome: [],
-      tech: mapping.tech,
-    };
-  }
-
-  const outcome: string[] = [story.result];
-  if (story.metrics) story.metrics.forEach((metric) => outcome.push(metric));
-
-  return {
-    id: mapping.starId,
-    title: mapping.title,
-    category: mapping.category,
-    problem: `${story.situation} ${story.task}`,
-    constraints: mapping.constraints,
-    solution: story.action,
-    outcome,
-    tech: mapping.tech,
-  };
-});
-
-const caseStudyNumber = (index: number) => `Study ${String(index + 1).padStart(2, '0')}`;
+const work = yaml.load(fs.readFileSync('../content/work.yaml', 'utf-8')) as WorkEntry[];
+const leadIds = work.filter((entry) => entry.tier === 'lead').map((entry) => entry.id);
+const tierLabel = (entry: WorkEntry) =>
+  entry.tier === 'lead' ? `Lead study ${String(leadIds.indexOf(entry.id) + 1).padStart(2, '0')}` : 'Supporting';
 ---
 
 <Layout metadata={metadata}>
@@ -161,34 +37,38 @@ const caseStudyNumber = (index: number) => `Study ${String(index + 1).padStart(2
     <header class="wrap page-intro">
       <h1>Selected Work</h1>
       <p class="lead">
-        Selected projects spanning embedded systems, infrastructure engineering, and agentic AI workflows.
+        Selected studies and supporting work across systems performance, developer tooling, collaborative software and
+        hardware R&amp;D.
       </p>
     </header>
   </div>
 
   <section class="wrap section-tight" id="case-study-index" aria-labelledby="case-studies">
+    <span id="study-docker-development-container" aria-hidden="true"></span>
+    <span id="study-finite-state-machine-framework" aria-hidden="true"></span>
+    <span id="study-astro-website-accessibility" aria-hidden="true"></span>
     <div class="section-head">
       <div class="section-head__title">
         <span class="section-head__index" aria-hidden="true">01</span>
         <div>
-          <h2 id="case-studies">Case study index</h2>
+          <h2 id="case-studies">Work index</h2>
         </div>
       </div>
     </div>
 
     <div class="study-list">
       {
-        caseStudies.map((study, index) => (
+        work.map((study) => (
           <article class="study-row" id={`index-study-${study.id}`}>
             <div class="study-row__meta">
-              <span class="eyebrow">{caseStudyNumber(index)}</span>
+              <span class="eyebrow">{tierLabel(study)}</span>
               <p class="study-row__org">{study.category}</p>
             </div>
             <div class="study-row__body">
               <h2>
                 <a href={`#study-${study.id}`}>{study.title}</a>
               </h2>
-              <p>{study.problem}</p>
+              <p>{study.summary}</p>
             </div>
             <span class="row-arrow" aria-hidden="true">
               →
@@ -200,8 +80,9 @@ const caseStudyNumber = (index: number) => `Study ${String(index + 1).padStart(2
   </section>
 
   {
-    caseStudies.map((study, index) => (
+    work.map((study) => (
       <article class="study" id={`study-${study.id}`}>
+        {study.id === 'gremoire-community-wiki' && <span id="study-kintree-crdt-architecture" aria-hidden="true" />}
         <div class="page-cover">
           <header class="wrap study-header">
             <p class="study-crumbs">
@@ -213,83 +94,122 @@ const caseStudyNumber = (index: number) => `Study ${String(index + 1).padStart(2
 
         <div class="wrap study-layout">
           <div class="study-main">
-            <section class="prose" id={`problem-${study.id}`}>
-              <h2>Problem</h2>
-              <p>{study.problem}</p>
-            </section>
+            {study.problem && (
+              <section class="prose" id={`problem-${study.id}`}>
+                <h2>Problem</h2>
+                <p>{study.problem}</p>
+              </section>
+            )}
 
-            <section class="prose" id={`constraints-${study.id}`}>
-              <h2>Constraints</h2>
-              <ul>
-                {study.constraints.map((constraint) => (
-                  <li>{constraint}</li>
-                ))}
-              </ul>
-            </section>
+            {study.constraints && (
+              <section class="prose" id={`constraints-${study.id}`}>
+                <h2>Constraints</h2>
+                <ul>
+                  {study.constraints.map((constraint) => (
+                    <li>{constraint}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-            <section class="prose" id={`solution-${study.id}`}>
-              <h2>Solution</h2>
-              <p>{study.solution}</p>
-            </section>
+            {study.solution && (
+              <section class="prose" id={`solution-${study.id}`}>
+                <h2>Solution</h2>
+                <p>{study.solution}</p>
+              </section>
+            )}
 
-            <section class="prose" id={`outcome-${study.id}`}>
-              <h2>Outcome</h2>
-              <ul>
-                {study.outcome.map((result) => (
-                  <li>{result}</li>
-                ))}
-              </ul>
-            </section>
+            {study.outcome && (
+              <section class="prose" id={`outcome-${study.id}`}>
+                <h2>Outcome</h2>
+                <ul>
+                  {study.outcome.map((result) => (
+                    <li>{result}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-            <nav class="study-next" aria-label="Case study navigation">
-              <p class="eyebrow">{index === caseStudies.length - 1 ? 'Back to index' : 'Next study'}</p>
-              {index === caseStudies.length - 1 ? (
-                <a href="#case-study-index">
-                  All case studies <span aria-hidden="true">→</span>
-                </a>
-              ) : (
-                <a href={`#study-${caseStudies[index + 1].id}`}>
-                  {caseStudies[index + 1].title} <span aria-hidden="true">→</span>
-                </a>
-              )}
-              <p>
-                <a href="#case-study-index">← Back to all work</a>
-              </p>
-            </nav>
+            {study.tier === 'supporting' && (
+              <section class="prose" id={`summary-${study.id}`}>
+                <h2>Summary</h2>
+                <p>{study.summary}</p>
+              </section>
+            )}
+
+            {study.evidence_note && (
+              <section class="prose" id={`evidence-${study.id}`}>
+                <h2>Evidence note</h2>
+                <p>{study.evidence_note}</p>
+              </section>
+            )}
           </div>
 
           <aside class="study-aside">
-            <nav class="aside-block" aria-label="On this page">
-              <p class="eyebrow">On this page</p>
-              <ol class="toc">
-                <li>
-                  <a href={`#problem-${study.id}`}>Problem</a>
-                </li>
-                <li>
-                  <a href={`#constraints-${study.id}`}>Constraints</a>
-                </li>
-                <li>
-                  <a href={`#solution-${study.id}`}>Solution</a>
-                </li>
-                <li>
-                  <a href={`#outcome-${study.id}`}>Outcome</a>
-                </li>
-              </ol>
-            </nav>
-            <div class="aside-block">
-              <p class="eyebrow">Tech</p>
-              <ul class="tag-list">
-                {study.tech.map((tech) => (
-                  <li>{tech}</li>
-                ))}
-              </ul>
-            </div>
+            {study.tier === 'lead' && (
+              <nav class="aside-block" aria-label="On this page">
+                <p class="eyebrow">On this page</p>
+                <ol class="toc">
+                  <li>
+                    <a href={`#problem-${study.id}`}>Problem</a>
+                  </li>
+                  <li>
+                    <a href={`#constraints-${study.id}`}>Constraints</a>
+                  </li>
+                  <li>
+                    <a href={`#solution-${study.id}`}>Solution</a>
+                  </li>
+                  <li>
+                    <a href={`#outcome-${study.id}`}>Outcome</a>
+                  </li>
+                  {study.evidence_note && (
+                    <li>
+                      <a href={`#evidence-${study.id}`}>Evidence note</a>
+                    </li>
+                  )}
+                </ol>
+              </nav>
+            )}
+            {study.status && (
+              <div class="aside-block">
+                <p class="eyebrow">Status</p>
+                <p>{study.status}</p>
+              </div>
+            )}
+            {study.tech && study.tech.length > 0 && (
+              <div class="aside-block">
+                <p class="eyebrow">Tech</p>
+                <ul class="tag-list">
+                  {study.tech.map((tech) => (
+                    <li>{tech}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {study.link && (
+              <div class="aside-block">
+                <p class="eyebrow">Project link</p>
+                <p>
+                  <a class="text-link" href={study.link.url} target="_blank" rel="noopener noreferrer">
+                    {study.link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </p>
+              </div>
+            )}
             <p>
               <a class="text-link" href="#case-study-index">
                 <span aria-hidden="true">←</span> All work
               </a>
             </p>
           </aside>
+        </div>
+
+        <div class="wrap">
+          <nav class="study-next" aria-label="Work navigation">
+            <a href="#case-study-index">
+              <span aria-hidden="true">←</span> Back to all work
+            </a>
+          </nav>
         </div>
       </article>
     ))

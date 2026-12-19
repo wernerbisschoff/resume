@@ -1,3 +1,8 @@
+# Private raw STAR interview archive.
+# Current public selected work lives in content/work.yaml and is rendered by the website.
+# Some stories here contain unverified metrics/claims (for example the 80% latency figure
+# and UX outcomes) and are not rendered. Do not copy claims without Werner's confirmation
+# and supporting evidence.
 ---
 - id: some-ip-performance-investigation
   situation: >

@@ -1160,7 +1160,6 @@ main {
   color: var(--copper);
 }
 
-.study-next,
 .note-next {
   margin-top: 40px;
   padding-top: 17px;
@@ -1170,13 +1169,11 @@ main {
   align-items: baseline;
   gap: 6px 22px;
 }
-.study-next .eyebrow,
 .note-next .eyebrow {
   flex-basis: 100%;
   margin: 0;
   font-size: 0.65rem;
 }
-.study-next a,
 .note-next a {
   font-family: var(--font-display);
   font-weight: 700;
@@ -1185,15 +1182,37 @@ main {
   color: var(--ink);
   text-decoration: none;
 }
-.study-next a:hover,
 .note-next a:hover {
   color: var(--copper);
 }
-.study-next p {
+.note-next p {
   font-size: 0.8rem;
   line-height: 1.5;
   color: var(--muted);
   margin: 0;
+}
+.study-next {
+  max-width: 65ch;
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-strong);
+}
+.study-next a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--copper);
+  padding-bottom: 2px;
+}
+.study-next a:hover {
+  color: var(--copper-dark);
+  border-bottom-color: var(--copper-dark);
 }
 
 .study-aside,
@@ -3059,7 +3078,7 @@ main {
     padding-top: 16px;
   }
   .study-aside > p {
-    grid-column: 1 / -1;
+    display: none;
   }
   .note-rail {
     border-bottom: 1px solid var(--rule);
@@ -3199,7 +3218,6 @@ main {
   .limits-box {
     padding: 17px 15px 17px;
   }
-  .study-next,
   .note-next {
     margin-top: 32px;
   }
@@ -3525,6 +3543,7 @@ main {
   margin-top: 24px;
 }
 .study {
+  padding-bottom: clamp(72px, 9vw, 120px);
   scroll-margin-top: 16px;
 }
 .cambium-footer__status {

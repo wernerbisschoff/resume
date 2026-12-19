@@ -115,13 +115,12 @@ function professionalHtml() {
   <article class="page page--one">
     <header class="p-header">
       <div>
-        <p class="p-kicker">Systems engineer · Cape Town, South Africa</p>
+        <p class="p-kicker">${esc(view.eyebrow)}</p>
         <h1>${esc(P.name)}</h1>
-        <p class="p-headline">Firmware, backend systems and developer tooling</p>
+        <p class="p-headline">${esc(view.headline)}</p>
       </div>
       <ul class="p-contact">
         <li><strong>${esc(P.email_public)}</strong></li>
-        <li>${esc(P.phone_legacy)}</li>
         <li>${esc(P.location)}</li>
         <li>${esc(GITHUB)}</li>
         <li>${esc(LINKEDIN)}</li>
@@ -130,7 +129,7 @@ function professionalHtml() {
     </header>
 
     <section class="p-section">
-      <div class="p-section-title"><h2>Profile</h2><span>Systems engineer</span></div>
+      <div class="p-section-title"><h2>Profile</h2><span>Software engineer</span></div>
       <p class="p-summary">${esc(view.summary)}</p>
     </section>
 
@@ -180,7 +179,7 @@ function professionalHtml() {
         <div class="p-aside-block">
           <h2 class="p-aside-title">Links</h2>
           <div class="p-links">
-            <p>${esc(P.email_public)}<br>${esc(P.phone_legacy)}<br>${esc(GITHUB)}<br>${esc(LINKEDIN)}<br>${esc(WEBSITE)}</p>
+            <p>${esc(P.email_public)}<br>${esc(GITHUB)}<br>${esc(LINKEDIN)}<br>${esc(WEBSITE)}</p>
           </div>
         </div>
       </aside>
@@ -230,7 +229,6 @@ function atsHtml() {
 
   const contact = [
     P.email_public,
-    P.phone_legacy,
     P.location,
     GITHUB,
     LINKEDIN,
@@ -256,7 +254,7 @@ function atsHtml() {
 <body class="pdf-ats">
   <article class="ats-doc">
     <h1>${esc(P.name)}</h1>
-    <p class="ats-title">Systems Engineer — Cape Town, South Africa</p>
+    <p class="ats-title">${esc(view.eyebrow)} — ${esc(P.location)}</p>
     <p class="ats-contact">${esc(contact)}</p>
 
     <h2>Professional Summary</h2>
