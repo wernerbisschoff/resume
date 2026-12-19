@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing a proprietary I2C protocol without physical hardware — Werner Bisschoff</title>
+  <meta name="description" content="The customer's WBUS3 protocol ran over I2C on ESP32, and manual testing with hardware was the only check available. I implemented the protocol and a test harness the customer could use without boards on the desk.">
+  <link rel="icon" href="../assets/img/pixel-profile.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/scripts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-name" href="../index.html">Werner Bisschoff</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul><li><a href="../work/" aria-current="page">Work</a></li><li><a href="../notes/">Notes</a></li><li><a href="../cambium/">Cambium</a></li><li><a href="../cv/">CV</a></li><li><a href="../contact/">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+  <main id="main">
+
+  <article class="study">
+    <div class="page-cover">
+      <header class="wrap study-header">
+        <p class="study-crumbs"><a href="index.html">Work</a> <span aria-hidden="true">/</span> Field note 03</p>
+        <h1>Testing a proprietary I2C protocol without physical hardware</h1>
+        <p class="lead">The customer's WBUS3 protocol ran over I2C on ESP32, and manual testing with hardware was the only check available. I implemented the protocol and a test harness the customer could use without boards on the desk.</p>
+        <dl class="meta-list"><div><dt>Context</dt><dd>Ingenics Digital GmbH (through ViVa Outsourcing), remote</dd></div><div><dt>Role</dt><dd>Embedded Software Engineer (contract)</dd></div><div><dt>Role dates</dt><dd>Mar 2023 – May 2024</dd></div><div><dt>Target</dt><dd>ESP32, WBUS3 over I2C</dd></div></dl>
+      </header>
+    </div>
+    <div class="wrap study-layout">
+      <div class="study-main">
+        <section class="prose" id="constraint" aria-labelledby="constraint-heading">
+  <h2 id="constraint-heading">The constraint</h2>
+  <p>The customer needed a proprietary WBUS3 protocol implemented on top of I2C for an embedded system. Manual testing was the only approach available, which tied every verification step to physical hardware access.</p>
+  
+  
+</section>
+
+<section class="prose" id="work" aria-labelledby="work-heading">
+  <h2 id="work-heading">What I did</h2>
+  <p>I acquired ESP32 devices and implemented WBUS3 on the target MCU. The protocol adds flow control, an interrupt line and reset logic on top of standard I2C. I also wrote unit tests and hardware request mocks so the customer could test protocol behaviour without physical hardware.</p>
+  
+  
+</section>
+
+<section class="prose" id="changed" aria-labelledby="changed-heading">
+  <h2 id="changed-heading">What changed</h2>
+  <p>The customer used the testing framework to continue WBUS3 development more reliably. Testing no longer depended on manual hardware access.</p>
+  
+  
+</section>
+
+        <section class="limits-box" aria-labelledby="limits-heading">
+          <p class="eyebrow">Evidence limits</p>
+          <h2 id="limits-heading">What remains uncertain</h2>
+          <ul><li>No mock implementation, test suite or protocol specification is publicly available.</li><li>Test counts and coverage are not recorded in the portfolio sources.</li><li>The customer's continuing use is reported in the existing account; no long-term adoption evidence is attached.</li><li>Exact dates within the Ingenics contract are not recorded.</li></ul>
+        </section>
+        <nav class="study-next" aria-label="Next study">
+          <p class="eyebrow">Next study</p>
+          <a href="docker-dev-container.html">A development container that matches the hardware network <span aria-hidden="true">→</span></a>
+          <p>Field note 04 · UMAN Technologies</p>
+        </nav>
+      </div>
+      <aside class="study-aside">
+        <nav class="aside-block" aria-label="On this page">
+          <p class="eyebrow">On this page</p>
+          <ol class="toc"><li><a href="#constraint">The constraint</a></li><li><a href="#work">What I did</a></li><li><a href="#changed">What changed</a></li></ol>
+        </nav>
+        <div class="aside-block">
+          <p class="eyebrow">Evidence basis</p>
+          <p>First-person account from existing career sources. No external artefacts are attached to this prototype.</p>
+        </div>
+        <div class="aside-block">
+          <p class="eyebrow">Attribution</p>
+          <p>My contribution is described alongside team work where the sources do not separate them.</p>
+        </div>
+        <p><a class="text-link" href="index.html"><span aria-hidden="true">←</span> All work</a></p>
+      </aside>
+    </div>
+  </article>
+  
+  </main>
+  <footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="site-footer__name">Werner Bisschoff</p>
+        <p class="site-footer__role">Systems engineer · Cape Town, South Africa</p>
+      </div>
+      <ul class="footer-links" aria-label="Elsewhere">
+        <li><a href="https://github.com/wernerbisschoff">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/wbisschoff">LinkedIn</a></li>
+        <li><a href="../cv/">CV</a></li>
+        <li><a href="mailto:contact@bisschoff.dev">Email</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 Werner Bisschoff</p>
+      <span class="prototype-chip">Design prototype — not production</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

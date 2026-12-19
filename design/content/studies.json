@@ -1,0 +1,263 @@
+{
+  "someip-latency": {
+    "id": "someip-latency",
+    "kind": "Investigation",
+    "number": "01",
+    "org": "UMAN Technologies",
+    "title": "Tracing a latency problem in a C++ library",
+    "dek": "A C++ library for customer hardware was slow enough that customers could not use it. I profiled the request path, found JSON serialization and verbose logging in the hot loop, and split the response into two changes: a config toggle I owned, and a redesign the team drove.",
+    "meta": [
+      ["Context", "UMAN Technologies, Cape Town"],
+      ["Role", "Software Developer"],
+      ["Role dates", "Mar 2021 – Dec 2022"],
+      ["Focus", "C++, perf, SOME/IP, JSON serialization"]
+    ],
+    "sections": [
+      {
+        "id": "problem",
+        "heading": "The problem",
+        "paragraphs": [
+          "The team's C++ library for customer hardware had severe latency issues. Customers could not use the software at all. I was asked to investigate and fix the performance bottleneck."
+        ]
+      },
+      {
+        "id": "investigation",
+        "heading": "What I measured and found",
+        "paragraphs": [
+          "I used <code>perf</code> to profile hot paths during live requests and generated flamegraphs. The trace led to two costs inside the request-handling loop: JSON serialization for dynamic payloads, and verbose logging on every JSON operation, which made the serialization cost worse."
+        ],
+        "note": "The flamegraphs and raw profiler output are not preserved in the current portfolio sources. The request-loop diagram below is a labelled explanation of the finding, not a reconstructed profile."
+      },
+      {
+        "id": "changes",
+        "heading": "Two changes, two owners",
+        "paragraphs": [
+          "The immediate fix and the structural fix were not the same piece of work. Separating them keeps the attribution honest."
+        ],
+        "attribution": [
+          {
+            "label": "My change · immediate",
+            "title": "Disable verbose logging with a configuration toggle",
+            "body": "Removing unnecessary logging was a small, reversible change I could make in the existing system. In the recorded result, that toggle alone improved latency by approximately 80% on some request calls.",
+            "tag": "Observed result recorded in existing source"
+          },
+          {
+            "label": "Team change · structural",
+            "title": "Phase out JSON from dynamic payload creation",
+            "body": "I participated in the design discussions and helped drive an architecture redesign to phase out JSON serialization entirely. I also self-taught SOME/IP from its specifications so I could check that the new approach remained spec-compliant. The existing account records the redesign as eliminating the long-term bottleneck and restoring customer functionality.",
+            "tag": "Shared architecture work; not solely my implementation"
+          }
+        ]
+      },
+      {
+        "id": "evidence",
+        "heading": "What the record supports",
+        "paragraphs": [
+          "This study is based on a first-person account of the investigation in the existing career sources. It supports a clear narrative: measure first, separate the reversible mitigation from the structural redesign, and keep the two attributions distinct.",
+          "It does not yet support a benchmark claim. The ~80% figure applies to some request calls in the recorded test context, not to all traffic. The baseline hardware, workload, measurement method and before/after data are not recorded in the portfolio sources."
+        ]
+      }
+    ],
+    "limits": {
+      "title": "What remains uncertain",
+      "items": [
+        "No flamegraph, raw perf output, source diff, issue or benchmark harness is preserved here.",
+        "The ~80% latency improvement is owner-reported and qualified as 'some request calls'.",
+        "The split between my contribution and the team's redesign is recorded at the level of participation, not individual changes.",
+        "The long-term redesign outcome — restoring customer functionality — is reported in the existing source but has no independent post-redesign measurement in the portfolio.",
+        "The narrative is written after the fact; exact dates within the UMAN role are not established."
+      ]
+    },
+    "next": "testing-framework"
+  },
+  "testing-framework": {
+    "id": "testing-framework",
+    "kind": "Field note",
+    "number": "02",
+    "org": "FARO Africa",
+    "title": "Running tests on every PR when the base suite changed the database",
+    "dek": "There were no automated tests at FARO, and the ERPNext/Frappe suite modified its own database, so running it twice could give different answers. I built a testing path the team could trust in CI.",
+    "meta": [
+      ["Context", "FARO Africa, Cape Town"],
+      ["Role", "Full-Stack Software Engineer"],
+      ["Role dates", "Aug 2024 – Nov 2025"],
+      ["Constraint", "No allocated time; non-reproducible base test suite"]
+    ],
+    "sections": [
+      {
+        "id": "constraint",
+        "heading": "The constraint",
+        "paragraphs": [
+          "The codebase had no automated tests. The ERPNext/Frappe testing suite modified the database, so running it twice could produce different results. Testing was not only unautomated; the available base suite could not be trusted as a repeatable signal. There was no allocated time to build testing infrastructure."
+        ]
+      },
+      {
+        "id": "work",
+        "heading": "What I did",
+        "paragraphs": [
+          "I championed the creation of a testing framework despite the lack of allocated time. I worked around the Frappe suite's faults, fixed CI configuration where needed, and wrote regression and integration tests for the most critical functionality, backfilling tests for existing code."
+        ]
+      },
+      {
+        "id": "changed",
+        "heading": "What changed",
+        "paragraphs": [
+          "The tests were integrated into GitHub CI and ran on all pull requests. The team gained automated regression coverage for critical paths."
+        ]
+      }
+    ],
+    "limits": {
+      "title": "What remains uncertain",
+      "items": [
+        "Coverage was never quantified in the existing sources; the tests target critical functionality, not the whole application.",
+        "The exact CI workaround is not documented in the portfolio, so it cannot be reviewed or reproduced here.",
+        "No test counts, CI logs or repository links are available.",
+        "Maintenance of the suite after this role is unknown."
+      ]
+    },
+    "next": "wbus3-mocks"
+  },
+  "wbus3-mocks": {
+    "id": "wbus3-mocks",
+    "kind": "Field note",
+    "number": "03",
+    "org": "Ingenics Digital GmbH",
+    "title": "Testing a proprietary I2C protocol without physical hardware",
+    "dek": "The customer's WBUS3 protocol ran over I2C on ESP32, and manual testing with hardware was the only check available. I implemented the protocol and a test harness the customer could use without boards on the desk.",
+    "meta": [
+      ["Context", "Ingenics Digital GmbH (through ViVa Outsourcing), remote"],
+      ["Role", "Embedded Software Engineer (contract)"],
+      ["Role dates", "Mar 2023 – May 2024"],
+      ["Target", "ESP32, WBUS3 over I2C"]
+    ],
+    "sections": [
+      {
+        "id": "constraint",
+        "heading": "The constraint",
+        "paragraphs": [
+          "The customer needed a proprietary WBUS3 protocol implemented on top of I2C for an embedded system. Manual testing was the only approach available, which tied every verification step to physical hardware access."
+        ]
+      },
+      {
+        "id": "work",
+        "heading": "What I did",
+        "paragraphs": [
+          "I acquired ESP32 devices and implemented WBUS3 on the target MCU. The protocol adds flow control, an interrupt line and reset logic on top of standard I2C. I also wrote unit tests and hardware request mocks so the customer could test protocol behaviour without physical hardware."
+        ]
+      },
+      {
+        "id": "changed",
+        "heading": "What changed",
+        "paragraphs": [
+          "The customer used the testing framework to continue WBUS3 development more reliably. Testing no longer depended on manual hardware access."
+        ]
+      }
+    ],
+    "limits": {
+      "title": "What remains uncertain",
+      "items": [
+        "No mock implementation, test suite or protocol specification is publicly available.",
+        "Test counts and coverage are not recorded in the portfolio sources.",
+        "The customer's continuing use is reported in the existing account; no long-term adoption evidence is attached.",
+        "Exact dates within the Ingenics contract are not recorded."
+      ]
+    },
+    "next": "docker-dev-container"
+  },
+  "docker-dev-container": {
+    "id": "docker-dev-container",
+    "kind": "Field note",
+    "number": "04",
+    "org": "UMAN Technologies",
+    "title": "A development container that matches the hardware network",
+    "dek": "Remote developers were each building an environment for embedded Linux hardware, with inconsistent results and slow onboarding. I made a Docker container that reproduced the hardware environment, VLANs and networking included.",
+    "meta": [
+      ["Context", "UMAN Technologies, Cape Town"],
+      ["Role", "Software Developer"],
+      ["Role dates", "Mar 2021 – Dec 2022"],
+      ["Constraint", "Embedded Linux, VLAN and networking configuration"]
+    ],
+    "sections": [
+      {
+        "id": "constraint",
+        "heading": "The constraint",
+        "paragraphs": [
+          "Remote teams developing software for an embedded Linux hardware system each set up their own environment manually. Setups were inconsistent, onboarding was slow, and developers needed to develop and test reliably without physical hardware regardless of their local setup."
+        ]
+      },
+      {
+        "id": "work",
+        "heading": "What I did",
+        "paragraphs": [
+          "I proactively created a Dockerfile that replicated the hardware environment, including VLAN and networking configuration, matching production. A team member was sceptical and preferred pushing images to a remote service; I argued for the simpler local-first approach and convinced them."
+        ]
+      },
+      {
+        "id": "changed",
+        "heading": "What changed",
+        "paragraphs": [
+          "Setup time dropped from hours to under an hour. Remote teams could run and test the full system without physical hardware, and onboarding new engineers became faster."
+        ]
+      }
+    ],
+    "limits": {
+      "title": "What remains uncertain",
+      "items": [
+        "The setup-time reduction is an owner-reported range from the existing source, not a timed study.",
+        "The Dockerfile and networking configuration are not public and cannot be inspected here.",
+        "No measurements of onboarding time or environment drift are recorded.",
+        "The debate with a sceptical teammate is described in the source; the counter-arguments are not documented in detail."
+      ]
+    },
+    "next": "crdt-editing"
+  },
+  "crdt-editing": {
+    "id": "crdt-editing",
+    "kind": "Field note",
+    "number": "05",
+    "org": "Divergent Tabletop",
+    "title": "Concurrent editing without lock conflicts",
+    "dek": "For Divergent Tabletop's collaborative wiki, edit locks were the first design. They also meant users could be locked out of pages. I moved the editing model to CRDTs, then had to make the Elixir side hold up under concurrent edits.",
+    "meta": [
+      ["Context", "Divergent Tabletop · community leadership software project"],
+      ["Role", "Founder and Host (existing sources also use 'Principal Systems Architect')"],
+      ["Dates", "Jul 2025 – Present"],
+      ["Stack", "Elixir/OTP, Rust-backed y_ex CRDT, PostgreSQL"]
+    ],
+    "sections": [
+      {
+        "id": "constraint",
+        "heading": "The constraint",
+        "paragraphs": [
+          "The collaborative wiki started with an edit-locking approach. Locks could leave users locked out of pages and introduce waiting; I wanted simultaneous editing without lock conflicts. The system also needed full-text search, and had to stay operable by a small community without a separate search or operations team."
+        ]
+      },
+      {
+        "id": "work",
+        "heading": "What I did",
+        "paragraphs": [
+          "I chose CRDTs via <code>y_ex</code>, a Rust-backed library, to handle concurrent edits without locks. I designed the PostgreSQL schema with dual storage: a CRDT field for editing and a raw text field for full-text search, keeping room for future AI moderation. I used Elixir's Registry for O(1) lookup from page IDs to EditLock GenServer PIDs, and designed a dynamic BEAM supervision tree with one_for_one isolation so each page-editing session runs in its own process subtree.",
+          "On the write path, in-memory GenServer buffers with threshold-based flush limit direct database transactions under sustained edit load. A Rust-backed CRDT synchronization layer uses actor-based concurrency and binary delta serialization. Multi-tenant rows are isolated with PostgreSQL Row-Level Security and transaction-scoped parameters; Ecto.Multi atomic chains and Oban transactional workers keep multi-stage edits all-or-nothing."
+        ]
+      },
+      {
+        "id": "changed",
+        "heading": "What the design works towards",
+        "paragraphs": [
+          "The CRDT approach removes edit-lock conflicts: multiple users can edit simultaneously while the dual-storage schema supports search without a separate search engine. The existing source records sub-50ms convergence latency across distributed editing sessions and zero lock conflicts."
+        ]
+      }
+    ],
+    "limits": {
+      "title": "What remains uncertain",
+      "items": [
+        "No public deployment, concurrency figures, user counts or load benchmark support the reported sub-50ms convergence latency; the measurement conditions are not preserved.",
+        "The schema allows for future AI moderation, but that capability is not implemented or claimed.",
+        "Existing career sources use two titles for the role — 'Founder and Host' and 'Principal Systems Architect'. The CV should use one approved title.",
+        "The community software is not publicly linked in the current portfolio, so architecture and outcomes cannot be inspected independently.",
+        "This is community leadership software, not an employer product or a commercial SaaS claim."
+      ]
+    },
+    "next": "someip-latency"
+  }
+}

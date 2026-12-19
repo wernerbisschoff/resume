@@ -1,0 +1,277 @@
+/* Print documents: two-page professional résumé and ATS single-column résumé. */
+
+@font-face {
+  font-family: "Lora";
+  src: url("fonts/Lora_400Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("fonts/Lora_700Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/IBMPlexSans_400Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/IBMPlexSans_700Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("fonts/DMMono_400Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+/* ==========================================================================
+   Professional two-page PDF
+   ========================================================================== */
+body.pdf-professional {
+  background: #d8d2c5;
+  color: #272521;
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+  font-size: 9.2pt;
+  line-height: 1.43;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.pdf-professional .page {
+  width: 210mm;
+  height: 297mm;
+  padding: 15mm 17mm 13mm;
+  background: #f8f6f0;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.pdf-professional .page + .page { page-break-before: always; break-before: page; }
+.pdf-professional a { color: #272521; text-decoration: none; }
+
+.pdf-professional .p-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12mm;
+  padding-bottom: 5mm;
+  border-bottom: 0.6pt solid #272521;
+}
+.pdf-professional .p-kicker {
+  margin: 0 0 2.2mm;
+  font-family: "DM Mono", monospace;
+  font-size: 7pt;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #954323;
+}
+.pdf-professional h1 {
+  margin: 0;
+  font-family: "Lora", Georgia, serif;
+  font-weight: 700;
+  font-size: 27pt;
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+}
+.pdf-professional .p-headline {
+  margin: 2mm 0 0;
+  font-family: "Lora", Georgia, serif;
+  font-size: 11pt;
+  color: #4f4b43;
+}
+.pdf-professional .p-contact {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: right;
+  font-size: 7.9pt;
+  line-height: 1.55;
+  color: #4f4b43;
+  flex: none;
+}
+.pdf-professional .p-contact strong { font-weight: 700; color: #272521; }
+
+.pdf-professional .p-section { margin-top: 5.2mm; }
+.pdf-professional .p-section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6mm;
+  margin: 0 0 2.8mm;
+  padding-top: 2mm;
+  border-top: 0.6pt solid #272521;
+}
+.pdf-professional .p-section-title h2 {
+  margin: 0;
+  font-family: "Lora", Georgia, serif;
+  font-size: 12.5pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.pdf-professional .p-section-title span {
+  font-family: "DM Mono", monospace;
+  font-size: 6.4pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #625c52;
+}
+.pdf-professional .p-summary { margin: 0; max-width: 176mm; color: #272521; }
+.pdf-professional .p-entry { margin-bottom: 3.9mm; break-inside: avoid; }
+.pdf-professional .p-entry:last-child { margin-bottom: 0; }
+.pdf-professional .p-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6mm;
+}
+.pdf-professional .p-role {
+  margin: 0;
+  font-family: "Lora", Georgia, serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.pdf-professional .p-dates {
+  flex: none;
+  font-family: "DM Mono", monospace;
+  font-size: 7.2pt;
+  color: #4f4b43;
+  white-space: nowrap;
+}
+.pdf-professional .p-org {
+  margin: 0.5mm 0 0.9mm;
+  font-size: 8.7pt;
+  color: #4f4b43;
+}
+.pdf-professional .p-org strong { color: #272521; font-weight: 700; }
+.pdf-professional .p-type {
+  margin: 0 0 1.2mm;
+  font-family: "DM Mono", monospace;
+  font-size: 6.2pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #954323;
+}
+.pdf-professional .p-entry ul { margin: 0; padding-left: 4mm; }
+.pdf-professional .p-entry li { margin: 0 0 0.85mm; padding-left: 0.6mm; }
+.pdf-professional .p-entry li::marker { color: #954323; }
+.pdf-professional .p-entry p { margin: 0 0 1.1mm; color: #272521; }
+
+.pdf-professional .page-two-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.82fr);
+  gap: 11mm;
+  align-items: start;
+}
+.pdf-professional .page-two-grid .p-section:first-child { margin-top: 0; }
+.pdf-professional .p-aside-block + .p-aside-block { margin-top: 5.2mm; }
+.pdf-professional .p-skill-group { margin-bottom: 2.6mm; }
+.pdf-professional .p-skill-group:last-child { margin-bottom: 0; }
+.pdf-professional .p-skill-label {
+  margin: 0 0 0.5mm;
+  font-family: "DM Mono", monospace;
+  font-size: 6.4pt;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #954323;
+}
+.pdf-professional .p-skill-items { margin: 0; font-size: 8.5pt; line-height: 1.45; color: #272521; }
+.pdf-professional .p-education p { margin: 0 0 1mm; font-size: 8.7pt; }
+.pdf-professional .p-writing { margin: 0; padding: 0; list-style: none; }
+.pdf-professional .p-writing li { margin-bottom: 1.6mm; font-size: 8.3pt; line-height: 1.4; }
+.pdf-professional .p-writing span { display: block; font-family: "DM Mono", monospace; font-size: 6.5pt; color: #625c52; }
+.pdf-professional .p-page-footer {
+  margin-top: auto;
+  padding-top: 3mm;
+  border-top: 0.5pt solid #d5cdbc;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5mm;
+  font-family: "DM Mono", monospace;
+  font-size: 6.4pt;
+  letter-spacing: 0.03em;
+  color: #625c52;
+}
+.pdf-professional .page--two .p-page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 3mm;
+  margin-bottom: 5mm;
+  border-bottom: 0.6pt solid #272521;
+  font-family: "DM Mono", monospace;
+  font-size: 6.8pt;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #625c52;
+}
+.pdf-professional .page--two .p-page-head strong { color: #272521; font-weight: 400; }
+.pdf-professional .p-aside-title {
+  margin: 0 0 2.4mm;
+  padding-top: 2mm;
+  border-top: 0.6pt solid #272521;
+  font-family: "Lora", Georgia, serif;
+  font-size: 11.5pt;
+  line-height: 1.15;
+}
+.pdf-professional .p-links { font-size: 7.8pt; line-height: 1.55; color: #4f4b43; }
+.pdf-professional .p-links p { margin: 0; }
+
+@media print {
+  body.pdf-professional { background: transparent; }
+  .pdf-professional .page { margin: 0; }
+}
+
+/* ==========================================================================
+   ATS single-column PDF — plain text flow, no columns, no decorative graphics
+   ========================================================================== */
+body.pdf-ats {
+  background: #fff;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.38;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.pdf-ats .ats-doc { max-width: 7.5in; margin: 0 auto; padding: 0.55in 0.65in; }
+.pdf-ats h1 { margin: 0 0 2pt; font-family: Arial, Helvetica, sans-serif; font-size: 20pt; line-height: 1.1; font-weight: 700; }
+.pdf-ats .ats-title { margin: 0 0 5pt; font-size: 11pt; font-weight: 700; }
+.pdf-ats .ats-contact { margin: 0 0 11pt; font-size: 9.5pt; line-height: 1.45; }
+.pdf-ats h2 {
+  margin: 12pt 0 5pt;
+  padding: 0 0 2pt;
+  border-bottom: 0.75pt solid #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.pdf-ats h3 { margin: 8pt 0 1pt; font-size: 10pt; font-weight: 700; }
+.pdf-ats .ats-role { margin: 8pt 0 0; font-size: 10pt; font-weight: 700; }
+.pdf-ats .ats-org { margin: 0 0 3pt; font-size: 9.5pt; }
+.pdf-ats p { margin: 0 0 4pt; }
+.pdf-ats ul { margin: 2pt 0 4pt; padding-left: 16pt; }
+.pdf-ats li { margin: 0 0 2pt; }
+.pdf-ats .ats-skill { margin: 0 0 2.5pt; }
+.pdf-ats .ats-entry { break-inside: avoid; }
+.pdf-ats a { color: #111; text-decoration: none; }
+
+@page { margin: 0; }
+@media print {
+  body.pdf-ats { background: #fff; }
+  .pdf-ats .ats-doc { max-width: none; margin: 0; padding: 0; }
+}

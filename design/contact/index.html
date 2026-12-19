@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Werner Bisschoff</title>
+  <meta name="description" content="Contact Werner Bisschoff by email or the contact form.">
+  <link rel="icon" href="../assets/img/pixel-profile.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/scripts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-name" href="../index.html">Werner Bisschoff</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul><li><a href="../work/">Work</a></li><li><a href="../notes/">Notes</a></li><li><a href="../cambium/">Cambium</a></li><li><a href="../cv/">CV</a></li><li><a href="../contact/" aria-current="page">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+  <main id="main">
+
+  <div class="page-cover">
+    <header class="wrap page-intro">
+      <h1>Get in touch.</h1>
+      <p class="lead">Email works best for engineering roles, technical questions and Cambium conversations. I'm based in Cape Town.</p>
+    </header>
+  </div>
+  <section class="wrap section-tight contact-layout" aria-label="Contact details and form">
+    <div class="contact-details">
+      <p class="eyebrow">Direct</p>
+      <ul class="contact-list">
+        <li><a href="mailto:contact@bisschoff.dev">contact@bisschoff.dev</a></li>
+        <li>Cape Town, South Africa</li>
+      </ul>
+      <p class="eyebrow">Elsewhere</p>
+      <ul class="contact-list">
+        <li><a href="https://github.com/wernerbisschoff">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/wbisschoff">LinkedIn</a></li>
+      </ul>
+      <div class="plain-note">
+        <p class="eyebrow">Privacy in production</p>
+        <p>The production site currently uses Formspree for the form and Cloudflare Turnstile for bot protection. This prototype does not send anything.</p>
+      </div>
+    </div>
+    <form class="contact-form" action="#" method="post" data-prototype-form novalidate="false" aria-labelledby="form-title">
+      <div class="form-head">
+        <p class="eyebrow">Message</p>
+        <h2 id="form-title">Send a message</h2>
+        <p>Required fields are marked. Used to reply to your message only.</p>
+      </div>
+      <div class="field">
+        <label for="name">Name <span aria-hidden="true">*</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email <span aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" type="text">
+      </div>
+      <div class="field">
+        <label for="message">Message <span aria-hidden="true">*</span></label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary">Send message</button>
+        <p class="form-note">Prototype only: this form is disconnected and sends nothing. In production it retains Formspree + Cloudflare Turnstile.</p>
+      </div>
+      <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+    </form>
+  </section>
+  
+  </main>
+  <footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="site-footer__name">Werner Bisschoff</p>
+        <p class="site-footer__role">Systems engineer · Cape Town, South Africa</p>
+      </div>
+      <ul class="footer-links" aria-label="Elsewhere">
+        <li><a href="https://github.com/wernerbisschoff">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/wbisschoff">LinkedIn</a></li>
+        <li><a href="../cv/">CV</a></li>
+        <li><a href="mailto:contact@bisschoff.dev">Email</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 Werner Bisschoff</p>
+      <span class="prototype-chip">Design prototype — not production</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

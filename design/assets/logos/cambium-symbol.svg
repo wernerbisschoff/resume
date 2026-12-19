@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+<title>Cambium — symbol currentColor</title>
+<g transform="translate(4 4) scale(1)">
+<g id="splice" fill="currentColor">
+  <path id="left" d="M0 0H29V17L9 37V64H0Z"/>
+  <path id="layer" fill="currentColor" d="M36 0H48V24.5L28 44.5V64H16V39.5L36 19.5Z"/>
+  <path id="right" transform="rotate(180 32 32)" d="M0 0H29V17L9 37V64H0Z"/>
+</g>
+</g>
+</svg>

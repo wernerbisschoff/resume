@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV — Werner Bisschoff</title>
+  <meta name="description" content="Curriculum vitae for Werner Bisschoff, systems engineer across embedded firmware, backend systems and developer tooling.">
+  <link rel="icon" href="../assets/img/pixel-profile.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/scripts.js" defer></script>
+</head>
+<body class="page-cv">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-name" href="../index.html">Werner Bisschoff</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul><li><a href="../work/">Work</a></li><li><a href="../notes/">Notes</a></li><li><a href="../cambium/">Cambium</a></li><li><a href="../cv/" aria-current="page">CV</a></li><li><a href="../contact/">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+  <main id="main">
+
+  <article class="cv">
+    <div class="page-cover">
+      <header class="wrap cv-header">
+        <div class="cv-header__id">
+          <img class="pixel-portrait" src="../assets/img/pixel-profile.png" alt="Pixel portrait of Werner Bisschoff" width="84" height="85">
+          <div>
+            <h1>Werner Bisschoff</h1>
+            <p class="cv-subtitle">Systems engineer · firmware, backend systems &amp; developer tooling</p>
+          </div>
+        </div>
+        <p class="lead">Systems engineer with a background in embedded firmware, automotive networking, backend services and infrastructure. I work on making software changes checkable — from Python hardware mocks and development containers to DeviaTDD and Cambium, tools for keeping AI-assisted changes tied to intent and proof.</p>
+        <p class="cv-bio">I also founded Divergent Tabletop, a neurodivergent-focused peer community where I build the community's collaborative software and run its operations. Before moving into industry, I lectured introductory Python and C++ at North-West University.</p>
+        <div class="btn-row cv-downloads">
+          <a class="btn btn--primary" href="../rendered/W_Bisschoff_Resume_Two_Page.pdf">Download two-page PDF</a>
+          <a class="btn" href="../rendered/W_Bisschoff_Resume_ATS.pdf">Download ATS PDF</a>
+          <a class="text-link" href="mailto:contact@bisschoff.dev">contact@bisschoff.dev</a>
+        </div>
+      </header>
+    </div>
+
+    <div class="wrap cv-layout">
+      <div class="cv-main">
+        <section class="cv-section" aria-labelledby="cv-experience">
+          <div class="cv-section__head">
+            <h2 id="cv-experience">Professional experience</h2>
+            <span class="cv-section__meta">Employment only · reverse chronological</span>
+          </div>
+          <article class="cv-entry">
+  <div class="cv-entry__head">
+    <h3>Software Engineer</h3>
+    <p class="cv-entry__dates">Aug 2026 – Present</p>
+  </div>
+  <p class="cv-entry__org"><strong>FiveWest</strong> · Cape Town</p>
+  <p class="cv-entry__type">Employment</p>
+  <ul><li>Built a dedicated outbox for durable webhook delivery.</li>
+<li>Bringing a dedicated AI workflow for spec-and-test-driven development into the team.</li></ul>
+</article>
+<article class="cv-entry">
+  <div class="cv-entry__head">
+    <h3>Full-Stack Software Engineer</h3>
+    <p class="cv-entry__dates">Aug 2024 – Nov 2025</p>
+  </div>
+  <p class="cv-entry__org"><strong>FARO Africa</strong> · Cape Town</p>
+  <p class="cv-entry__type">Employment</p>
+  <ul><li>Extended ERPNext with Python, JavaScript and SQL across workflows, pricing logic and operational reporting.</li>
+<li>Built an Expo Android app that sends e-paper price-tag images and card operations over NFC (ISO 14443-4 APDUs).</li>
+<li>Reverse-engineered a proprietary e-ink image format and APDU transfer as an R&amp;D viability study for shelf labels.</li>
+<li>Provisioned AWS infrastructure with Pulumi; deployed Inngest and PayloadCMS services.</li>
+<li>Architected the migration of internal Retool workflows to Expo/React Native to reduce vendor licensing overhead.</li>
+<li>Championed a testing framework despite no allocated time; worked around Frappe's non-reproducible suite and backfilled regression and integration tests that ran on GitHub CI for every PR.</li>
+<li>Pushed back on a training-gap framing for warehouse errors; identified poor UX as the cause and drove fewer-tap changes the team adopted.</li>
+<li>Introduced LLM-assisted debugging and development workflows.</li>
+<li>Engineered lock-free asynchronous device management services bridging hardware peripherals with application layers.</li>
+<li>Designed ISO 14443-4 NFC communication architectures for e-paper display nodes and secure card reader matrices.</li>
+<li>Built Python hardware peripheral simulators to catch edge-case device state corruptions before flashing.</li></ul>
+</article>
+<article class="cv-entry">
+  <div class="cv-entry__head">
+    <h3>Embedded Software Engineer</h3>
+    <p class="cv-entry__dates">Mar 2023 – May 2024</p>
+  </div>
+  <p class="cv-entry__org"><strong>Ingenics Digital GmbH</strong> (through ViVa Outsourcing) · Remote</p>
+  <p class="cv-entry__type">Contract</p>
+  <ul><li>Designed an event-driven finite state machine framework in C++ and FreeRTOS for I2C industrial IoT devices; the customer built its customer-facing products on it.</li>
+<li>Developed ESP32 applications in C/C++ with ESP-IDF, a configurable BLE stack, TinyFrame protocol and FOTA updates.</li>
+<li>Implemented proprietary WBUS3 over I2C (flow control, interrupt line, reset) on ESP32, with unit tests and hardware request mocks so development could continue without physical hardware.</li>
+<li>Developed Cap'n Proto IPC over serial lines with sub-millisecond serialization latency.</li>
+<li>Built Python tooling for serial/BLE communication, hardware mocks and async pytest workflows.</li>
+<li>Built modular Python automation for internal configuration schema validation and declarative data pipelines.</li>
+<li>Developed an active object within the QP real-time embedded framework (QSPY) to simulate device behaviour.</li></ul>
+</article>
+<article class="cv-entry">
+  <div class="cv-entry__head">
+    <h3>Software Developer</h3>
+    <p class="cv-entry__dates">Mar 2021 – Dec 2022</p>
+  </div>
+  <p class="cv-entry__org"><strong>UMAN Technologies</strong> · Cape Town</p>
+  <p class="cv-entry__type">Employment</p>
+  <ul><li>Used perf and flamegraphs to trace latency in a C++ SOME/IP request loop to JSON serialization and verbose logging; disabling unnecessary logging via a config toggle reduced latency by approximately 80% on some request calls.</li>
+<li>Participated in design discussions and helped drive an architecture redesign to phase out JSON serialization from dynamic payload creation; also self-taught SOME/IP from specifications to check the new approach's compliance.</li>
+<li>Sole owner of the IPC service layer: studied the existing node schema, designed node structures and data contracts, and implemented the communication layer consumed by the frontend.</li>
+<li>Built Python SOME/IP hardware mocks simulating request/response behaviour and integrated them into CI so automated tests ran without physical hardware.</li>
+<li>Created a Docker development container replicating the hardware environment, including VLAN and networking; setup time reduced from hours to under an hour for remote teams.</li>
+<li>Built IPC/RPC layers in C++ and Python with Cap'n Proto; led a small team using Agile practices.</li></ul>
+</article>
+<article class="cv-entry">
+  <div class="cv-entry__head">
+    <h3>Junior Lecturer</h3>
+    <p class="cv-entry__dates">Feb 2020 – Dec 2020</p>
+  </div>
+  <p class="cv-entry__org"><strong>North-West University</strong> · Potchefstroom</p>
+  <p class="cv-entry__type">Employment</p>
+  <ul><li>Lectured Introduction to Programming in Python and C++ to first-year IT students in remote and in-person settings.</li></ul>
+</article>
+        </section>
+
+        <section class="cv-section" aria-labelledby="cv-independent">
+          <div class="cv-section__head">
+            <h2 id="cv-independent">Independent &amp; community</h2>
+            <span class="cv-section__meta">Not employment · clearly separated</span>
+          </div>
+          <article class="cv-entry cv-entry--independent">
+  <div class="cv-entry__head">
+    <h3>DeviaTDD</h3>
+    <p class="cv-entry__dates">May 2026 – Present</p>
+  </div>
+  <p class="cv-entry__type">Independent project · open source</p>
+  <p class="cv-entry__role">Author and maintainer</p>
+  <p class="cv-entry__status">MIT-licensed Python CLI; PyPI package deviatdd, CLI deviate.</p>
+  <ul><li>Separates generation from verification: Judge is isolated from Green, and failed verification rolls Git back to the red commit.</li>
+<li>Combines acceptance-test-driven development, TDD and test-driven agentic development so structured specifications surface misalignment before implementation.</li>
+<li>Published technical notes on the micro-loop, branch claims and append-only ledgers.</li></ul>
+  <p class="cv-entry__link"><a href="https://github.com/wernerbisschoff/deviatdd">github.com/wernerbisschoff/deviatdd</a></p>
+</article>
+<article class="cv-entry cv-entry--independent">
+  <div class="cv-entry__head">
+    <h3>Cambium</h3>
+    
+  </div>
+  <p class="cv-entry__type">Independent project · in development</p>
+  <p class="cv-entry__role">Author</p>
+  <p class="cv-entry__status">In development. Design and a runnable check example exist; there is no runner yet.</p>
+  <ul><li>Defines a supervised loop — Seed, Grow, Verify, Learn — separating generation from judgment, binding proof to intent and candidate, and keeping one explicit human decision per issue.</li>
+<li>Includes a runnable example that deliberately breaks an implementation and confirms the target project's test catches the break.</li></ul>
+  
+</article>
+<article class="cv-entry cv-entry--independent">
+  <div class="cv-entry__head">
+    <h3>Divergent Tabletop</h3>
+    <p class="cv-entry__dates">Jul 2025 – Present</p>
+  </div>
+  <p class="cv-entry__type">Community leadership</p>
+  <p class="cv-entry__role">Founder and Host</p>
+  <p class="cv-entry__status">Neurodivergent-focused peer community. Software is built inside the community role.</p>
+  <ul><li>Founded a neurodivergent-focused peer community; runs event operations and a WhatsApp-based community platform.</li>
+<li>Built a distributed real-time editing engine with Elixir/OTP and CRDTs; uses in-memory GenServer buffers with threshold-based flush to limit direct database write transactions under sustained edit load.</li>
+<li>Integrated Rust-backed y_ex CRDTs using actor-based concurrency and binary delta serialization, with sub-50ms convergence latency across distributed editing sessions.</li>
+<li>Designed a dynamic BEAM supervision tree with one_for_one isolation per page-editing session to prevent cascading failures.</li>
+<li>Implemented single-database multi-tenant isolation with PostgreSQL Row-Level Security and transaction-scoped parameters.</li>
+<li>Used Ecto.Multi atomic chains and Oban transactional workers so multi-stage backend edits commit completely or roll back safely.</li>
+<li>Applied Universal Design and executive-function support models to UX, and established low-context asynchronous operational playbooks for contributors.</li></ul>
+  
+</article>
+        </section>
+
+        <section class="cv-section" aria-labelledby="cv-skills">
+          <div class="cv-section__head">
+            <h2 id="cv-skills">Technical competencies</h2>
+            <span class="cv-section__meta">No proficiency ratings · skills evidenced above</span>
+          </div>
+          <div class="cv-skills">
+            <div class="cv-skill-row">
+  <h3>Languages</h3>
+  <p>C · C++ · Python · Elixir/OTP · SQL · Bash · JavaScript · React · Phoenix</p>
+</div>
+<div class="cv-skill-row">
+  <h3>Embedded &amp; protocols</h3>
+  <p>FreeRTOS · ESP32 / ESP-IDF · I2C · UART · SPI · BLE (NimBLE) · NFC APDU (ISO 14443-4) · Cap'n Proto · Hardware-in-the-loop testing</p>
+</div>
+<div class="cv-skill-row">
+  <h3>Systems &amp; infrastructure</h3>
+  <p>Linux · Docker · Docker Compose · PostgreSQL (RLS, index tuning, connection pooling) · Ecto.Multi · Oban · Pulumi · AWS · CI/CD · Inngest · PayloadCMS · ERPNext / Frappe · Linux systems administration</p>
+</div>
+<div class="cv-skill-row">
+  <h3>Engineering practice</h3>
+  <p>Test-driven development · Acceptance-test-driven development · Spec-Driven Development · Performance profiling (perf, flamegraphs) · Hardware mocks &amp; simulators · Test automation (pytest) · Technical writing</p>
+</div>
+          </div>
+        </section>
+
+        <section class="cv-section" aria-labelledby="cv-education">
+          <div class="cv-section__head">
+            <h2 id="cv-education">Education</h2>
+          </div>
+          <article class="cv-education">
+            <div class="cv-entry__head">
+              <h3>B.Eng. Computer and Electronic Engineering</h3>
+              <p class="cv-entry__dates">2016 – 2020</p>
+            </div>
+            <p class="cv-entry__org"><strong>North-West University</strong> · Potchefstroom</p>
+            <ul><li>Focus on embedded systems, software engineering and electronic design.</li><li>Projects included an NFC payment emulator (Kotlin/Android), STM32 firmware (C), a PID motor controller (Arduino), and data analysis with Python/pandas (linear regression, correlation and machine learning).</li></ul>
+          </article>
+        </section>
+
+        <section class="cv-section" aria-labelledby="cv-writing">
+          <div class="cv-section__head">
+            <h2 id="cv-writing">Selected writing</h2>
+            <span class="cv-section__meta">Published notes · preserved originals</span>
+          </div>
+          <ul class="cv-writing"><li><a href="../notes/deviatdd-micro-tdd-loop.html">Why DeviaTDD's micro-loop is Red → Green → Judge/Train → Refactor</a> <span class="cv-date">9 July 2026</span></li>
+<li><a href="../notes/deviatdd-sdd-layers-intro.html">DeviaTDD's SDD layers: claims, ledgers, and merges</a> <span class="cv-date">15 July 2026</span></li></ul>
+        </section>
+      </div>
+
+      <aside class="cv-aside" aria-label="CV details and links">
+        <div class="cv-aside__block">
+          <p class="eyebrow">Contact</p>
+          <ul class="cv-aside__list">
+            <li><a href="mailto:contact@bisschoff.dev">contact@bisschoff.dev</a></li>
+            <li>Cape Town, South Africa</li>
+            <li><a href="https://github.com/wernerbisschoff">github.com/wernerbisschoff</a></li>
+            <li><a href="https://www.linkedin.com/in/wbisschoff">linkedin.com/in/wbisschoff</a></li>
+            <li><a href="https://werner.bisschoff.dev">werner.bisschoff.dev</a></li>
+          </ul>
+        </div>
+        <div class="cv-aside__block">
+          <p class="eyebrow">Focus</p>
+          <ul class="cv-aside__list cv-aside__list--focus">
+            <li>Embedded firmware and hardware-adjacent software</li><li>Backend services and infrastructure</li><li>Verification and developer tooling for AI-assisted engineering</li>
+          </ul>
+        </div>
+        <div class="cv-aside__block">
+          <p class="eyebrow">This CV has three outputs</p>
+          <p>This web CV is the editorial view. The two-page PDF is for conversations; the ATS PDF is plain, single-column text for application systems.</p>
+        </div>
+        <div class="cv-aside__block">
+          <p class="eyebrow">Project links</p>
+          <ul class="cv-aside__list">
+            <li><a href="https://github.com/wernerbisschoff/deviatdd">github.com/wernerbisschoff/deviatdd</a></li>
+            <li><a href="../cambium/">Cambium prototype page</a></li>
+            <li><a href="../work/">Work &amp; field notes</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+  
+  </main>
+  <footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="site-footer__name">Werner Bisschoff</p>
+        <p class="site-footer__role">Systems engineer · Cape Town, South Africa</p>
+      </div>
+      <ul class="footer-links" aria-label="Elsewhere">
+        <li><a href="https://github.com/wernerbisschoff">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/wbisschoff">LinkedIn</a></li>
+        <li><a href="../cv/">CV</a></li>
+        <li><a href="mailto:contact@bisschoff.dev">Email</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 Werner Bisschoff</p>
+      <span class="prototype-chip">Design prototype — not production</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

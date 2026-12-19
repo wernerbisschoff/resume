@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system — Werner Bisschoff</title>
+  <meta name="description" content="Shared design system for the bisschoff.dev redesign prototype.">
+  <link rel="icon" href="assets/img/pixel-profile.png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/scripts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-name" href="index.html">Werner Bisschoff</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul><li><a href="work/">Work</a></li><li><a href="notes/">Notes</a></li><li><a href="cambium/">Cambium</a></li><li><a href="cv/">CV</a></li><li><a href="contact/">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+  <main id="main">
+
+  <div class="page-cover">
+    <header class="wrap page-intro">
+      <h1>One system, two identities</h1>
+      <p class="lead">Personal site: warm editorial engineering journal. Cambium: scoped petrol and brass identity. Tokens live in one stylesheet, so components are shared by class and re-themed by scope rather than duplicated.</p>
+    </header>
+  </div>
+
+  <section class="wrap ds-section" aria-labelledby="palette-personal">
+    <div class="section-head"><div><p class="eyebrow">Palette · personal</p><h2 id="palette-personal">Paper, charcoal, copper</h2></div></div>
+    <div class="swatch-grid">
+      <div class="swatch"><span class="swatch__chip" style="background:#F8F6F0"></span><p class="swatch__name">Paper</p><code>--paper · #F8F6F0</code><p>Page surface</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#F1EDE4"></span><p class="swatch__name">Paper 2</p><code>--paper-2 · #F1EDE4</code><p>Recessed surface</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#272521"></span><p class="swatch__name">Charcoal</p><code>--charcoal · #272521</code><p>Primary text</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#4F4B43"></span><p class="swatch__name">Ink soft</p><code>--ink-soft · #4F4B43</code><p>Secondary text</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#625C52"></span><p class="swatch__name">Muted</p><code>--muted · #625C52</code><p>Small print · 6.13:1</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#954323"></span><p class="swatch__name">Copper</p><code>--copper · #954323</code><p>Links and marks · 6.26:1</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#76351B"></span><p class="swatch__name">Copper dark</p><code>--copper-dark · #76351B</code><p>Hover · 8.78:1</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#EFE2D2"></span><p class="swatch__name">Clay</p><code>--clay · #EFE2D2</code><p>Personal page cover · 12.00:1 ink</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#E8C4A8"></span><p class="swatch__name">Copper pale</p><code>--copper-pale · #E8C4A8</code><p>Accent on charcoal · 9.39:1</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#CFC7B7"></span><p class="swatch__name">Rule</p><code>--rule · #CFC7B7</code><p>Hairline rules</p></div>
+    </div>
+  </section>
+
+  <section class="wrap ds-section" aria-labelledby="palette-cambium">
+    <div class="section-head"><div><p class="eyebrow">Palette · Cambium</p><h2 id="palette-cambium">Petrol, parchment, brass, gold</h2></div></div>
+    <div class="swatch-grid">
+      <div class="swatch"><span class="swatch__chip" style="background:#082F2C"></span><p class="swatch__name">Petrol</p><code>--petrol · #082F2C</code><p>Cambium dark surface / deep text</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#FBF6E9"></span><p class="swatch__name">Parchment</p><code>--parchment · #FBF6E9</code><p>Cambium light surface</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#95600B"></span><p class="swatch__name">Brass</p><code>--brass · #95600B</code><p>Accent on light · 4.92:1</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#F5BC56"></span><p class="swatch__name">Gold</p><code>--gold · #F5BC56</code><p>Accent on dark · 8.40:1</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#1D2A28"></span><p class="swatch__name">Cb ink</p><code>--cb-ink · #1D2A28</code><p>Text on parchment</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#3D5A55"></span><p class="swatch__name">Cb muted</p><code>--cb-muted · #3D5A55</code><p>Secondary on light · 6.97:1</p></div>
+      <div class="swatch"><span class="swatch__chip" style="background:#B9CEC7"></span><p class="swatch__name">Cb dark muted</p><code>--cb-dark-muted · #B9CEC7</code><p>Secondary on dark · 8.75:1</p></div>
+    </div>
+  </section>
+
+  <section class="wrap ds-section" aria-labelledby="type-specimen">
+    <div class="section-head"><div><p class="eyebrow">Typography</p><h2 id="type-specimen">Lora, IBM Plex Sans, DM Mono</h2></div></div>
+    <div class="specimen-grid">
+      <article class="specimen-card">
+        <p class="eyebrow">Display · Lora Bold</p>
+        <p class="specimen-display">How do I know a change is safe?</p>
+        <code>Lora 700 · clamp(42–72px) · line-height 1.05</code>
+        <h3 class="specimen-h3">Tracing a latency problem in a C++ library</h3>
+        <code>Lora 700 · 30px · line-height 1.15</code>
+      </article>
+      <article class="specimen-card">
+        <p class="eyebrow">Prose · IBM Plex Sans</p>
+        <p class="specimen-para">My background is in embedded firmware, automotive networking, backend systems and infrastructure. That work taught me to ask for evidence before trusting a change.</p>
+        <code>18px · line-height 1.6 · measure 65ch</code>
+        <p class="specimen-small">Small and secondary text stays at 16px where it carries information.</p>
+        <code>16px · line-height 1.5 · muted 6.13:1</code>
+      </article>
+      <article class="specimen-card">
+        <p class="eyebrow">Label · DM Mono</p>
+        <p class="eyebrow">Investigation 01 · UMAN Technologies</p>
+        <code>13px · letter-spacing .07em · uppercase</code>
+        <pre><code>python3 -B examples/check.py</code></pre>
+        <code>DM Mono · selectable · labelled as command/output</code>
+        <p class="specimen-meta">Everyday body is 18px; existing 18px/1.55 from brief is retained for article prose, with 1.6 used for the hero lead.</p>
+      </article>
+    </div>
+    <div class="ds-note">
+      <p><strong>Type change from the brief:</strong> body text starts at 18px (the brief's 1.55 line-height is kept for article paragraphs, 1.6 on the hero lead). DM Mono is limited to labels, dates, metadata and code. The current site's Geist pairing is not imported into the prototype.</p>
+      <p><strong>Layout:</strong> 1060px content width, 65ch article measure, fine rules, asymmetric hero and study layouts. Radius is 2px on controls, 0 on editorial cards.</p>
+    </div>
+  </section>
+
+  <section class="wrap ds-section" aria-labelledby="components-title">
+    <div class="section-head"><div><p class="eyebrow">Components &amp; states</p><h2 id="components-title">Shared pieces, scoped themes</h2></div></div>
+    <div class="component-grid">
+      <article class="component-card">
+        <p class="eyebrow">Links</p>
+        <p><a href="#components-title">Text link in prose</a> and <a href="#components-title" class="text-link">standalone arrow link →</a></p>
+        <p class="link-demo">Hovered link uses the next tint step; underline offset is .16em.</p>
+      </article>
+      <article class="component-card">
+        <p class="eyebrow">Buttons</p>
+        <div class="btn-row"><button class="btn btn--primary" type="button">Primary action</button><a class="btn" href="#components-title">Secondary</a><button class="btn" type="button" disabled>Disabled</button></div>
+        <p class="component-note">Primary uses charcoal on paper; Cambium panels use gold on petrol or petrol on parchment.</p>
+      </article>
+      <article class="component-card">
+        <p class="eyebrow">Focus · keyboard</p>
+        <p><a class="focus-demo" href="#components-title">Focused link sample</a></p>
+        <p class="component-note">All interactive controls get a 2px copper (or gold in Cambium dark) outline with 2px offset. Do not remove focus without replacement.</p>
+      </article>
+      <article class="component-card">
+        <p class="eyebrow">Form fields</p>
+        <div class="field"><label for="ds-demo">Label <span aria-hidden="true">*</span></label><input id="ds-demo" type="text" placeholder="Example input"></div>
+        <p class="component-note">Labels sit above inputs; error and status messages appear beneath the field with text, not colour alone.</p>
+      </article>
+      <article class="component-card">
+        <p class="eyebrow">Tags &amp; notes</p>
+        <p class="tag-list"><span>deviatdd</span><span>tdd</span></p>
+        <p class="evidence-note">Fine rule and paper-2 background mark explanatory evidence notes; never used for fake terminal output.</p>
+      </article>
+      <article class="component-card component-card--cambium theme-cambium-dark">
+        <p class="eyebrow">Scoped Cambium panel</p>
+        <p class="theme-demo-title">Same component classes, Cambium tokens.</p>
+        <p class="theme-demo-text">Gold carries emphasis and actions on petrol. The panel can move to its own domain and CSS bundle without changing content structure.</p>
+        <a class="cambium-link" href="#components-title">Cambium link →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap ds-section" aria-labelledby="headline-options">
+    <div class="section-head"><div><p class="eyebrow">Homepage headline · comparison</p><h2 id="headline-options">Two candidates rendered in context</h2></div></div>
+    <div class="hero-compare">
+      <article class="hero-compare__option">
+        <p class="eyebrow">Chosen · A</p>
+        <p class="hero-compare__h">How do I know a change is safe?</p>
+        <p class="hero-compare__lead">My background is in embedded firmware, automotive networking, backend systems and infrastructure. That work taught me to ask for evidence before trusting a change.</p>
+        <p class="hero-compare__verdict"><strong>Why chosen:</strong> first person, a real engineering question, carries the verification thesis without naming AI in the headline, and gives the profile copy room to establish systems background first.</p>
+      </article>
+      <article class="hero-compare__option">
+        <p class="eyebrow">Alternative · B</p>
+        <p class="hero-compare__h">I make software changes checkable.</p>
+        <p class="hero-compare__lead">Systems engineer across embedded firmware, automotive networking, backend systems and infrastructure. I'm applying that discipline to AI-assisted development.</p>
+        <p class="hero-compare__verdict"><strong>Assessment:</strong> more direct about the promise, but a claim rather than an invitation; it narrows the opening to verification tooling and gives less room for the systems background before the pitch.</p>
+      </article>
+    </div>
+  </section>
+  
+  </main>
+  <footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="site-footer__name">Werner Bisschoff</p>
+        <p class="site-footer__role">Systems engineer · Cape Town, South Africa</p>
+      </div>
+      <ul class="footer-links" aria-label="Elsewhere">
+        <li><a href="https://github.com/wernerbisschoff">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/wbisschoff">LinkedIn</a></li>
+        <li><a href="cv/">CV</a></li>
+        <li><a href="mailto:contact@bisschoff.dev">Email</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 Werner Bisschoff</p>
+      <span class="prototype-chip">Design prototype — not production</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

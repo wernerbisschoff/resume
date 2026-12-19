@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A development container that matches the hardware network — Werner Bisschoff</title>
+  <meta name="description" content="Remote developers were each building an environment for embedded Linux hardware, with inconsistent results and slow onboarding. I made a Docker container that reproduced the hardware environment, VLANs and networking included.">
+  <link rel="icon" href="../assets/img/pixel-profile.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/scripts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-name" href="../index.html">Werner Bisschoff</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul><li><a href="../work/" aria-current="page">Work</a></li><li><a href="../notes/">Notes</a></li><li><a href="../cambium/">Cambium</a></li><li><a href="../cv/">CV</a></li><li><a href="../contact/">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+  <main id="main">
+
+  <article class="study">
+    <div class="page-cover">
+      <header class="wrap study-header">
+        <p class="study-crumbs"><a href="index.html">Work</a> <span aria-hidden="true">/</span> Field note 04</p>
+        <h1>A development container that matches the hardware network</h1>
+        <p class="lead">Remote developers were each building an environment for embedded Linux hardware, with inconsistent results and slow onboarding. I made a Docker container that reproduced the hardware environment, VLANs and networking included.</p>
+        <dl class="meta-list"><div><dt>Context</dt><dd>UMAN Technologies, Cape Town</dd></div><div><dt>Role</dt><dd>Software Developer</dd></div><div><dt>Role dates</dt><dd>Mar 2021 – Dec 2022</dd></div><div><dt>Constraint</dt><dd>Embedded Linux, VLAN and networking configuration</dd></div></dl>
+      </header>
+    </div>
+    <div class="wrap study-layout">
+      <div class="study-main">
+        <section class="prose" id="constraint" aria-labelledby="constraint-heading">
+  <h2 id="constraint-heading">The constraint</h2>
+  <p>Remote teams developing software for an embedded Linux hardware system each set up their own environment manually. Setups were inconsistent, onboarding was slow, and developers needed to develop and test reliably without physical hardware regardless of their local setup.</p>
+  
+  
+</section>
+
+<section class="prose" id="work" aria-labelledby="work-heading">
+  <h2 id="work-heading">What I did</h2>
+  <p>I proactively created a Dockerfile that replicated the hardware environment, including VLAN and networking configuration, matching production. A team member was sceptical and preferred pushing images to a remote service; I argued for the simpler local-first approach and convinced them.</p>
+  
+  
+</section>
+
+<section class="prose" id="changed" aria-labelledby="changed-heading">
+  <h2 id="changed-heading">What changed</h2>
+  <p>Setup time dropped from hours to under an hour. Remote teams could run and test the full system without physical hardware, and onboarding new engineers became faster.</p>
+  
+  
+</section>
+
+        <section class="limits-box" aria-labelledby="limits-heading">
+          <p class="eyebrow">Evidence limits</p>
+          <h2 id="limits-heading">What remains uncertain</h2>
+          <ul><li>The setup-time reduction is an owner-reported range from the existing source, not a timed study.</li><li>The Dockerfile and networking configuration are not public and cannot be inspected here.</li><li>No measurements of onboarding time or environment drift are recorded.</li><li>The debate with a sceptical teammate is described in the source; the counter-arguments are not documented in detail.</li></ul>
+        </section>
+        <nav class="study-next" aria-label="Next study">
+          <p class="eyebrow">Next study</p>
+          <a href="crdt-editing.html">Concurrent editing without lock conflicts <span aria-hidden="true">→</span></a>
+          <p>Field note 05 · Divergent Tabletop</p>
+        </nav>
+      </div>
+      <aside class="study-aside">
+        <nav class="aside-block" aria-label="On this page">
+          <p class="eyebrow">On this page</p>
+          <ol class="toc"><li><a href="#constraint">The constraint</a></li><li><a href="#work">What I did</a></li><li><a href="#changed">What changed</a></li></ol>
+        </nav>
+        <div class="aside-block">
+          <p class="eyebrow">Evidence basis</p>
+          <p>First-person account from existing career sources. No external artefacts are attached to this prototype.</p>
+        </div>
+        <div class="aside-block">
+          <p class="eyebrow">Attribution</p>
+          <p>My contribution is described alongside team work where the sources do not separate them.</p>
+        </div>
+        <p><a class="text-link" href="index.html"><span aria-hidden="true">←</span> All work</a></p>
+      </aside>
+    </div>
+  </article>
+  
+  </main>
+  <footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="site-footer__name">Werner Bisschoff</p>
+        <p class="site-footer__role">Systems engineer · Cape Town, South Africa</p>
+      </div>
+      <ul class="footer-links" aria-label="Elsewhere">
+        <li><a href="https://github.com/wernerbisschoff">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/wbisschoff">LinkedIn</a></li>
+        <li><a href="../cv/">CV</a></li>
+        <li><a href="mailto:contact@bisschoff.dev">Email</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 Werner Bisschoff</p>
+      <span class="prototype-chip">Design prototype — not production</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

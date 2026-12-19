@@ -1,0 +1,657 @@
+{
+  "screenshots": [
+    "rendered/previews/desktop-home.png",
+    "rendered/previews/mobile-home.png",
+    "rendered/previews/desktop-work.png",
+    "rendered/previews/mobile-work.png",
+    "rendered/previews/desktop-study.png",
+    "rendered/previews/mobile-study.png",
+    "rendered/previews/desktop-notes.png",
+    "rendered/previews/mobile-notes.png",
+    "rendered/previews/desktop-note.png",
+    "rendered/previews/mobile-note.png",
+    "rendered/previews/desktop-note-sdd.png",
+    "rendered/previews/mobile-note-sdd.png",
+    "rendered/previews/desktop-cambium.png",
+    "rendered/previews/mobile-cambium.png",
+    "rendered/previews/desktop-cv.png",
+    "rendered/previews/mobile-cv.png",
+    "rendered/previews/desktop-contact.png",
+    "rendered/previews/mobile-contact.png",
+    "rendered/previews/desktop-design-system.png",
+    "rendered/previews/mobile-design-system.png",
+    "rendered/previews/desktop-design-review.png",
+    "rendered/previews/mobile-design-review.png",
+    "rendered/previews/mobile-320-home.png",
+    "rendered/previews/mobile-320-cv.png",
+    "rendered/previews/mobile-320-cambium.png",
+    "rendered/previews/zoom-200-home.png"
+  ],
+  "pages": {
+    "home": {
+      "file": "index.html",
+      "accessibleNameMissing": [],
+      "imageIssues": [],
+      "brokenRequests": [],
+      "pageErrors": []
+    },
+    "work": {
+      "file": "work/index.html",
+      "accessibleNameMissing": [],
+      "imageIssues": [],
+      "brokenRequests": [],
+      "pageErrors": []
+    },
+    "study": {
+      "file": "work/someip-latency.html",
+      "accessibleNameMissing": [],
+      "imageIssues": [],
+      "brokenRequests": [],
+      "pageErrors": []
+    },
+    "notes": {
+      "file": "notes/index.html",
+      "accessibleNameMissing": [],
+      "imageIssues": [],
+      "brokenRequests": [],
+      "pageErrors": []
+    },
+    "note": {
+      "file": "notes/deviatdd-micro-tdd-loop.html",
+      "accessibleNameMissing": [],
+      "imageIssues": [],
+      "brokenRequests": [],
+      "pageErrors": []
+    },
+    "note-sdd": {
+      "file": "notes/deviatdd-sdd-layers-intro.html",
+      "accessibleNameMissing": [],
+      "imageIssues": [],
+      "brokenRequests": [],
+      "pageErrors": []
+    },
+    "cambium": {
+      "file": "cambium/index.html",
+      "accessibleNameMissing": [],
+      "imageIssues": [],
+      "brokenRequests": [],
+      "pageErrors": []
+    },
+    "cv": {
+      "file": "cv/index.html",
+      "accessibleNameMissing": [],
+      "imageIssues": [],
+      "brokenRequests": [],
+      "pageErrors": []
+    },
+    "contact": {
+      "file": "contact/index.html",
+      "accessibleNameMissing": [],
+      "imageIssues": [],
+      "brokenRequests": [],
+      "pageErrors": []
+    },
+    "design-system": {
+      "file": "design-system.html",
+      "accessibleNameMissing": [],
+      "imageIssues": [],
+      "brokenRequests": [],
+      "pageErrors": []
+    },
+    "design-review": {
+      "file": "design-review.html",
+      "accessibleNameMissing": [],
+      "imageIssues": [],
+      "brokenRequests": [],
+      "pageErrors": []
+    }
+  },
+  "interactions": {
+    "homeKeyboardStops": [
+      {
+        "tag": "a",
+        "text": "Skip to main content",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(149, 67, 35)",
+        "outlineOffset": "3px"
+      },
+      {
+        "tag": "a",
+        "text": "Werner Bisschoff",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(149, 67, 35)",
+        "outlineOffset": "3px"
+      },
+      {
+        "tag": "a",
+        "text": "Work",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(149, 67, 35)",
+        "outlineOffset": "3px"
+      },
+      {
+        "tag": "a",
+        "text": "Notes",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(149, 67, 35)",
+        "outlineOffset": "3px"
+      },
+      {
+        "tag": "a",
+        "text": "Cambium",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(149, 67, 35)",
+        "outlineOffset": "3px"
+      },
+      {
+        "tag": "a",
+        "text": "CV",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(149, 67, 35)",
+        "outlineOffset": "3px"
+      },
+      {
+        "tag": "a",
+        "text": "Contact",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(149, 67, 35)",
+        "outlineOffset": "3px"
+      }
+    ],
+    "cambiumTabs": {
+      "initial": {
+        "selected": "tab-seed",
+        "visiblePanels": [
+          "panel-seed"
+        ]
+      },
+      "afterArrowRight": {
+        "focused": "tab-grow",
+        "selected": "tab-grow",
+        "visiblePanels": [
+          "panel-grow"
+        ]
+      },
+      "afterClickVerify": {
+        "selected": "tab-verify",
+        "visiblePanels": [
+          "panel-verify"
+        ]
+      }
+    },
+    "decisionQuestion": "Prototype only — nothing was sent. Asking a question pauses the decision; a question never authorizes delivery.",
+    "contactForm": {
+      "status": "Prototype only: this message was not sent. Email contact@bisschoff.dev directly, or review the production form notes in the handoff.",
+      "urlUnchanged": true,
+      "extraRequests": []
+    }
+  },
+  "pdf": {
+    "W_Bisschoff_Resume_Two_Page": {
+      "file": "rendered/W_Bisschoff_Resume_Two_Page.pdf",
+      "pages": 2,
+      "page_sizes_pt": [
+        [
+          596,
+          843
+        ],
+        [
+          596,
+          843
+        ]
+      ],
+      "chars_per_page": [
+        3365,
+        3142
+      ]
+    },
+    "W_Bisschoff_Resume_ATS": {
+      "file": "rendered/W_Bisschoff_Resume_ATS.pdf",
+      "pages": 2,
+      "page_sizes_pt": [
+        [
+          612,
+          792
+        ],
+        [
+          612,
+          792
+        ]
+      ],
+      "chars_per_page": [
+        3543,
+        2653
+      ]
+    }
+  },
+  "layout": {
+    "home": {
+      "1440": {
+        "viewport": 1440,
+        "docWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 2474
+      },
+      "720": {
+        "viewport": 720,
+        "docWidth": 720,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 2839
+      },
+      "390": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 3354
+      },
+      "320": {
+        "viewport": 320,
+        "docWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 3777
+      }
+    },
+    "work": {
+      "1440": {
+        "viewport": 1440,
+        "docWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 1796
+      },
+      "720": {
+        "viewport": 720,
+        "docWidth": 720,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 1651
+      },
+      "390": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 2051
+      },
+      "320": {
+        "viewport": 320,
+        "docWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 2370
+      }
+    },
+    "study": {
+      "1440": {
+        "viewport": 1440,
+        "docWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 3003
+      },
+      "720": {
+        "viewport": 720,
+        "docWidth": 720,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 3456
+      },
+      "390": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 4418
+      },
+      "320": {
+        "viewport": 320,
+        "docWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 4972
+      }
+    },
+    "notes": {
+      "1440": {
+        "viewport": 1440,
+        "docWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 1374
+      },
+      "720": {
+        "viewport": 720,
+        "docWidth": 720,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 1220
+      },
+      "390": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 1556
+      },
+      "320": {
+        "viewport": 320,
+        "docWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 1770
+      }
+    },
+    "note": {
+      "1440": {
+        "viewport": 1440,
+        "docWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 5087
+      },
+      "720": {
+        "viewport": 720,
+        "docWidth": 720,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 5180
+      },
+      "390": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [
+          "span#cb2-2 [33–629]",
+          "span.sc [466–473]",
+          "span.ch [473–487]",
+          "span.ss [487–608]",
+          "span.ch [608–622]",
+          "span.ss [622–629]"
+        ],
+        "height": 7620
+      },
+      "320": {
+        "viewport": 320,
+        "docWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [
+          "span#cb2-2 [31–628]",
+          "span.sc [358–365]",
+          "span.sc [464–472]",
+          "span.ch [472–486]",
+          "span.ss [486–607]",
+          "span.ch [607–621]",
+          "span.ss [621–628]"
+        ],
+        "height": 8991
+      }
+    },
+    "note-sdd": {
+      "1440": {
+        "viewport": 1440,
+        "docWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 4782
+      },
+      "720": {
+        "viewport": 720,
+        "docWidth": 720,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 4850
+      },
+      "390": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [
+          "table [20–580]",
+          "colgroup [20–580]",
+          "col [93–580]",
+          "thead [20–580]",
+          "tr [20–580]",
+          "th [93–580]",
+          "tbody [20–580]",
+          "tr [20–580]"
+        ],
+        "height": 6963
+      },
+      "320": {
+        "viewport": 320,
+        "docWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [
+          "span#cb1-1 [31–322]",
+          "span.ss [315–322]",
+          "table [18–578]",
+          "colgroup [18–578]",
+          "col [92–578]",
+          "thead [18–578]",
+          "tr [18–578]",
+          "th [92–578]"
+        ],
+        "height": 8079
+      }
+    },
+    "cambium": {
+      "1440": {
+        "viewport": 1440,
+        "docWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 2906
+      },
+      "720": {
+        "viewport": 720,
+        "docWidth": 720,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 3835
+      },
+      "390": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [
+          "code [48–427]"
+        ],
+        "height": 4358
+      },
+      "320": {
+        "viewport": 320,
+        "docWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [
+          "code [46–426]"
+        ],
+        "height": 4696
+      }
+    },
+    "cv": {
+      "1440": {
+        "viewport": 1440,
+        "docWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 4566
+      },
+      "720": {
+        "viewport": 720,
+        "docWidth": 720,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 5151
+      },
+      "390": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 7328
+      },
+      "320": {
+        "viewport": 320,
+        "docWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 8317
+      }
+    },
+    "contact": {
+      "1440": {
+        "viewport": 1440,
+        "docWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 1261
+      },
+      "720": {
+        "viewport": 720,
+        "docWidth": 720,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 1546
+      },
+      "390": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 1680
+      },
+      "320": {
+        "viewport": 320,
+        "docWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 1751
+      }
+    },
+    "design-system": {
+      "1440": {
+        "viewport": 1440,
+        "docWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 3488
+      },
+      "720": {
+        "viewport": 720,
+        "docWidth": 720,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 4853
+      },
+      "390": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 5619
+      },
+      "320": {
+        "viewport": 320,
+        "docWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 6294
+      }
+    },
+    "design-review": {
+      "1440": {
+        "viewport": 1440,
+        "docWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 10859
+      },
+      "720": {
+        "viewport": 720,
+        "docWidth": 720,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 12619
+      },
+      "390": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [],
+        "height": 21861
+      },
+      "320": {
+        "viewport": 320,
+        "docWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "scrollableElements": [
+          "table.review-table [18–379]",
+          "thead [18–379]",
+          "tr [18–379]",
+          "th [293–379]",
+          "tbody [18–379]",
+          "tr [18–379]",
+          "td [293–379]",
+          "a.review-link [305–358]"
+        ],
+        "height": 24435
+      }
+    }
+  },
+  "brokenLocalLinks": []
+}

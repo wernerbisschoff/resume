@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Werner Bisschoff — Résumé (professional two-page mockup)</title>
+  <link rel="stylesheet" href="../assets/print.css">
+</head>
+<body class="pdf-professional">
+  <article class="page page--one">
+    <header class="p-header">
+      <div>
+        <p class="p-kicker">Systems engineer · Cape Town, South Africa</p>
+        <h1>Werner Bisschoff</h1>
+        <p class="p-headline">Firmware, backend systems and developer tooling</p>
+      </div>
+      <ul class="p-contact">
+        <li><strong>contact@bisschoff.dev</strong></li>
+        <li>071 826 2066</li>
+        <li>Cape Town, South Africa</li>
+        <li>github.com/wernerbisschoff</li>
+        <li>linkedin.com/in/wbisschoff</li>
+        <li>werner.bisschoff.dev</li>
+      </ul>
+    </header>
+
+    <section class="p-section">
+      <div class="p-section-title"><h2>Profile</h2><span>Systems engineer</span></div>
+      <p class="p-summary">Systems engineer with experience across embedded firmware, automotive networking, backend services and infrastructure. My work centres on making software changes observable and verifiable: profiling and fixing a latency bottleneck in a C++ SOME/IP service, replacing hardware dependencies with mocks in CI, and building tools that separate agent generation from verification. Currently a Software Engineer at FiveWest and author of DeviaTDD and Cambium.</p>
+    </section>
+
+    <section class="p-section">
+      <div class="p-section-title"><h2>Professional experience</h2><span>Employment only · reverse chronological</span></div>
+      <div class="p-entry">
+  <div class="p-entry-head">
+    <p class="p-role">Software Engineer</p>
+    <span class="p-dates">Aug 2026 – Present</span>
+  </div>
+  <p class="p-org"><strong>FiveWest</strong> · Cape Town</p>
+  <p class="p-type">Employment</p>
+  <ul><li>Built a dedicated outbox for durable webhook delivery.</li><li>Bringing a dedicated AI workflow for spec-and-test-driven development into the team.</li></ul>
+</div>
+<div class="p-entry">
+  <div class="p-entry-head">
+    <p class="p-role">Full-Stack Software Engineer</p>
+    <span class="p-dates">Aug 2024 – Nov 2025</span>
+  </div>
+  <p class="p-org"><strong>FARO Africa</strong> · Cape Town</p>
+  <p class="p-type">Employment</p>
+  <ul><li>Extended ERPNext with Python, JavaScript and SQL across workflows, pricing logic and operational reporting.</li><li>Built an Expo Android app that sends e-paper price-tag images and card operations over NFC (ISO 14443-4 APDUs).</li><li>Reverse-engineered a proprietary e-ink image format and APDU transfer as an R&amp;D viability study for shelf labels.</li><li>Provisioned AWS infrastructure with Pulumi; deployed Inngest and PayloadCMS services.</li><li>Architected the migration of internal Retool workflows to Expo/React Native to reduce vendor licensing overhead.</li><li>Championed a testing framework despite no allocated time; worked around Frappe's non-reproducible suite and backfilled regression and integration tests that ran on GitHub CI for every PR.</li><li>Pushed back on a training-gap framing for warehouse errors; identified poor UX as the cause and drove fewer-tap changes the team adopted.</li></ul>
+</div>
+<div class="p-entry">
+  <div class="p-entry-head">
+    <p class="p-role">Embedded Software Engineer</p>
+    <span class="p-dates">Mar 2023 – May 2024</span>
+  </div>
+  <p class="p-org"><strong>Ingenics Digital GmbH</strong> (through ViVa Outsourcing) · Remote</p>
+  <p class="p-type">Contract</p>
+  <ul><li>Designed an event-driven finite state machine framework in C++ and FreeRTOS for I2C industrial IoT devices; the customer built its customer-facing products on it.</li><li>Developed ESP32 applications in C/C++ with ESP-IDF, a configurable BLE stack, TinyFrame protocol and FOTA updates.</li><li>Implemented proprietary WBUS3 over I2C (flow control, interrupt line, reset) on ESP32, with unit tests and hardware request mocks so development could continue without physical hardware.</li><li>Developed Cap'n Proto IPC over serial lines with sub-millisecond serialization latency.</li></ul>
+</div>
+<div class="p-entry">
+  <div class="p-entry-head">
+    <p class="p-role">Software Developer</p>
+    <span class="p-dates">Mar 2021 – Dec 2022</span>
+  </div>
+  <p class="p-org"><strong>UMAN Technologies</strong> · Cape Town</p>
+  <p class="p-type">Employment</p>
+  <ul><li>Used perf and flamegraphs to trace latency in a C++ SOME/IP request loop to JSON serialization and verbose logging; disabling unnecessary logging via a config toggle reduced latency by approximately 80% on some request calls.</li><li>Participated in design discussions and helped drive an architecture redesign to phase out JSON serialization from dynamic payload creation; also self-taught SOME/IP from specifications to check the new approach's compliance.</li><li>Sole owner of the IPC service layer: studied the existing node schema, designed node structures and data contracts, and implemented the communication layer consumed by the frontend.</li><li>Built Python SOME/IP hardware mocks simulating request/response behaviour and integrated them into CI so automated tests ran without physical hardware.</li><li>Created a Docker development container replicating the hardware environment, including VLAN and networking; setup time reduced from hours to under an hour for remote teams.</li></ul>
+</div>
+<div class="p-entry">
+  <div class="p-entry-head">
+    <p class="p-role">Junior Lecturer</p>
+    <span class="p-dates">Feb 2020 – Dec 2020</span>
+  </div>
+  <p class="p-org"><strong>North-West University</strong> · Potchefstroom</p>
+  <p class="p-type">Employment</p>
+  <ul><li>Lectured Introduction to Programming in Python and C++ to first-year IT students in remote and in-person settings.</li></ul>
+</div>
+    </section>
+
+    <footer class="p-page-footer">
+      <span>Werner Bisschoff · Curriculum vitae · design prototype · 19 Dec 2026</span>
+      <span>Page 1 of 2</span>
+    </footer>
+  </article>
+
+  <article class="page page--two">
+    <div class="p-page-head">
+      <strong>Werner Bisschoff · Curriculum vitae</strong>
+      <span>Page 2 of 2</span>
+    </div>
+    <div class="page-two-grid">
+      <div>
+        <section class="p-section">
+          <div class="p-section-title"><h2>Independent &amp; community</h2><span>Not employment</span></div>
+          <div class="p-entry">
+  <div class="p-entry-head">
+    <p class="p-role">DeviaTDD · Author and maintainer</p>
+    <span class="p-dates">May 2026 – Present</span>
+  </div>
+  <p class="p-type">Independent project · open source · github.com/wernerbisschoff/deviatdd</p>
+  <p class="p-org">MIT-licensed Python CLI; PyPI package deviatdd, CLI deviate.</p>
+  <ul><li>Separates generation from verification: Judge is isolated from Green, and failed verification rolls Git back to the red commit.</li><li>Combines acceptance-test-driven development, TDD and test-driven agentic development so structured specifications surface misalignment before implementation.</li></ul>
+</div>
+<div class="p-entry">
+  <div class="p-entry-head">
+    <p class="p-role">Cambium · Author</p>
+    <span class="p-dates">In development</span>
+  </div>
+  <p class="p-type">Independent project · in development</p>
+  <p class="p-org">In development. Design and a runnable check example exist; there is no runner yet.</p>
+  <ul><li>Defines a supervised loop — Seed, Grow, Verify, Learn — separating generation from judgment, binding proof to intent and candidate, and keeping one explicit human decision per issue.</li><li>Includes a runnable example that deliberately breaks an implementation and confirms the target project's test catches the break.</li></ul>
+</div>
+<div class="p-entry">
+  <div class="p-entry-head">
+    <p class="p-role">Divergent Tabletop · Founder and Host</p>
+    <span class="p-dates">Jul 2025 – Present</span>
+  </div>
+  <p class="p-type">Community leadership</p>
+  <p class="p-org">Neurodivergent-focused peer community. Software is built inside the community role.</p>
+  <ul><li>Founded a neurodivergent-focused peer community; runs event operations and a WhatsApp-based community platform.</li><li>Built a distributed real-time editing engine with Elixir/OTP and CRDTs; uses in-memory GenServer buffers with threshold-based flush to limit direct database write transactions under sustained edit load.</li><li>Integrated Rust-backed y_ex CRDTs using actor-based concurrency and binary delta serialization, with sub-50ms convergence latency across distributed editing sessions.</li><li>Designed a dynamic BEAM supervision tree with one_for_one isolation per page-editing session to prevent cascading failures.</li></ul>
+</div>
+        </section>
+        <section class="p-section">
+          <div class="p-section-title"><h2>Selected writing</h2><span>Preserved originals</span></div>
+          <ul class="p-writing"><li>Why DeviaTDD's micro-loop is Red → Green → Judge/Train → Refactor<span>9 July 2026 · werner.bisschoff.dev/notes/deviatdd-micro-tdd-loop</span></li><li>DeviaTDD's SDD layers: claims, ledgers, and merges<span>15 July 2026 · werner.bisschoff.dev/notes/deviatdd-sdd-layers-intro</span></li></ul>
+        </section>
+      </div>
+      <aside>
+        <div class="p-aside-block">
+          <h2 class="p-aside-title">Technical competencies</h2>
+          <div class="p-skill-group">
+  <p class="p-skill-label">Languages</p>
+  <p class="p-skill-items">C · C++ · Python · Elixir/OTP · SQL · Bash · JavaScript · React · Phoenix</p>
+</div><div class="p-skill-group">
+  <p class="p-skill-label">Embedded &amp; protocols</p>
+  <p class="p-skill-items">FreeRTOS · ESP32 / ESP-IDF · I2C · UART · SPI · BLE (NimBLE) · NFC APDU (ISO 14443-4) · Cap'n Proto · Hardware-in-the-loop testing</p>
+</div><div class="p-skill-group">
+  <p class="p-skill-label">Systems &amp; infrastructure</p>
+  <p class="p-skill-items">Linux · Docker · Docker Compose · PostgreSQL (RLS, index tuning, connection pooling) · Ecto.Multi · Oban · Pulumi · AWS · CI/CD · Inngest · PayloadCMS · ERPNext / Frappe · Linux systems administration</p>
+</div><div class="p-skill-group">
+  <p class="p-skill-label">Engineering practice</p>
+  <p class="p-skill-items">Test-driven development · Acceptance-test-driven development · Spec-Driven Development · Performance profiling (perf, flamegraphs) · Hardware mocks &amp; simulators · Test automation (pytest) · Technical writing</p>
+</div>
+        </div>
+        <div class="p-aside-block">
+          <h2 class="p-aside-title">Education</h2>
+          <div class="p-education">
+            <p><strong>B.Eng. Computer and Electronic Engineering</strong><br>North-West University · Potchefstroom<br>2016 – 2020</p>
+            <p>Focus on embedded systems, software engineering and electronic design.</p>
+          </div>
+        </div>
+        <div class="p-aside-block">
+          <h2 class="p-aside-title">Links</h2>
+          <div class="p-links">
+            <p>contact@bisschoff.dev<br>071 826 2066<br>github.com/wernerbisschoff<br>linkedin.com/in/wbisschoff<br>werner.bisschoff.dev</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <footer class="p-page-footer">
+      <span>Design prototype · not a final release · 19 Dec 2026</span>
+      <span>Page 2 of 2</span>
+    </footer>
+  </article>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work — Werner Bisschoff</title>
+  <meta name="description" content="Engineering investigations and field notes by Werner Bisschoff.">
+  <link rel="icon" href="../assets/img/pixel-profile.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/scripts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-name" href="../index.html">Werner Bisschoff</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul><li><a href="../work/" aria-current="page">Work</a></li><li><a href="../notes/">Notes</a></li><li><a href="../cambium/">Cambium</a></li><li><a href="../cv/">CV</a></li><li><a href="../contact/">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+  <main id="main">
+
+  <div class="page-cover">
+    <header class="wrap page-intro">
+      <h1>Investigations and field notes</h1>
+      <p class="lead">One long investigation and four shorter field notes from embedded, backend and community software work. Each states what I changed, what the record supports, and what remains uncertain.</p>
+    </header>
+  </div>
+  <section class="wrap section-tight" aria-labelledby="how-to-read">
+    <div class="plain-note">
+      <p class="eyebrow" id="how-to-read">How to read these</p>
+      <p>Every study separates my contribution from team work, names the evidence that exists, and says what is missing. No reconstructed flame graphs or invented metrics.</p>
+    </div>
+    <div class="study-list">
+      <article class="study-row" id="study-someip-latency">
+  <div class="study-row__meta">
+    <span class="eyebrow">Investigation 01</span>
+    <p class="study-row__org">UMAN Technologies</p>
+  </div>
+  <div class="study-row__body">
+    <h2><a href="someip-latency.html">Tracing a latency problem in a C++ library</a></h2>
+    <p>A C++ library for customer hardware was slow enough that customers could not use it. I profiled the request path, found JSON serialization and verbose logging in the hot loop, and split the response into two changes: a config toggle I owned, and a redesign the team drove.</p>
+  </div>
+  <span class="row-arrow" aria-hidden="true">→</span>
+</article>
+<article class="study-row" id="study-testing-framework">
+  <div class="study-row__meta">
+    <span class="eyebrow">Field note 02</span>
+    <p class="study-row__org">FARO Africa</p>
+  </div>
+  <div class="study-row__body">
+    <h2><a href="testing-framework.html">Running tests on every PR when the base suite changed the database</a></h2>
+    <p>There were no automated tests at FARO, and the ERPNext/Frappe suite modified its own database, so running it twice could give different answers. I built a testing path the team could trust in CI.</p>
+  </div>
+  <span class="row-arrow" aria-hidden="true">→</span>
+</article>
+<article class="study-row" id="study-wbus3-mocks">
+  <div class="study-row__meta">
+    <span class="eyebrow">Field note 03</span>
+    <p class="study-row__org">Ingenics Digital GmbH</p>
+  </div>
+  <div class="study-row__body">
+    <h2><a href="wbus3-mocks.html">Testing a proprietary I2C protocol without physical hardware</a></h2>
+    <p>The customer's WBUS3 protocol ran over I2C on ESP32, and manual testing with hardware was the only check available. I implemented the protocol and a test harness the customer could use without boards on the desk.</p>
+  </div>
+  <span class="row-arrow" aria-hidden="true">→</span>
+</article>
+<article class="study-row" id="study-docker-dev-container">
+  <div class="study-row__meta">
+    <span class="eyebrow">Field note 04</span>
+    <p class="study-row__org">UMAN Technologies</p>
+  </div>
+  <div class="study-row__body">
+    <h2><a href="docker-dev-container.html">A development container that matches the hardware network</a></h2>
+    <p>Remote developers were each building an environment for embedded Linux hardware, with inconsistent results and slow onboarding. I made a Docker container that reproduced the hardware environment, VLANs and networking included.</p>
+  </div>
+  <span class="row-arrow" aria-hidden="true">→</span>
+</article>
+<article class="study-row" id="study-crdt-editing">
+  <div class="study-row__meta">
+    <span class="eyebrow">Field note 05</span>
+    <p class="study-row__org">Divergent Tabletop</p>
+  </div>
+  <div class="study-row__body">
+    <h2><a href="crdt-editing.html">Concurrent editing without lock conflicts</a></h2>
+    <p>For Divergent Tabletop's collaborative wiki, edit locks were the first design. They also meant users could be locked out of pages. I moved the editing model to CRDTs, then had to make the Elixir side hold up under concurrent edits.</p>
+  </div>
+  <span class="row-arrow" aria-hidden="true">→</span>
+</article>
+    </div>
+  </section>
+  
+  </main>
+  <footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="site-footer__name">Werner Bisschoff</p>
+        <p class="site-footer__role">Systems engineer · Cape Town, South Africa</p>
+      </div>
+      <ul class="footer-links" aria-label="Elsewhere">
+        <li><a href="https://github.com/wernerbisschoff">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/wbisschoff">LinkedIn</a></li>
+        <li><a href="../cv/">CV</a></li>
+        <li><a href="mailto:contact@bisschoff.dev">Email</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 Werner Bisschoff</p>
+      <span class="prototype-chip">Design prototype — not production</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,427 @@
+{
+  "schema_version": "0.1.0",
+  "meta": {
+    "updated": "2026-12-19",
+    "status": "design-prototype",
+    "source_of_truth": "Proposed replacement for resume/content/*.yaml. Facts are preserved from the existing YAML/STAR stories; wording is editorial. Every entry carries a relationship type so employment, independent projects, experiments and community leadership are not conflated.",
+    "verification_note": "Copy marked proposed in the audit has not been approved by Werner. Metrics and outcomes are carried over from the existing career sources and still need primary evidence before publication."
+  },
+  "person": {
+    "name": "Werner Bisschoff",
+    "location": "Cape Town, South Africa",
+    "timezone": "SAST (UTC+2)",
+    "email_public": "contact@bisschoff.dev",
+    "email_cv_legacy": "werner@bisschoff.dev",
+    "phone_legacy": "071 826 2066",
+    "website": "https://werner.bisschoff.dev",
+    "github": "wernerbisschoff",
+    "linkedin": "wbisschoff",
+    "x": "wbisschoffdev"
+  },
+  "positioning": {
+    "discipline": "Systems engineer",
+    "headline": "Systems engineer working across firmware, backend systems and developer tooling.",
+    "focus": [
+      "Embedded firmware and hardware-adjacent software",
+      "Backend services and infrastructure",
+      "Verification and developer tooling for AI-assisted engineering"
+    ]
+  },
+  "employment": [
+    {
+      "id": "fivewest",
+      "kind": "employment",
+      "organization": "FiveWest",
+      "role": "Software Engineer",
+      "employment_type": "employment",
+      "location": "Cape Town",
+      "start": "2026-08",
+      "end": null,
+      "start_label": "Aug 2026",
+      "end_label": "Present",
+      "summary": null,
+      "highlights": [
+        {
+          "id": "fivewest-outbox",
+          "text": "Built a dedicated outbox for durable webhook delivery.",
+          "source": "experience.yaml / fivewest"
+        },
+        {
+          "id": "fivewest-ai-workflow",
+          "text": "Bringing a dedicated AI workflow for spec-and-test-driven development into the team.",
+          "source": "experience.yaml / fivewest"
+        }
+      ]
+    },
+    {
+      "id": "faro-africa",
+      "kind": "employment",
+      "organization": "FARO Africa",
+      "role": "Full-Stack Software Engineer",
+      "employment_type": "employment",
+      "location": "Cape Town",
+      "start": "2024-08",
+      "end": "2025-11",
+      "start_label": "Aug 2024",
+      "end_label": "Nov 2025",
+      "summary": null,
+      "highlights": [
+        {
+          "id": "faro-erpnext",
+          "text": "Extended ERPNext with Python, JavaScript and SQL across workflows, pricing logic and operational reporting.",
+          "source": "experience.yaml / faro-africa"
+        },
+        {
+          "id": "faro-nfc-app",
+          "text": "Built an Expo Android app that sends e-paper price-tag images and card operations over NFC (ISO 14443-4 APDUs).",
+          "source": "experience.yaml / faro-africa"
+        },
+        {
+          "id": "faro-nfc-reverse",
+          "text": "Reverse-engineered a proprietary e-ink image format and APDU transfer as an R&D viability study for shelf labels.",
+          "source": "star-stories.yaml / nfc-e-ink-label-app",
+          "note": "R&D experiment within employment; not a shipped product claim."
+        },
+        {
+          "id": "faro-aws-infra",
+          "text": "Provisioned AWS infrastructure with Pulumi; deployed Inngest and PayloadCMS services.",
+          "source": "experience.yaml / faro-africa"
+        },
+        {
+          "id": "faro-retool",
+          "text": "Architected the migration of internal Retool workflows to Expo/React Native to reduce vendor licensing overhead.",
+          "source": "experience.yaml / faro-africa"
+        },
+        {
+          "id": "faro-testing",
+          "text": "Championed a testing framework despite no allocated time; worked around Frappe's non-reproducible suite and backfilled regression and integration tests that ran on GitHub CI for every PR.",
+          "source": "star-stories.yaml / testing-framework"
+        },
+        {
+          "id": "faro-ux",
+          "text": "Pushed back on a training-gap framing for warehouse errors; identified poor UX as the cause and drove fewer-tap changes the team adopted.",
+          "source": "star-stories.yaml / ux-improvements"
+        },
+        {
+          "id": "faro-llm",
+          "text": "Introduced LLM-assisted debugging and development workflows.",
+          "source": "experience.yaml / faro-africa"
+        },
+        {
+          "id": "faro-device-services",
+          "text": "Engineered lock-free asynchronous device management services bridging hardware peripherals with application layers.",
+          "source": "experience.yaml / faro-africa"
+        },
+        {
+          "id": "faro-nfc-arch",
+          "text": "Designed ISO 14443-4 NFC communication architectures for e-paper display nodes and secure card reader matrices.",
+          "source": "experience.yaml / faro-africa"
+        },
+        {
+          "id": "faro-hw-sims",
+          "text": "Built Python hardware peripheral simulators to catch edge-case device state corruptions before flashing.",
+          "source": "experience.yaml / faro-africa"
+        }
+      ]
+    },
+    {
+      "id": "ingenics-digital",
+      "kind": "contract",
+      "organization": "Ingenics Digital GmbH",
+      "organization_note": "through ViVa Outsourcing",
+      "role": "Embedded Software Engineer",
+      "employment_type": "contract (through ViVa Outsourcing)",
+      "location": "Remote",
+      "start": "2023-03",
+      "end": "2024-05",
+      "start_label": "Mar 2023",
+      "end_label": "May 2024",
+      "summary": null,
+      "highlights": [
+        {
+          "id": "ingenics-fsm",
+          "text": "Designed an event-driven finite state machine framework in C++ and FreeRTOS for I2C industrial IoT devices; the customer built its customer-facing products on it.",
+          "source": "star-stories.yaml / finite-state-machine-framework"
+        },
+        {
+          "id": "ingenics-esp32",
+          "text": "Developed ESP32 applications in C/C++ with ESP-IDF, a configurable BLE stack, TinyFrame protocol and FOTA updates.",
+          "source": "experience.yaml / ingenics-digital"
+        },
+        {
+          "id": "ingenics-wbus3",
+          "text": "Implemented proprietary WBUS3 over I2C (flow control, interrupt line, reset) on ESP32, with unit tests and hardware request mocks so development could continue without physical hardware.",
+          "source": "star-stories.yaml / wbus3-protocol-implementation"
+        },
+        {
+          "id": "ingenics-capproto",
+          "text": "Developed Cap'n Proto IPC over serial lines with sub-millisecond serialization latency.",
+          "source": "experience.yaml / ingenics-digital"
+        },
+        {
+          "id": "ingenics-tooling",
+          "text": "Built Python tooling for serial/BLE communication, hardware mocks and async pytest workflows.",
+          "source": "experience.yaml / ingenics-digital"
+        },
+        {
+          "id": "ingenics-pipelines",
+          "text": "Built modular Python automation for internal configuration schema validation and declarative data pipelines.",
+          "source": "experience.yaml / ingenics-digital"
+        },
+        {
+          "id": "ingenics-active-object",
+          "text": "Developed an active object within the QP real-time embedded framework (QSPY) to simulate device behaviour.",
+          "source": "experience.yaml / ingenics-digital"
+        }
+      ]
+    },
+    {
+      "id": "uman-technologies",
+      "kind": "employment",
+      "organization": "UMAN Technologies",
+      "role": "Software Developer",
+      "employment_type": "employment",
+      "location": "Cape Town",
+      "start": "2021-03",
+      "end": "2022-12",
+      "start_label": "Mar 2021",
+      "end_label": "Dec 2022",
+      "summary": null,
+      "highlights": [
+        {
+          "id": "uman-logging",
+          "text": "Used perf and flamegraphs to trace latency in a C++ SOME/IP request loop to JSON serialization and verbose logging; disabling unnecessary logging via a config toggle reduced latency by approximately 80% on some request calls.",
+          "source": "star-stories.yaml / some-ip-performance-investigation + experience.yaml / uman-technologies",
+          "attribution": "Own change: config toggle disabling verbose logging."
+        },
+        {
+          "id": "uman-redesign",
+          "text": "Participated in design discussions and helped drive an architecture redesign to phase out JSON serialization from dynamic payload creation; also self-taught SOME/IP from specifications to check the new approach's compliance.",
+          "source": "star-stories.yaml / some-ip-performance-investigation",
+          "attribution": "Team change: architecture redesign. Existing source also records the full redesign as eliminating the long-term bottleneck and restoring customer functionality."
+        },
+        {
+          "id": "uman-ipc",
+          "text": "Sole owner of the IPC service layer: studied the existing node schema, designed node structures and data contracts, and implemented the communication layer consumed by the frontend.",
+          "source": "star-stories.yaml / ipc-service-implementation"
+        },
+        {
+          "id": "uman-mocks",
+          "text": "Built Python SOME/IP hardware mocks simulating request/response behaviour and integrated them into CI so automated tests ran without physical hardware.",
+          "source": "star-stories.yaml / some-ip-hardware-mocks"
+        },
+        {
+          "id": "uman-docker",
+          "text": "Created a Docker development container replicating the hardware environment, including VLAN and networking; setup time reduced from hours to under an hour for remote teams.",
+          "source": "star-stories.yaml / docker-development-container"
+        },
+        {
+          "id": "uman-ipc-team",
+          "text": "Built IPC/RPC layers in C++ and Python with Cap'n Proto; led a small team using Agile practices.",
+          "source": "experience.yaml / uman-technologies"
+        }
+      ]
+    },
+    {
+      "id": "nwu-junior-lecturer",
+      "kind": "employment",
+      "organization": "North-West University",
+      "role": "Junior Lecturer",
+      "employment_type": "employment",
+      "location": "Potchefstroom",
+      "start": "2020-02",
+      "end": "2020-12",
+      "start_label": "Feb 2020",
+      "end_label": "Dec 2020",
+      "summary": null,
+      "highlights": [
+        {
+          "id": "nwu-lecturing",
+          "text": "Lectured Introduction to Programming in Python and C++ to first-year IT students in remote and in-person settings.",
+          "source": "experience.yaml / nwu-junior-lecturer"
+        }
+      ]
+    }
+  ],
+  "independent": [
+    {
+      "id": "deviatdd",
+      "kind": "independent_project",
+      "category_label": "Independent project · open source",
+      "name": "DeviaTDD",
+      "role": "Author and maintainer",
+      "location": "Cape Town",
+      "start": "2026-05",
+      "end": null,
+      "start_label": "May 2026",
+      "end_label": "Present",
+      "status": "published",
+      "status_note": "MIT-licensed Python CLI; PyPI package deviatdd, CLI deviate.",
+      "url": "https://github.com/wernerbisschoff/deviatdd",
+      "summary": "An MIT-licensed Python CLI (PyPI package deviatdd, CLI deviate) that orchestrates spec-and-test-driven agent loops with human gates.",
+      "highlights": [
+        {
+          "id": "deviatdd-split",
+          "text": "Separates generation from verification: Judge is isolated from Green, and failed verification rolls Git back to the red commit.",
+          "source": "experience.yaml / deviatdd"
+        },
+        {
+          "id": "deviatdd-method",
+          "text": "Combines acceptance-test-driven development, TDD and test-driven agentic development so structured specifications surface misalignment before implementation.",
+          "source": "experience.yaml / deviatdd"
+        },
+        {
+          "id": "deviatdd-writing",
+          "text": "Published technical notes on the micro-loop, branch claims and append-only ledgers.",
+          "source": "Published notes on werner.bisschoff.dev"
+        }
+      ]
+    },
+    {
+      "id": "cambium",
+      "kind": "independent_project",
+      "category_label": "Independent project · in development",
+      "name": "Cambium",
+      "role": "Author",
+      "location": null,
+      "start": null,
+      "end": null,
+      "start_label": "",
+      "end_label": "",
+      "status": "in_development",
+      "status_note": "In development. Design and a runnable check example exist; there is no runner yet.",
+      "url": null,
+      "summary": "An engineering framework for AI-assisted development and the direct successor to DeviaTDD's approach. In development; the current repository contains a design and a runnable example, not a working runner.",
+      "highlights": [
+        {
+          "id": "cambium-model",
+          "text": "Defines a supervised loop — Seed, Grow, Verify, Learn — separating generation from judgment, binding proof to intent and candidate, and keeping one explicit human decision per issue.",
+          "source": "cambium specs/constitution.md + README.md (design)"
+        },
+        {
+          "id": "cambium-example",
+          "text": "Includes a runnable example that deliberately breaks an implementation and confirms the target project's test catches the break.",
+          "source": "cambium examples/check.py"
+        }
+      ]
+    },
+    {
+      "id": "divergent-tabletop",
+      "kind": "community_leadership",
+      "category_label": "Community leadership",
+      "name": "Divergent Tabletop",
+      "role": "Founder and Host",
+      "location": "Cape Town",
+      "start": "2025-07",
+      "end": null,
+      "start_label": "Jul 2025",
+      "end_label": "Present",
+      "status": "active",
+      "status_note": "Neurodivergent-focused peer community. Software is built inside the community role.",
+      "url": null,
+      "aliases": ["Kintree / Divergent Tabletop wiki"],
+      "summary": "Founded a neurodivergent-focused peer community; manages event operations and a WhatsApp-based community platform, and builds the community's collaborative software.",
+      "highlights": [
+        {
+          "id": "divergent-community",
+          "text": "Founded a neurodivergent-focused peer community; runs event operations and a WhatsApp-based community platform.",
+          "source": "experience.yaml / divergent-tabletop"
+        },
+        {
+          "id": "divergent-engine",
+          "text": "Built a distributed real-time editing engine with Elixir/OTP and CRDTs; uses in-memory GenServer buffers with threshold-based flush to limit direct database write transactions under sustained edit load.",
+          "source": "experience.yaml / divergent-tabletop"
+        },
+        {
+          "id": "divergent-crdt",
+          "text": "Integrated Rust-backed y_ex CRDTs using actor-based concurrency and binary delta serialization, with sub-50ms convergence latency across distributed editing sessions.",
+          "source": "experience.yaml / divergent-tabletop"
+        },
+        {
+          "id": "divergent-supervision",
+          "text": "Designed a dynamic BEAM supervision tree with one_for_one isolation per page-editing session to prevent cascading failures.",
+          "source": "experience.yaml / divergent-tabletop"
+        },
+        {
+          "id": "divergent-rls",
+          "text": "Implemented single-database multi-tenant isolation with PostgreSQL Row-Level Security and transaction-scoped parameters.",
+          "source": "experience.yaml / divergent-tabletop"
+        },
+        {
+          "id": "divergent-transactions",
+          "text": "Used Ecto.Multi atomic chains and Oban transactional workers so multi-stage backend edits commit completely or roll back safely.",
+          "source": "experience.yaml / divergent-tabletop"
+        },
+        {
+          "id": "divergent-ux",
+          "text": "Applied Universal Design and executive-function support models to UX, and established low-context asynchronous operational playbooks for contributors.",
+          "source": "experience.yaml / divergent-tabletop"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "nwu-degree",
+      "institution": "North-West University",
+      "degree": "B.Eng. Computer and Electronic Engineering",
+      "location": "Potchefstroom",
+      "start_label": "2016",
+      "end_label": "2020",
+      "details": [
+        "Focus on embedded systems, software engineering and electronic design.",
+        "Projects included an NFC payment emulator (Kotlin/Android), STM32 firmware (C), a PID motor controller (Arduino), and data analysis with Python/pandas (linear regression, correlation and machine learning)."
+      ]
+    }
+  ],
+  "credentials": [
+    {
+      "id": "aws-saa",
+      "name": "AWS Certified Solutions Architect – Associate",
+      "issuer": "AWS",
+      "status": "claimed_in_progress",
+      "status_note": "Existing sources say 'In Progress — Target: 6 Weeks'. This is dated; exclude from all public views until Werner confirms current status and date.",
+      "render": false
+    }
+  ],
+  "skills": [
+    {
+      "id": "languages",
+      "label": "Languages",
+      "items": ["C", "C++", "Python", "Elixir/OTP", "SQL", "Bash", "JavaScript", "React", "Phoenix"]
+    },
+    {
+      "id": "embedded-protocols",
+      "label": "Embedded & protocols",
+      "items": ["FreeRTOS", "ESP32 / ESP-IDF", "I2C", "UART", "SPI", "BLE (NimBLE)", "NFC APDU (ISO 14443-4)", "Cap'n Proto", "Hardware-in-the-loop testing"]
+    },
+    {
+      "id": "systems-infrastructure",
+      "label": "Systems & infrastructure",
+      "items": ["Linux", "Docker", "Docker Compose", "PostgreSQL (RLS, index tuning, connection pooling)", "Ecto.Multi", "Oban", "Pulumi", "AWS", "CI/CD", "Inngest", "PayloadCMS", "ERPNext / Frappe", "Linux systems administration"]
+    },
+    {
+      "id": "practices",
+      "label": "Engineering practice",
+      "items": ["Test-driven development", "Acceptance-test-driven development", "Spec-Driven Development", "Performance profiling (perf, flamegraphs)", "Hardware mocks & simulators", "Test automation (pytest)", "Technical writing"]
+    }
+  ],
+  "writing": [
+    {
+      "id": "deviatdd-micro-tdd-loop",
+      "title": "Why DeviaTDD's micro-loop is Red → Green → Judge/Train → Refactor",
+      "date": "2026-07-09",
+      "date_label": "9 July 2026",
+      "url": "https://werner.bisschoff.dev/notes/deviatdd-micro-tdd-loop/",
+      "prototype_url": "notes/deviatdd-micro-tdd-loop.html"
+    },
+    {
+      "id": "deviatdd-sdd-layers-intro",
+      "title": "DeviaTDD's SDD layers: claims, ledgers, and merges",
+      "date": "2026-07-15",
+      "date_label": "15 July 2026",
+      "url": "https://werner.bisschoff.dev/notes/deviatdd-sdd-layers-intro/",
+      "prototype_url": "notes/deviatdd-sdd-layers-intro.html"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracing a latency problem in a C++ library — Werner Bisschoff</title>
+  <meta name="description" content="A C++ library for customer hardware was slow enough that customers could not use it. I profiled the request path, found JSON serialization and verbose logging in the hot loop, and split the response into two changes: a config toggle I owned, and a redesign the team drove.">
+  <link rel="icon" href="../assets/img/pixel-profile.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/scripts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-name" href="../index.html">Werner Bisschoff</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul><li><a href="../work/" aria-current="page">Work</a></li><li><a href="../notes/">Notes</a></li><li><a href="../cambium/">Cambium</a></li><li><a href="../cv/">CV</a></li><li><a href="../contact/">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+  <main id="main">
+
+  <article class="study">
+    <div class="page-cover">
+      <header class="wrap study-header">
+        <p class="study-crumbs"><a href="index.html">Work</a> <span aria-hidden="true">/</span> Investigation 01</p>
+        <h1>Tracing a latency problem in a C++ library</h1>
+        <p class="lead">A C++ library for customer hardware was slow enough that customers could not use it. I profiled the request path, found JSON serialization and verbose logging in the hot loop, and split the response into two changes: a config toggle I owned, and a redesign the team drove.</p>
+        <dl class="meta-list"><div><dt>Context</dt><dd>UMAN Technologies, Cape Town</dd></div><div><dt>Role</dt><dd>Software Developer</dd></div><div><dt>Role dates</dt><dd>Mar 2021 – Dec 2022</dd></div><div><dt>Focus</dt><dd>C++, perf, SOME/IP, JSON serialization</dd></div></dl>
+      </header>
+    </div>
+    <div class="wrap study-layout">
+      <div class="study-main">
+        <section class="prose" id="problem" aria-labelledby="problem-heading">
+  <h2 id="problem-heading">The problem</h2>
+  <p>The team's C++ library for customer hardware had severe latency issues. Customers could not use the software at all. I was asked to investigate and fix the performance bottleneck.</p>
+  
+  
+</section>
+
+<section class="prose" id="investigation" aria-labelledby="investigation-heading">
+  <h2 id="investigation-heading">What I measured and found</h2>
+  <p>I used <code>perf</code> to profile hot paths during live requests and generated flamegraphs. The trace led to two costs inside the request-handling loop: JSON serialization for dynamic payloads, and verbose logging on every JSON operation, which made the serialization cost worse.</p>
+  <p class="evidence-note">The flamegraphs and raw profiler output are not preserved in the current portfolio sources. The request-loop diagram below is a labelled explanation of the finding, not a reconstructed profile.</p>
+  
+</section>
+
+<figure class="diagram" aria-labelledby="diagram-caption">
+  <div class="diagram__head">
+    <p class="eyebrow">Explanatory diagram</p>
+    <h3 id="diagram-caption">Finding inside the request-handling loop</h3>
+    <p>Labelled from the investigation account. It is not a reconstructed profile or flame graph.</p>
+  </div>
+  <ol class="diagram__flow">
+    <li class="diagram__node">
+      <span class="diagram__step">Request</span>
+      <strong>SOME/IP request</strong>
+      <span>Arrives in the C++ library</span>
+    </li>
+    <li class="diagram__node diagram__node--active">
+      <span class="diagram__step">Active change I owned</span>
+      <strong>Verbose logging</strong>
+      <span>Disabled through a configuration toggle</span>
+    </li>
+    <li class="diagram__node diagram__node--active">
+      <span class="diagram__step">Structural change · team redesign</span>
+      <strong>JSON serialization</strong>
+      <span>Phase out JSON from dynamic payload creation</span>
+    </li>
+    <li class="diagram__node">
+      <span class="diagram__step">Observed result</span>
+      <strong>Request latency</strong>
+      <span>≈80% lower on some calls after the toggle</span>
+    </li>
+  </ol>
+  <ul class="diagram__legend" aria-label="Diagram legend">
+    <li><span class="legend-swatch legend-swatch--active"></span>Brass labels the active changes in the hot loop.</li>
+    <li><span class="legend-swatch"></span>Petrol/paper nodes are unchanged context and the observed result.</li>
+  </ul>
+  <figcaption>Arrows show the order described in the study. Measurement conditions are not preserved.</figcaption>
+</figure>
+<section class="prose" id="changes" aria-labelledby="changes-heading">
+  <h2 id="changes-heading">Two changes, two owners</h2>
+  <p>The immediate fix and the structural fix were not the same piece of work. Separating them keeps the attribution honest.</p>
+  
+  <div class="attribution">
+  <div class="attribution__item">
+    <p class="eyebrow">My change · immediate</p>
+    <h3>Disable verbose logging with a configuration toggle</h3>
+    <p>Removing unnecessary logging was a small, reversible change I could make in the existing system. In the recorded result, that toggle alone improved latency by approximately 80% on some request calls.</p>
+    <p class="attribution__tag">Observed result recorded in existing source</p>
+  </div>
+<div class="attribution__item">
+    <p class="eyebrow">Team change · structural</p>
+    <h3>Phase out JSON from dynamic payload creation</h3>
+    <p>I participated in the design discussions and helped drive an architecture redesign to phase out JSON serialization entirely. I also self-taught SOME/IP from its specifications so I could check that the new approach remained spec-compliant. The existing account records the redesign as eliminating the long-term bottleneck and restoring customer functionality.</p>
+    <p class="attribution__tag">Shared architecture work; not solely my implementation</p>
+  </div>
+</div>
+</section>
+
+<section class="prose" id="evidence" aria-labelledby="evidence-heading">
+  <h2 id="evidence-heading">What the record supports</h2>
+  <p>This study is based on a first-person account of the investigation in the existing career sources. It supports a clear narrative: measure first, separate the reversible mitigation from the structural redesign, and keep the two attributions distinct.</p>
+<p>It does not yet support a benchmark claim. The ~80% figure applies to some request calls in the recorded test context, not to all traffic. The baseline hardware, workload, measurement method and before/after data are not recorded in the portfolio sources.</p>
+  
+  
+</section>
+
+        <section class="limits-box" aria-labelledby="limits-heading">
+          <p class="eyebrow">Evidence limits</p>
+          <h2 id="limits-heading">What remains uncertain</h2>
+          <ul><li>No flamegraph, raw perf output, source diff, issue or benchmark harness is preserved here.</li><li>The ~80% latency improvement is owner-reported and qualified as 'some request calls'.</li><li>The split between my contribution and the team's redesign is recorded at the level of participation, not individual changes.</li><li>The long-term redesign outcome — restoring customer functionality — is reported in the existing source but has no independent post-redesign measurement in the portfolio.</li><li>The narrative is written after the fact; exact dates within the UMAN role are not established.</li></ul>
+        </section>
+        <nav class="study-next" aria-label="Next study">
+          <p class="eyebrow">Next study</p>
+          <a href="testing-framework.html">Running tests on every PR when the base suite changed the database <span aria-hidden="true">→</span></a>
+          <p>Field note 02 · FARO Africa</p>
+        </nav>
+      </div>
+      <aside class="study-aside">
+        <nav class="aside-block" aria-label="On this page">
+          <p class="eyebrow">On this page</p>
+          <ol class="toc"><li><a href="#problem">The problem</a></li><li><a href="#investigation">What I measured and found</a></li><li><a href="#changes">Two changes, two owners</a></li><li><a href="#evidence">What the record supports</a></li></ol>
+        </nav>
+        <div class="aside-block">
+          <p class="eyebrow">Evidence basis</p>
+          <p>First-person account from existing career sources. No external artefacts are attached to this prototype.</p>
+        </div>
+        <div class="aside-block">
+          <p class="eyebrow">Attribution</p>
+          <p>My contribution is described alongside team work where the sources do not separate them.</p>
+        </div>
+        <p><a class="text-link" href="index.html"><span aria-hidden="true">←</span> All work</a></p>
+      </aside>
+    </div>
+  </article>
+  
+  </main>
+  <footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="site-footer__name">Werner Bisschoff</p>
+        <p class="site-footer__role">Systems engineer · Cape Town, South Africa</p>
+      </div>
+      <ul class="footer-links" aria-label="Elsewhere">
+        <li><a href="https://github.com/wernerbisschoff">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/wbisschoff">LinkedIn</a></li>
+        <li><a href="../cv/">CV</a></li>
+        <li><a href="mailto:contact@bisschoff.dev">Email</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 Werner Bisschoff</p>
+      <span class="prototype-chip">Design prototype — not production</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
