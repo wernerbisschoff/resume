@@ -1,143 +1,49 @@
-# CLAUDE.md — latex-cv / Typst Migration
+# Repository Guide
 
-## Monorepo Structure
+This repository holds Werner Bisschoff's professional website, CV pipeline, shared career data and job-search tooling.
 
-This repository contains two independent projects:
+## Authorship
 
-- **CV (Typst)** — root directory. This CLAUDE.md covers this project.
-- **Website (Astro)** — `website/` directory, with its own `website/CLAUDE.md`.
+Follow `AGENTS.md` [AUTHORSHIP]: Werner is the author of public prose, claims and creative direction. AI may research, suggest structure, critique and edit lightly, but must not ghostwrite or publish generated copy as his voice. Treat existing website copy as provisional until Werner's content pass; do not introduce new unapproved marketing copy.
 
-**Workflow**: `cd website/` before working on the Astro site so your agent picks up the correct context from `website/CLAUDE.md`.
+## Commands
 
-## Project Identity
+Run from the repository root unless noted.
 
-This repository produces 4 PDF documents from Typst source:
+```bash
+mise run check            # Validate career data and render resume print HTML to build/cv/print
+mise run resume-pdf       # Build production PDFs into build/cv/
+mise run website-check    # Astro check, ESLint, Prettier
+mise run website-build    # Production Astro build
+mise run website-dev      # Astro dev server
+mise run fix              # Resume check + website check
+mise run build-all        # Resume PDFs + website build
+mise run hooks            # Install .githooks into .git/hooks
+mise run publish          # Build PDFs, create date tag and push (CI publishes release)
+```
 
-| File | Variant | Output |
-|------|---------|--------|
-| `cv.typ` | General | `W_Bisschoff_CV.pdf` |
-| `cv_systems.typ` | Systems (edge/embedded) | `W_Bisschoff_CV_systems.pdf` |
-| `cv_infrastructure.typ` | Infrastructure (cloud/platform) | `W_Bisschoff_CV_infrastructure.pdf` |
-| `cover_letter.typ` | Cover letter | `W_Bisschoff_Cover_Letter.pdf` |
+Generated output lives in `build/` (ignored): `build/cv/print/{professional,ats}.html` and `build/cv/W_Bisschoff_CV.pdf`, `W_Bisschoff_CV_ATS.pdf`.
 
-Content lives in `content/data.typ`; layout logic lives in `lib/template.typ`.
+## Structure
 
-> **Old files `cv_embedded.typ` / `cv_enterprise.typ` are deprecated.** The internal variant keys were renamed `embedded → systems` and `enterprise → infrastructure`. Only `cv_systems.typ` and `cv_infrastructure.typ` are active.
+- `content/career.json` — canonical career facts: person, positioning, employment, independent/community work, skills, education, writing, credentials.
+- `content/views.json` — per-output editorial views (`website`, `professional`, `ats`): selected entry and highlight IDs, summary/bio, skills groups, display flags. Facts stay in `career.json`.
+- `content/star-stories.yaml` — raw STAR interview stories and the source for the website's work case-study page. Private raw source: do not publish wholesale.
+- `resume/build-print.mjs` — renders the professional two-page A4 and ATS single-column Letter HTML from `content/`; validates view IDs.
+- `resume/print.css` — print styles, including `@font-face` paths into `website/public/brand/fonts/`.
+- `resume/export-resume.py` — Playwright export of both PDFs.
+- `website/` — Astro 5 + Tailwind 4 + DaisyUI site. Shared design tokens/components live in `src/assets/styles/site.css`; fonts, logos and portrait live in `public/brand/`. Pages: `/`, `/work`, `/notes` (and note detail), `/cambium`, `/cv`, `/contact`, `/privacy`, `/terms`.
+- `website/src/pages/resume.astro` consumes `content/career.json` + `content/views.json` (`website` view) and links to the two PDFs via `src/config/contact.ts`.
+- `website/src/pages/cambium.astro` — standalone Cambium-branded WIP page; uses scoped `.cambium-*` styles and its own chrome/theme.
+- `docs/` — content and résumé audits, authored-copy commissioning checklist, content model. These are working documents, not public copy.
+- `jobs/` — local job-scraping/matching tools. Profile input is `content/career.json`.
 
-> **Structural note:** The internal variant keys were renamed `embedded → systems` and `enterprise → infrastructure`
-> in a single session (June 2026). This touched `data.typ`, both variant files, `.mise.toml`, `.github/workflows/`,
-> and `analysis/experience_master.md`. The old `cv_embedded.typ` / `cv_enterprise.typ` files are **deprecated and broken**
-> (they filter for old variant keys). Use only `cv_systems.typ` / `cv_infrastructure.typ`.
+## Rules
 
-## Execution Contract
-
-Primary Tool Execution API: `mise run <task>`
-
-### CV (Typst)
-
-| Task | Description |
-|------|-------------|
-| `mise run build` | Compile all 4 documents to PDF |
-| `mise run check` | Run all verification checks (compile + YAML lint) |
-| `mise run check-compile` | Verify all documents compile without errors |
-| `mise run lint` | Validate syntax via compilation |
-| `mise run dev` | Watch general CV and recompile on changes |
-| `mise run dev-systems` | Watch systems CV variant |
-| `mise run dev-infrastructure` | Watch infrastructure CV variant |
-| `mise run clean` | Remove generated PDF artifacts |
-
-### Website (Astro) — delegated from root
-
-| Task | Description |
-|------|-------------|
-| `mise run website-setup` | Install website dependencies (Node + pnpm) |
-| `mise run website-check` | Run all website validation checks |
-| `mise run website-build` | Build website for production |
-| `mise run website-lint` | Lint website source code |
-| `mise run website-fix` | Auto-fix website code issues |
-| `mise run website-clean` | Remove website build artifacts |
-| `mise run website-dev` | Start website development server |
-
-### Unified monorepo tasks
-
-| Task | Description |
-|------|-------------|
-| `mise run fix` | Run all checks for **both** CV and website |
-| `mise run build-all` | Build **both** CV PDFs and website for production |
-| `mise run setup` | Install all tools and dependencies for both projects |
-| `mise run hooks` | Install git hooks (pre-commit + pre-push) |
-| `mise run uninstall-hooks` | Remove git hooks |
-| `mise run help` | List all available tasks |
-
-## Verification Loop
-
-- Run `mise run fix` (or `mise run check` for CV-only) before any commit
-- Install git hooks via `mise run hooks` after cloning/setup
-- Compilation success is the primary test (no unit test framework)
-- Review generated PDFs visually for layout regressions
-- **Check page count**: after any content change, verify PDF page count via `pdfinfo <file>.pdf`. **systems** must stay on **1 page**. **general** and **infrastructure** may be **2 pages**. If systems overflows 1 page, trim experience bullets (Junior Lecturer can be dropped from variants, or shorten verbose bullets). Do not delete UMAN, Education, or other existing jobs to force infrastructure back onto 1 page.
-- **Check skills section rendering**: run `pdftotext -layout <file>.pdf` and inspect the Skills section to ensure category labels render inline with values (not wrapped/column-reordered). Non-layout `pdftotext` reads grid content column-by-column, giving false-positives.
-
-## Content Master
-
-- `content/master-list.md` is the canonical source of truth for all CV content. It uses the variant labels `general / systems / infrastructure`.
-- Each experience entry is cross-referenced to its STAR story in `content/star-stories.md` via `[STAR N]` tags.
-- Any addition/change to CV content must also be made in `content/master-list.md` — and vice versa. After content rework sessions, check the master list for drift and sync it.
-- The CV may never contain content not present in the master list.
-- Before editing `content/data.typ`, verify the master list is up to date first.
-- When trimming for space, remove entries from `variant_tags` rather than deleting content — the master list preserves the full text for future use.
-
-## Profile Discernment
-
-The two CV variants target distinct roles. Every piece of content must pass the smell test for its target:
-
-### Systems Engineer — about the device
-> The thing that runs code in the physical world. Close to the hardware: microcontrollers, sensors, real-time operating systems, communication protocols. You're building the edge node that collects data and makes decisions at millisecond speed.
-
-- **Focus:** The device / firmware / edge
-- **Languages:** C, C++, Assembly, FreeRTOS
-- **Concerns:** Real-time, memory, protocols (UART/SPI/I2C)
-- **The product:** A thing that senses and acts
-- **Target roles:** IoT, HIL, embedded roles
-- **Avoid:** Docker Compose, cloud platform details, front-end frameworks
-
-### Infrastructure Engineer — about the environment
-> The servers, networks, and pipelines that data flows through. Docker, cloud services, databases, CI/CD. Building the platform that runs reliably at scale.
-
-- **Focus:** The servers / cloud / platform
-- **Languages:** Python, Bash, Pulumi (IaC)
-- **Concerns:** Uptime, scaling, networking, data persistence
-- **The product:** A system that runs reliably
-- **Target roles:** Cloud, Platform, SRE roles
-- **Avoid:** Microcontroller parameters, NFC APDU, low-level hardware terms, front-end frameworks (Expo/React Native → front-end ATS classification)
-
-> **ATS classification guard:** Never mention Expo, React Native, or any front-end/mobile framework on the infrastructure CV. It will cause ATS to classify as a front-end or generic app developer, not a platform/infrastructure engineer.
-
-### Overlap warning
-Content that spans both domains (e.g., the Divergent Tabletop Wiki project which has both CRDT systems-level mechanics AND PostgreSQL RLS platform work) must be framed differently per variant. Systems variant leads with data structures and synchronization; infrastructure variant leads with database isolation and async execution.
-
-## Conventions (from rework sessions)
-
-- **Skills format**: Use inline `Category : Value1, Value2` format (no grid columns). ATS parsers read grids column-by-column, not row-by-row, causing categories to appear after their values in extraction.
-- **Skills categories**: Use descriptive tier labels. Keep category names short enough to fit on one line at 11pt bold.
-- **Certification marker**: Appended as a separate line in the header subtitle band, not inlined with the position title.
-- **Spec-Driven Development (SDD)**: Present in both systems and infrastructure skills matrices (`Cross-Domain Integration` for systems, `Systems & Automation` for infrastructure). Keep only if page count allows.
-- **No inline math/tilde symbols**: `~60%` → `approximately 60%`. Audit for these on initial read.
-- **Tool name casing**: Verify against official ecosystem casing (e.g., `pytest` not `Pytest`, `pandas` not `Pandas`, `Agile` not `AGILE`).
-- **Experience reframes**: Use STAR (Situation, Task, Action, Result) structure for project bullets when reframing. Lead with the architecture/mechanism, then quantify the outcome.
-- **Variant exclusion**: To remove an entry from a variant, remove its tag from `variant_tags` — don't delete the entry itself. If removing the last non-general variant, keep the entry under `("general",)`.
-
-## Layout
-
-- **Skills position**: The skills matrix sits directly beneath the Professional Summary (top-third of page), not below Experience. This matches the recruiter/ATS scan path.
-- **Position override**: Variant files (`cv_systems.typ`, `cv_infrastructure.typ`) override the `position` field from `data.typ` via dictionary merge. Keep both in sync.
-- **Certification**: Rendered as a separate line in the header after the position subtitle, via `author.certification`.
-
-## Constraints
-
-- **ATS Compatibility**: single-column layout, inline skills (no grid columns), `ligatures: false` on `set text()`
-- **Data/Presentation Separation**: content in `content/data.typ`, layout in `lib/template.typ`
-- **Bi-Variant Output**: systems + infrastructure variants with filtered experience/skills via `variant_tags`
-- **LaTeX Removal**: all `.tex`, `.cls`, LaTeX Dockerfiles must be removed
-- **No secrets** in code, config, or commit history
-- **Never use `--no-verify`** with git commit/push without explicit user approval
+- Do not duplicate career facts between `content/career.json`, templates or generated files.
+- Never alter `content/star-stories.yaml` casually: it feeds work case-study copy and is the only remaining YAML content source.
+- Keep the Cambium page in its own brand theme while sharing fonts/assets; the personal site uses paper/charcoal/copper, Lora/IBM Plex Sans/DM Mono.
+- Do not change the contact form's Formspree endpoint or Turnstile site key; do not submit forms during tests.
+- Website deploy is a manual Cloudflare Pages upload of `website/dist`; see `website/DEPLOYMENT.md`. Do not deploy without an explicit request.
+- Release tags are pushed with `mise run publish`; the GitHub Actions workflow builds and attaches `W_Bisschoff_CV.pdf` and `W_Bisschoff_CV_ATS.pdf`. Old Typst CV sources have been removed.
+- Check test/build output before committing; hooks run resume and website checks.

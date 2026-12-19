@@ -35,4 +35,4 @@ to the **past 7 days**. Scored against three CV variants (`general`,
   captures the full "About the job" body (multi-tab windows return an empty AX
   for a backgrounded LinkedIn tab).
 - Tooling: `jobs/sites/*`, `jobs/drive_extract.py`, `jobs/match_jobs.py`,
-  `jobs/cv_profile.py`. All read the same `content/*.yaml` CV profiles.
+  `jobs/cv_profile.py`. All read the same `content/career.json` CV profile.

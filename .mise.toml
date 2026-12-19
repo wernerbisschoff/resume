@@ -1,74 +1,41 @@
-[env]                                                                                                                                          
+[env]
 _.path = ["/Users/werner/.local/share/mise/installs/node/lts/bin"]
 
 [tools]
-typst = "0.14.2"
 node = "22.13.0"
 
-[tasks.build]
-description = "Compile all Typst documents to PDF"
-run = "typst compile --font-path fonts cv.typ W_Bisschoff_CV.pdf && typst compile --font-path fonts cv_systems.typ W_Bisschoff_CV_systems.pdf && typst compile --font-path fonts cv_infrastructure.typ W_Bisschoff_CV_infrastructure.pdf && typst compile --font-path fonts cover_letter.typ W_Bisschoff_Cover_Letter.pdf"
+# ──────────────────────────────────────────────
+# Resume (shared career data → print HTML / PDFs)
+# ──────────────────────────────────────────────
 
-[tasks.build-cv]
-description = "Compile general CV only"
-run = "typst compile --font-path fonts cv.typ W_Bisschoff_CV.pdf"
+[tasks.resume-print]
+description = "Render resume print HTML to build/cv/print"
+run = "node resume/build-print.mjs"
 
-[tasks.build-systems]
-description = "Compile systems CV variant"
-run = "typst compile --font-path fonts cv_systems.typ W_Bisschoff_CV_systems.pdf"
-
-[tasks.build-infrastructure]
-description = "Compile infrastructure CV variant"
-run = "typst compile --font-path fonts cv_infrastructure.typ W_Bisschoff_CV_infrastructure.pdf"
-
-[tasks.build-cover-letter]
-description = "Compile cover letter"
-run = "typst compile --font-path fonts cover_letter.typ W_Bisschoff_Cover_Letter.pdf"
-
-[tasks.build-check]
-description = "Validate all documents compile without errors"
-run = "typst compile --font-path fonts cv.typ W_Bisschoff_CV.pdf && typst compile --font-path fonts cv_systems.typ W_Bisschoff_CV_systems.pdf && typst compile --font-path fonts cv_infrastructure.typ W_Bisschoff_CV_infrastructure.pdf && typst compile --font-path fonts cover_letter.typ W_Bisschoff_Cover_Letter.pdf"
-
-[tasks.check-yaml]
-description = "Validate YAML files"
-run = "yamllint content/*.yaml"
+[tasks.resume-pdf]
+description = "Export production CV PDFs to build/cv"
+depends = ["resume-print"]
+run = "python3 resume/export-resume.py --out build/cv"
 
 [tasks.check]
-description = "Run all verification checks (compile + YAML validation)"
-depends = ["check-yaml", "check-compile"]
-
-[tasks.check-compile]
-description = "Verify all documents compile without errors"
-run = "typst compile --font-path fonts cv.typ W_Bisschoff_CV.pdf && typst compile --font-path fonts cv_systems.typ W_Bisschoff_CV_systems.pdf && typst compile --font-path fonts cv_infrastructure.typ W_Bisschoff_CV_infrastructure.pdf && typst compile --font-path fonts cover_letter.typ W_Bisschoff_Cover_Letter.pdf"
+description = "Validate shared career data and resume print build"
+run = "node resume/build-print.mjs"
 
 [tasks.lint]
-description = "Validate all Typst source files compile without errors"
-run = "typst compile --font-path fonts cv.typ /dev/null && typst compile --font-path fonts cv_systems.typ /dev/null && typst compile --font-path fonts cv_infrastructure.typ /dev/null && typst compile --font-path fonts cover_letter.typ /dev/null"
+description = "Syntax-check resume build and export scripts"
+run = "node --check resume/build-print.mjs && python3 -m py_compile resume/export-resume.py"
 
 [tasks.dev]
-description = "Watch general CV and run Astro dev server (Ctrl-C stops both)"
-run = """
-typst watch --font-path fonts cv.typ W_Bisschoff_CV.pdf &
-TYPST_PID=$!
-trap 'kill $TYPST_PID 2>/dev/null' EXIT INT TERM
-cd website && pnpm dev
-"""
-
-[tasks.dev-systems]
-description = "Watch and recompile systems CV on changes"
-run = "typst watch --font-path fonts cv_systems.typ W_Bisschoff_CV_systems.pdf"
-
-[tasks.dev-infrastructure]
-description = "Watch and recompile infrastructure CV on changes"
-run = "typst watch --font-path fonts cv_infrastructure.typ W_Bisschoff_CV_infrastructure.pdf"
+description = "Start Astro website dev server"
+run = "cd website && pnpm dev"
 
 [tasks.clean]
-description = "Remove generated PDF artifacts"
-run = "rm -f W_Bisschoff_CV.pdf W_Bisschoff_CV_systems.pdf W_Bisschoff_CV_infrastructure.pdf W_Bisschoff_Cover_Letter.pdf"
+description = "Remove generated resume artifacts"
+run = "rm -rf build/cv"
 
 [tasks.setup]
 description = "Install all tools and dependencies for both projects"
-run = "mise install && pnpm --prefix website install && typst --version && mise run hooks"
+run = "mise install && pnpm --prefix website install && mise run hooks"
 
 [tasks.hooks]
 description = "Install git hooks from .githooks/ into repo hooks directory"
@@ -87,10 +54,6 @@ HOOKS_DIR="$(git rev-parse --git-path hooks)"
 rm -f "$HOOKS_DIR/pre-commit" "$HOOKS_DIR/pre-push"
 echo "✅ Git hooks removed"
 '''
-
-[tasks.test]
-description = "Run T002 YAML adapter integration tests"
-run = "bash tests/test_yaml_adapter.sh"
 
 [tasks.help]
 description = "List available mise tasks"
@@ -144,12 +107,12 @@ description = "Run all checks for both CV and website"
 depends = ["check", "website-check"]
 
 [tasks.build-all]
-description = "Build both CV PDFs and website for production"
-depends = ["build", "website-build"]
+description = "Build production CV PDFs and website for production"
+depends = ["resume-pdf", "website-build"]
 
 [tasks.publish]
-description = "Build, create a git tag with today's date, and push it"
-depends = ["build"]
+description = "Build CV PDFs, create a git tag with today's date, and push it"
+depends = ["resume-pdf"]
 run = """
 TODAY=$(date +%Y.%m.%d)
 if git rev-parse -q --verify "refs/tags/$TODAY" > /dev/null 2>&1; then

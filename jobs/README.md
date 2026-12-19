@@ -2,7 +2,7 @@
 
 Drive your logged-in Chrome with **cua-driver** to scrape **LinkedIn, Indeed and
 PNet**, restricted to the **past 7 days**, then rank results against your CV
-(`content/*.yaml`).
+(`content/career.json`).
 
 ## Status
 

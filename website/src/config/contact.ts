@@ -50,6 +50,7 @@ export const CONTACT_INFO = {
   // Resume PDF
   resume: {
     pdfUrl: 'https://github.com/wernerbisschoff/resume/releases/latest/download/W_Bisschoff_CV.pdf',
+    atsPdfUrl: 'https://github.com/wernerbisschoff/resume/releases/latest/download/W_Bisschoff_CV_ATS.pdf',
   },
 
   // Education

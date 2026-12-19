@@ -1,77 +1,125 @@
 ---
 import Layout from '~/layouts/Layout.astro';
 import fs from 'node:fs';
-import yaml from 'js-yaml';
 import { CONTACT_INFO } from '~/config/contact';
 
 const metadata = {
   title: 'Werner Bisschoff — Resume',
   description:
-    'Werner Bisschoff is a Cape Town software engineer with a B.Eng. in Computer and Electronic Engineering. Resume covers systems engineering, infrastructure engineering, embedded systems, test-driven development, and agentic AI workflows. Open to freelance, contract, part-time, full-time, and remote work.',
+    'Werner Bisschoff is a Cape Town software engineer with a B.Eng. in Computer and Electronic Engineering. Resume covers systems engineering, infrastructure engineering, embedded systems, test-driven development, and agentic AI workflows.',
   ignoreTitleTemplate: true,
 };
 
-interface Config {
-  name: string;
-  title: Record<string, string>;
-  contact: Record<string, string>;
-  summary: Record<string, string>;
-}
-
-interface Bullet {
+interface Highlight {
+  id: string;
   text: string;
-  variant: string;
-  cv_priority: number;
-  website_show: boolean;
-  star_ref: number | null;
 }
 
-interface ExperienceEntry {
-  company: string;
+interface EmploymentEntry {
+  id: string;
+  kind: string;
+  organization: string;
+  organization_note?: string;
+  role: string;
   location: string;
-  role: Record<string, string>;
-  start_date: string;
-  end_date: string | null;
-  bullets: Bullet[];
+  start_label: string;
+  end_label: string;
+  highlights: Highlight[];
 }
 
-interface SkillCategory {
-  category: string;
+interface IndependentEntry {
+  id: string;
+  kind: string;
+  name: string;
+  role: string;
+  location: string;
+  start_label?: string;
+  end_label?: string;
+  category_label: string;
+  status_note: string;
+  url?: string;
+  highlights: Highlight[];
+}
+
+interface SkillGroup {
+  id: string;
+  label: string;
   items: string[];
-  variant: string;
 }
 
 interface EducationEntry {
   institution: string;
   degree: string;
-  start_date: string;
-  end_date: string;
+  location: string;
+  start_label: string;
+  end_label: string;
+  details: string[];
 }
 
-const config = yaml.load(fs.readFileSync('../content/config.yaml', 'utf-8')) as Config;
-const experiences = yaml.load(fs.readFileSync('../content/experience.yaml', 'utf-8')) as ExperienceEntry[];
-const skillsData = yaml.load(fs.readFileSync('../content/skills.yaml', 'utf-8')) as SkillCategory[];
-const educationData = yaml.load(fs.readFileSync('../content/education.yaml', 'utf-8')) as EducationEntry[];
+interface WritingEntry {
+  id: string;
+  title: string;
+  date_label: string;
+}
 
-const websiteExperiences = experiences.map((exp) => {
-  const title = exp.role?.general || Object.values(exp.role)[0];
-  const period = `${exp.start_date} — ${exp.end_date || 'Present'}`;
-  const description = exp.bullets
-    .filter((bullet) => bullet.website_show !== false)
-    .sort((a, b) => a.cv_priority - b.cv_priority)
-    .map((bullet) => bullet.text);
+interface Career {
+  person: {
+    name: string;
+    location: string;
+    email_public: string;
+    website: string;
+    github: string;
+    linkedin: string;
+  };
+  positioning: {
+    focus: string[];
+  };
+  employment: EmploymentEntry[];
+  independent: IndependentEntry[];
+  skills: SkillGroup[];
+  education: EducationEntry[];
+  writing: WritingEntry[];
+}
 
-  return { title, company: exp.company, period, description };
-});
+interface WebsiteView {
+  title: string;
+  subtitle: string;
+  summary: string;
+  bio?: string;
+  employment: string[];
+  highlights: Record<string, string[]>;
+  independent: string[];
+  highlightsIndependent: Record<string, string[]>;
+  skills: string[];
+  showWriting?: boolean;
+  showPortrait?: boolean;
+}
 
-const websiteSkills = skillsData
-  .filter((skill) => skill.variant === 'general')
-  .map((skill) => ({ category: skill.category, skills: skill.items }));
+const career = JSON.parse(fs.readFileSync('../content/career.json', 'utf-8')) as Career;
+const views = JSON.parse(fs.readFileSync('../content/views.json', 'utf-8')) as { website: WebsiteView };
+const view = views.website;
+const P = career.person;
 
-const edu = educationData[0];
-const name = config?.name || 'Werner Bisschoff';
-const titleText = config?.title?.general || 'Software Engineer';
-const summary = config?.summary?.general;
+function select<T extends { id: string }>(entries: T[], ids: string[], label: string): T[] {
+  return ids.map((id) => {
+    const entry = entries.find((item) => item.id === id);
+    if (!entry) throw new Error(`${label}: unknown id "${id}"`);
+    return entry;
+  });
+}
+
+const employment = select(career.employment, view.employment, 'website employment');
+const independent = select(career.independent, view.independent, 'website independent');
+const skillGroups = select(career.skills, view.skills, 'website skills');
+const education = career.education[0];
+
+function selectedHighlights(entry: { highlights: Highlight[] }, ids: string[] = []): string[] {
+  return entry.highlights.filter((highlight) => ids.includes(highlight.id)).map((highlight) => highlight.text);
+}
+
+function employmentLabel(entry: EmploymentEntry): string {
+  return entry.kind === 'contract' ? 'Contract' : 'Employment';
+}
 ---
 
 <Layout metadata={metadata} bodyClass="page-cv">
@@ -79,24 +127,32 @@ const summary = config?.summary?.general;
     <div class="page-cover">
       <header class="wrap cv-header">
         <div class="cv-header__id">
-          <img
-            class="pixel-portrait"
-            src="/brand/img/pixel-profile.png"
-            alt="Pixel portrait of Werner Bisschoff"
-            width="84"
-            height="85"
-          />
+          {
+            view.showPortrait && (
+              <img
+                class="pixel-portrait"
+                src="/brand/img/pixel-profile.png"
+                alt={`Pixel portrait of ${P.name}`}
+                width="84"
+                height="85"
+              />
+            )
+          }
           <div>
-            <h1>{name}</h1>
-            <p class="cv-subtitle">{titleText}</p>
+            <h1>{view.title}</h1>
+            <p class="cv-subtitle">{view.subtitle}</p>
           </div>
         </div>
-        {summary && <p class="lead">{summary}</p>}
+        <p class="lead">{view.summary}</p>
+        {view.bio && <p class="cv-bio">{view.bio}</p>}
         <div class="btn-row cv-downloads">
           <a class="btn btn--primary" href={CONTACT_INFO.resume.pdfUrl} target="_blank" rel="noopener noreferrer">
-            Download PDF
+            Download two-page PDF
           </a>
-          <a class="text-link" href={`mailto:${CONTACT_INFO.email}`}>{CONTACT_INFO.email}</a>
+          <a class="btn" href={CONTACT_INFO.resume.atsPdfUrl} target="_blank" rel="noopener noreferrer">
+            Download ATS PDF
+          </a>
+          <a class="text-link" href={`mailto:${P.email_public}`}>{P.email_public}</a>
         </div>
       </header>
     </div>
@@ -105,20 +161,25 @@ const summary = config?.summary?.general;
       <div class="cv-main">
         <section class="cv-section" aria-labelledby="cv-experience">
           <div class="cv-section__head">
-            <h2 id="cv-experience">Experience</h2>
+            <h2 id="cv-experience">Professional experience</h2>
+            <span class="cv-section__meta">Employment only · reverse chronological</span>
           </div>
           {
-            websiteExperiences.map((exp) => (
+            employment.map((entry) => (
               <article class="cv-entry">
                 <div class="cv-entry__head">
-                  <h3>{exp.title}</h3>
-                  <p class="cv-entry__dates">{exp.period}</p>
+                  <h3>{entry.role}</h3>
+                  <p class="cv-entry__dates">
+                    {entry.start_label} – {entry.end_label}
+                  </p>
                 </div>
                 <p class="cv-entry__org">
-                  <strong>{exp.company}</strong>
+                  <strong>{entry.organization}</strong>
+                  {entry.organization_note && ` (${entry.organization_note})`} · {entry.location}
                 </p>
+                <p class="cv-entry__type">{employmentLabel(entry)}</p>
                 <ul>
-                  {exp.description.map((item) => (
+                  {selectedHighlights(entry, view.highlights[entry.id]).map((item) => (
                     <li>{item}</li>
                   ))}
                 </ul>
@@ -127,16 +188,51 @@ const summary = config?.summary?.general;
           }
         </section>
 
+        <section class="cv-section" aria-labelledby="cv-independent">
+          <div class="cv-section__head">
+            <h2 id="cv-independent">Independent &amp; community</h2>
+            <span class="cv-section__meta">Not employment · clearly separated</span>
+          </div>
+          {
+            independent.map((entry) => (
+              <article class="cv-entry cv-entry--independent">
+                <div class="cv-entry__head">
+                  <h3>{entry.name}</h3>
+                  {entry.start_label && (
+                    <p class="cv-entry__dates">
+                      {entry.start_label} – {entry.end_label}
+                    </p>
+                  )}
+                </div>
+                <p class="cv-entry__type">{entry.category_label}</p>
+                <p class="cv-entry__role">{entry.role}</p>
+                <p class="cv-entry__status">{entry.status_note}</p>
+                <ul>
+                  {selectedHighlights(entry, view.highlightsIndependent[entry.id]).map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+                {entry.url && (
+                  <p class="cv-entry__link">
+                    <a href={entry.url}>{entry.url.replace(/^https:\/\//, '')}</a>
+                  </p>
+                )}
+              </article>
+            ))
+          }
+        </section>
+
         <section class="cv-section" aria-labelledby="cv-skills">
           <div class="cv-section__head">
-            <h2 id="cv-skills">Technical Skills</h2>
+            <h2 id="cv-skills">Technical competencies</h2>
+            <span class="cv-section__meta">No proficiency ratings · skills evidenced above</span>
           </div>
           <div class="cv-skills">
             {
-              websiteSkills.map((cat) => (
+              skillGroups.map((group) => (
                 <div class="cv-skill-row">
-                  <h3>{cat.category}</h3>
-                  <p>{cat.skills.join(' · ')}</p>
+                  <h3>{group.label}</h3>
+                  <p>{group.items.join(' · ')}</p>
                 </div>
               ))
             }
@@ -149,31 +245,62 @@ const summary = config?.summary?.general;
           </div>
           <article class="cv-education">
             <div class="cv-entry__head">
-              <h3>{edu?.degree || 'B.Eng. Computer and Electronic Engineering'}</h3>
-              <p class="cv-entry__dates">{edu?.start_date} — {edu?.end_date}</p>
+              <h3>{education.degree}</h3>
+              <p class="cv-entry__dates">
+                {education.start_label} – {education.end_label}
+              </p>
             </div>
             <p class="cv-entry__org">
-              <strong>{edu?.institution || 'North-West University'}</strong>
+              <strong>{education.institution}</strong> · {education.location}
             </p>
+            <ul>
+              {education.details.map((detail) => <li>{detail}</li>)}
+            </ul>
           </article>
         </section>
+
+        {
+          view.showWriting && (
+            <section class="cv-section" aria-labelledby="cv-writing">
+              <div class="cv-section__head">
+                <h2 id="cv-writing">Selected writing</h2>
+                <span class="cv-section__meta">Published notes · preserved originals</span>
+              </div>
+              <ul class="cv-writing">
+                {career.writing.map((note) => (
+                  <li>
+                    <a href={`/notes/${note.id}`}>{note.title}</a> <span class="cv-date">{note.date_label}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
       </div>
 
       <aside class="cv-aside" aria-label="CV details and links">
         <div class="cv-aside__block">
           <p class="eyebrow">Contact</p>
           <ul class="cv-aside__list">
-            <li><a href={`mailto:${CONTACT_INFO.email}`}>{CONTACT_INFO.email}</a></li>
-            <li>{CONTACT_INFO.location}, {CONTACT_INFO.country}</li>
             <li>
-              <a href={CONTACT_INFO.social.github.url}>github.com/wernerbisschoff</a>
+              <a href={`mailto:${P.email_public}`}>{P.email_public}</a>
+            </li>
+            <li>{P.location}</li>
+            <li>
+              <a href={`https://github.com/${P.github}`}>github.com/{P.github}</a>
             </li>
             <li>
-              <a href={CONTACT_INFO.social.linkedin.url}>linkedin.com/in/wbisschoff</a>
+              <a href={`https://linkedin.com/in/${P.linkedin}`}>linkedin.com/in/{P.linkedin}</a>
             </li>
             <li>
-              <a href={CONTACT_INFO.siteUrl}>werner.bisschoff.dev</a>
+              <a href={P.website}>werner.bisschoff.dev</a>
             </li>
+          </ul>
+        </div>
+        <div class="cv-aside__block">
+          <p class="eyebrow">Focus</p>
+          <ul class="cv-aside__list cv-aside__list--focus">
+            {career.positioning.focus.map((item) => <li>{item}</li>)}
           </ul>
         </div>
         <div class="cv-aside__block">
@@ -182,8 +309,12 @@ const summary = config?.summary?.general;
             <li>
               <a href="https://github.com/wernerbisschoff/deviatdd">github.com/wernerbisschoff/deviatdd</a>
             </li>
-            <li><a href="/cambium">Cambium</a></li>
-            <li><a href="/work">Work</a></li>
+            <li>
+              <a href="/cambium">Cambium</a>
+            </li>
+            <li>
+              <a href="/work">Work</a>
+            </li>
           </ul>
         </div>
       </aside>

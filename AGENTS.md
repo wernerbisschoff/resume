@@ -8,26 +8,26 @@
 
 ### [PRESENTATION]
 
-- Content in `content/data.typ`, layout in `lib/template.typ`
-- Never mix data and layout logic
-- No `.tex` or `.cls` files may be introduced
+- Canonical career facts live in `content/career.json`; editorial selections per output live in `content/views.json`
+- Resume layouts live in `resume/`; website pages live in `website/src/`
+- Never duplicate career facts in templates or generated files
+- No `.tex`/Typst resume sources may be reintroduced
 
 ### [VERIFICATION]
 
 - Always run `mise run check` before committing
-- Verify new Typst source files compile: `typst compile <file>.typ`
-- Check PDF output visually for layout shifts
+- Run `mise run resume-pdf` after changing career data, `views.json`, `resume/print.css` or `resume/build-print.mjs`, then check both PDFs visually and verify page counts and page-1 fit
+- Website check: `mise run website-check` (Astro check, ESLint, Prettier)
 - Install git hooks via `mise run hooks` (run after clone/setup)
 
 ### [GIT_HOOKS]
 
-- Pre-commit runs `mise run check` for both Typst CV and Astro website
-- Pre-push runs `mise run build` for both projects
+- Pre-commit runs `mise run check` (resume print build) and website check/build
+- Pre-push runs `mise run resume-pdf` and website build
 - Install: `mise run hooks`
 - Remove: `mise run uninstall-hooks`
 - Bypass: `git commit --no-verify` or `git push --no-verify`
 
 ### [COMMIT]
 
-- Scope: use `001` for Typst migration work (branch `feat/001-typst-cv-migration/*`)
 - Convention: `type(scope): description`

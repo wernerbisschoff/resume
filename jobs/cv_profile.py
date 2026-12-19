@@ -1,22 +1,16 @@
 #!/usr/bin/env python3
-"""Build a searchable keyword profile from the CV YAML data layer.
+"""Build a searchable keyword profile from the shared career data.
 
-Reads content/skills.yaml, content/experience.yaml, content/projects.yaml.
+Reads content/career.json.
 Emits one keyword set per CV variant (general, systems, infrastructure).
 """
 
 from __future__ import annotations
 
+import json
 import random
 import re
-import sys
 from pathlib import Path
-from typing import Dict, List, Set
-
-try:
-    import yaml
-except ImportError:
-    sys.exit("PyYAML is required. Install with: pip install pyyaml")
 
 REPO = Path(__file__).resolve().parent.parent
 CONTENT = REPO / "content"
@@ -50,10 +44,10 @@ def _normalize(text: str) -> str:
     return text.strip().lower()
 
 
-def _stem_terms(text: str) -> Set[str]:
+def _stem_terms(text: str) -> set[str]:
     """Expand a skill string into low-context matchable keywords."""
     text = _normalize(text)
-    terms: Set[str] = set()
+    terms: set[str] = set()
 
     def _keep(base: str) -> bool:
         base = base.strip()
@@ -79,65 +73,50 @@ def _stem_terms(text: str) -> Set[str]:
     return terms
 
 
-def _load_skill_terms() -> Dict[str, Set[str]]:
-    data = yaml.safe_load((CONTENT / "skills.yaml").read_text())
-    variant_terms: Dict[str, Set[str]] = {
-        "general": set(),
-        "systems": set(),
-        "infrastructure": set(),
-    }
-    for row in data:
-        variant = row.get("variant", "general")
-        for item in row.get("items", []):
-            variant_terms.setdefault(variant, set()).update(_stem_terms(item))
-    return variant_terms
+def _load_career() -> dict:
+    return json.loads((CONTENT / "career.json").read_text())
 
 
-def _load_experience_terms() -> Dict[str, Set[str]]:
-    data = yaml.safe_load((CONTENT / "experience.yaml").read_text())
-    variant_terms: Dict[str, Set[str]] = {
-        "general": set(),
-        "systems": set(),
-        "infrastructure": set(),
-    }
-    for job in data:
-        for bullet in job.get("bullets", []):
-            variant = bullet.get("variant", "general")
-            # shared bullets apply to every variant
-            target = ("general", "systems", "infrastructure") if variant == "shared" else (variant,)
-            for v in target:
-                variant_terms[v].update(_stem_terms(bullet.get("text", "")))
-        for tg in job.get("variant_tags", []):
-            variant_terms[tg].add(_normalize(job.get("role", {}).get(tg, "")))
-    return variant_terms
+def _all_variants(terms: set[str]) -> dict[str, set[str]]:
+    return {variant: set(terms) for variant in ("general", "systems", "infrastructure")}
 
 
-def _load_project_terms() -> Dict[str, Set[str]]:
-    data = yaml.safe_load((CONTENT / "projects.yaml").read_text())
-    terms = {"general": set(), "systems": set(), "infrastructure": set()}
-    for proj in data:
-        desc = proj.get("description", "")
-        for tech in proj.get("technologies", []):
-            terms["general"].update(_stem_terms(tech))
-            terms["systems"].update(_stem_terms(tech))
-            terms["infrastructure"].update(_stem_terms(tech))
-    return terms
+def _load_skill_terms() -> dict[str, set[str]]:
+    data = _load_career()
+    terms: set[str] = set()
+    for group in data.get("skills", []):
+        for item in group.get("items", []):
+            terms.update(_stem_terms(item))
+    return _all_variants(terms)
 
 
-def build_profile() -> Dict[str, Set[str]]:
+def _load_experience_terms() -> dict[str, set[str]]:
+    data = _load_career()
+    terms: set[str] = set()
+    for entry in data.get("employment", []) + data.get("independent", []):
+        for field in ("role", "name", "status_note", "category_label"):
+            value = entry.get(field)
+            if value:
+                terms.update(_stem_terms(value))
+        for highlight in entry.get("highlights", []):
+            terms.update(_stem_terms(highlight.get("text", "")))
+    return _all_variants(terms)
+
+
+def _load_project_terms() -> dict[str, set[str]]:
+    return _load_experience_terms()
+
+
+def build_profile() -> dict[str, set[str]]:
     """Merge all sources into a normalized term set per variant."""
-    profile: Dict[str, Set[str]] = {
-        "general": set(),
-        "systems": set(),
-        "infrastructure": set(),
-    }
+    profile: dict[str, set[str]] = {variant: set() for variant in ("general", "systems", "infrastructure")}
     for src in (_load_skill_terms(), _load_experience_terms(), _load_project_terms()):
         for variant in profile:
             profile[variant] |= src.get(variant, set())
     return profile
 
 
-def _short_sample(terms: Set[str], k: int = 40) -> List[str]:
+def _short_sample(terms: set[str], k: int = 40) -> list[str]:
     sample = random.sample(sorted(terms), min(k, len(terms)))
     return sample
 

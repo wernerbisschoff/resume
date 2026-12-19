@@ -7,9 +7,9 @@ ROOT="$(git rev-parse --show-toplevel)"
 
 echo "🚀 Running pre-push checks..."
 
-# CV Project (Typst) - verify all PDFs compile
-echo "--- CV Project (Typst) ---"
-cd "$ROOT" && mise run build-check
+# Resume - verify both PDFs build and validate
+echo "--- Resume PDFs ---"
+cd "$ROOT" && mise run resume-pdf
 
 # Website (Astro) - verify production build succeeds
 echo "--- Website (Astro) ---"

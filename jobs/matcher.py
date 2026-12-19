@@ -24,11 +24,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 CONTENT = REPO / "content"
 
-# CV files the model reads to understand the candidate.
+# Shared career source the model reads to understand the candidate.
 PROFILE_FILES = [
-    CONTENT / "skills.yaml",
-    CONTENT / "experience.yaml",
-    CONTENT / "projects.yaml",
+    CONTENT / "career.json",
 ]
 
 VARIANTS = ["general", "systems", "infrastructure"]
