@@ -38,7 +38,7 @@ Both use the same highlight shape so rendering components can be shared, but `ki
 - `kind: "employment"` — paid roles: FiveWest, FARO Africa, Ingenics Digital GmbH (through ViVa Outsourcing), UMAN Technologies, North-West University.
 - `kind: "independent_project"` — self-directed projects, separated editorially:
   - DeviaTDD: published open-source project (MIT, PyPI `deviatdd`, GitHub repository).
-  - Cambium: in development; repository contains a design and a runnable check example, not a working runner. No public URL and no start date are asserted in the prototype.
+  - Buildbard: in development; repository contains a design and a runnable check example, not a working runner. No public URL and no start date are asserted in the prototype.
 - `kind: "community_leadership"` — Divergent Tabletop, founded by Werner (role: Founder), including Gremoire, the community's collaborative wiki and knowledge base. Kept distinct from employment and from product work.
 
 Common fields: `id`, `kind`, `organization` (or `name` for independent entries), optional `organization_note`, `role`, `category_label`, `employment_type`, `location`, `start`, `end` (ISO-like `YYYY-MM` or `null` for ongoing/unknown), `start_label`, `end_label`, `summary`, `highlights[]`, optional `url`, `status`, `status_note`, `aliases`.
@@ -46,7 +46,7 @@ Common fields: `id`, `kind`, `organization` (or `name` for independent entries),
 Highlight fields: `id`, `text`, optional `source`. `source` is a provenance reference to the original YAML/STAR story where the fact came from; it is not rendered publicly. An ID is the stable key used by views; never renumber IDs casually.
 
 For unconfirmed entries:
-- Cambium has `start: null`, `end: null`, `status: in_development`, `url: null`. Do not render a date range or working link unless Werner supplies one.
+- Buildbard has `start: null`, `end: null`, `status: in_development`, `url: null`. Do not render a date range or working link unless Werner supplies one.
 - `status_note` explains uncertainty in plain language where an output needs it.
 
 ### `education[]`
@@ -106,5 +106,5 @@ Production now reads `content/career.json` and `content/views.json` from both th
 ## Ownership boundaries
 
 - **Werner** supplies or approves every public prose passage, claim, metric, availability statement, contact preference and credential status.
-- **Cambium** maintains its own brand assets and, later, its product site; this personal repository consumes copies scoped to the shared design system until a domain split is justified.
+- **Buildbard** maintains its own brand assets and, later, its product site; this personal repository consumes copies scoped to the shared design system until a domain split is justified.
 - **AI** can structure data, render, validate, draft options and surface gaps. It must not invent accomplishments, metrics, responsibilities or proficiency levels, and proposed editorial lines must be labelled until Werner rewrites or approves them.

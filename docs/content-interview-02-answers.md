@@ -19,13 +19,13 @@ Working extraction:
 - Everything is on the community website — URL not provided yet. Need link and confirmation of public status.
 - No answer yet on sub-50ms evidence, software deployment status, community metrics/privacy, or repo link.
 
-## Q7. BuildBard, Deviate, DeviaTDD and Cambium
+## Q7. Buildbard, Deviate, DeviaTDD and Buildbard
 
-> Buildbard is the successor to Deviate and the precursor to Cambium.
+> Buildbard is the successor to Deviate and the precursor to Buildbard.
 
 Working extraction:
-- Lineage: **Deviate → BuildBard → Cambium**.
-- Need to establish what "Deviate" and "BuildBard" refer to publicly (DeviaTDD / CLI `deviate` / internal software factory?), whether BuildBard can be named publicly, and which links/status statements are approved. No answer yet on DeviaTDD links/status, Cambium public status/repo link/start date, or brand-line approval.
+- Lineage: **Deviate → Buildbard → Buildbard**.
+- Need to establish what "Deviate" and "Buildbard" refer to publicly (DeviaTDD / CLI `deviate` / internal software factory?), whether Buildbard can be named publicly, and which links/status statements are approved. No answer yet on DeviaTDD links/status, Buildbard public status/repo link/start date, or brand-line approval.
 
 ## Q8. Which work should lead the work page, and what evidence exists?
 
@@ -40,7 +40,7 @@ Working note: prepare a recommended work-page selection with rationale, labelled
 - Q4 SOME/IP investigation evidence and role boundary.
 - Q5 Ingenics/UMAN technical claim keep/qualify/drop; measurements; artifacts.
 - Q6 Divergent Tabletop/Kintree/Gremoire URL, public status, deployment, evidence.
-- Q7 BuildBard/Deviate naming/public links/status; DeviaTDD links; Cambium status/repo/brand lines/CV presence/business public details.
+- Q7 Buildbard/Deviate naming/public links/status; DeviaTDD links; Buildbard status/repo/brand lines/CV presence/business public details.
 - Q9 Notes wrapper; public artifacts; existing material outside repo.
 - Q10 Canonical links; phone/WhatsApp; availability/response wording; site title/description.
 

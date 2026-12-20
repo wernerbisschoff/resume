@@ -15,10 +15,10 @@ If a question is not worth answering now, say "skip" or "not now". If something 
 
 The production design is live, but most public words are still provisional from the design pass or old source material. In particular:
 
-- **Home `/`** still says: "Embedded systems to full-stack infrastructure." / "Spec-driven. Tested. Reliable." / "View My Work" / "Get in Touch". Metadata says "Available for contract and remote work". Homepage work card is still driven by the old `star-stories.yaml` "SOME/IP Performance Investigation". Hero "Currently" says FiveWest, Divergent Tabletop, DeviaTDD, Cambium in development. Contact band says "Ready to build something reliable?" and "Let's discuss how I can help strengthen your engineering foundations."
+- **Home `/`** still says: "Embedded systems to full-stack infrastructure." / "Spec-driven. Tested. Reliable." / "View My Work" / "Get in Touch". Metadata says "Available for contract and remote work". Homepage work card is still driven by the old `star-stories.yaml` "SOME/IP Performance Investigation". Hero "Currently" says FiveWest, Divergent Tabletop, DeviaTDD, Buildbard in development. Contact band says "Ready to build something reliable?" and "Let's discuss how I can help strengthen your engineering foundations."
 - **CV `/resume`** reads `content/career.json` + `content/views.json` (`website` view). Profile currently starts "Systems engineer with a background in embedded firmware, automotive networking, backend services and infrastructure…". PDFs come from the `professional` and `ats` views.
 - **Work `/work`** is one page with seven studies mapped from `content/star-stories.yaml`: SOME/IP performance investigation, Docker development container, event-driven FSM framework, NFC e-ink label app, "Kintree CRDT Architecture", DeviaTDD, Divergent Tabletop community website. Old anchors remain.
-- **Cambium `/cambium`** uses brand lines "The living engineering layer for your codebase.", "Turn a software request into a change you can verify in one command.", "Seed. Grow. Verify. Learn.", and states it is work in progress with a design and a runnable check example, no runner.
+- **Buildbard `/buildbard`** uses brand lines "Engineering that remembers.", "Turn any repository into a self-improving software factory.", "Specify. Build. Verify. Learn.", and states it is work in progress with a design and a runnable check example, no runner.
 - **Contact `/contact`** says "Currently accepting new projects. I'll get back to you within 24 hours…". `website/src/config/contact.ts` says "Software Engineer — Available for Contract". Formspree + Turnstile are wired and working.
 - **Two published notes** exist: "Why DeviaTDD's micro-loop is Red → Green → Judge/Train → Refactor" (9 July 2026) and "DeviaTDD's SDD layers: claims, ledgers, and merges" (15 July 2026). Both must stay published as written unless you explicitly decide otherwise.
 
@@ -45,15 +45,15 @@ Raw prompts: What do you actually do at work all day? What kinds of systems have
 
 ### Q3. What do you want people to understand about how you use AI in engineering?
 
-Context: the live site mentions "test-driven development and agentic AI workflows as the default practice", DeviaTDD, and Cambium. The audit flags this as risk of sounding like a slogan unless you show a specific practice and judgement. You have said you do not want to be branded exclusively as an AI engineer.
+Context: the live site mentions "test-driven development and agentic AI workflows as the default practice", DeviaTDD, and Buildbard. The audit flags this as risk of sounding like a slogan unless you show a specific practice and judgement. You have said you do not want to be branded exclusively as an AI engineer.
 
 Prompts: What do you actually do when you use an AI coding agent? What decisions stay with you? How has your embedded/automotive/infrastructure experience shaped what you trust or don't trust? What would you want a hiring manager or developer to ask you about?
 
 ### Q4. Which opportunities should the site point toward over the next 6–12 months?
 
-Context: `website/src/config/contact.ts`, `llms.txt` and metadata currently advertise contract/freelance/remote availability. The site serves hiring managers, developers and people evaluating Cambium.
+Context: `website/src/config/contact.ts`, `llms.txt` and metadata currently advertise contract/freelance/remote availability. The site serves hiring managers, developers and people evaluating Buildbard.
 
-Prompts: Are you looking for employment, contract work, consulting, or just interesting conversations? Is location/remote/hybrid relevant? What should the site say (or deliberately not say) about availability? Should it invite job enquiries, technical questions, Cambium enquiries, or all three?
+Prompts: Are you looking for employment, contract work, consulting, or just interesting conversations? Is location/remote/hybrid relevant? What should the site say (or deliberately not say) about availability? Should it invite job enquiries, technical questions, Buildbard enquiries, or all three?
 
 ### Q5. What public title/description should replace the current labels?
 
@@ -92,7 +92,7 @@ Context: the current `content/career.json` entries are:
 - **Ingenics Digital GmbH (through ViVa Outsourcing)** — Embedded Software Engineer, Mar 2023–May 2024, Remote, marked Contract. Legacy sources use "Firmware Engineer (Contract)" and "Enterprise Infrastructure & Tooling Engineer".
 - **UMAN Technologies** — Software Developer, Mar 2021–Dec 2022, Cape Town. One bullet says "led a small team using Agile practices"; the audit asks whether that was formal leadership or coordination/ceremonies.
 - **North-West University** — Junior Lecturer, Feb 2020–Dec 2020, Potchefstroom.
-- **Independent/community:** DeviaTDD (Author and maintainer, May 2026–Present, independent open source); Cambium (Author, in development); Divergent Tabletop (Founder and Host, Jul 2025–Present, community leadership). Legacy sources also call Divergent Tabletop "Principal Systems Architect" and "Kintree" in older case-study material.
+- **Independent/community:** DeviaTDD (Author and maintainer, May 2026–Present, independent open source); Buildbard (Author, in development); Divergent Tabletop (Founder and Host, Jul 2025–Present, community leadership). Legacy sources also call Divergent Tabletop "Principal Systems Architect" and "Kintree" in older case-study material.
 
 Prompts: Correct any date, location, company, role title or contract label. For each multi-title role, which single title should appear publicly, and should the other titles be dropped from public outputs? For UMAN, how should the leadership claim be worded accurately? For Divergent Tabletop, which title is accurate publicly, and should "Kintree" be retired everywhere in favor of "Divergent Tabletop"? Any other factual corrections in `content/career.json`?
 
@@ -106,7 +106,7 @@ Prompts: Are there any honours, awards, thesis/project specifics or languages wo
 
 Context: site title is "Werner Bisschoff — Software Engineer"; metadata, `llms.txt`, structured data and config still contain stale availability and role wording. Links currently promoted: `werner.bisschoff.dev`, GitHub `wernerbisschoff`, LinkedIn `wbisschoff`, X `wbisschoffdev`, `contact@bisschoff.dev`.
 
-Prompts: Confirm the canonical website, GitHub, LinkedIn and X links. Is there any other public profile or project link you want included (for example DeviaTDD PyPI/repo, Cambium repo/demo)? What short description would you like search/social previews to use? Is "Werner Bisschoff — Software Engineer" still right, or should it be a different title?
+Prompts: Confirm the canonical website, GitHub, LinkedIn and X links. Is there any other public profile or project link you want included (for example DeviaTDD PyPI/repo, Buildbard repo/demo)? What short description would you like search/social previews to use? Is "Werner Bisschoff — Software Engineer" still right, or should it be a different title?
 
 ---
 
@@ -156,16 +156,16 @@ Context: `/work` currently shows seven studies from `content/star-stories.yaml` 
 
 Prompts: Which two studies should lead the work page and receive deeper writing? Which of the seven should stay as shorter entries, be merged, or be archived? What public artefacts can you actually share (code, repo links, diagrams you can verify, screenshots, test output, commit excerpts, a benchmark setup description)? Where are they? What is confidential? For NFC e-ink: what is the accurate public account of reverse-engineering the format and the app's status? What happened to the old "Kintree" anchor naming?
 
-### Q17. Cambium — public status, links and approved brand wording
+### Q17. Buildbard — public status, links and approved brand wording
 
-Context: Cambium is WIP in `/Users/werner/Projects/tools/cambium`; README says design and a runnable example only, no runner yet. The repo remote exists locally, but it is uncommitted/WIP and not confirmed as publicly linkable. The live `/cambium` page uses:
+Context: Buildbard is WIP in `/Users/werner/Projects/tools/buildbard.next`; README says design and a runnable example only, no runner yet. The repo remote exists locally, but it is uncommitted/WIP and not confirmed as publicly linkable. The live `/buildbard` page uses:
 
-- "The living engineering layer for your codebase."
-- "Turn a software request into a change you can verify in one command."
-- "Seed. Grow. Verify. Learn."
+- "Engineering that remembers."
+- "Turn any repository into a self-improving software factory."
+- "Specify. Build. Verify. Learn."
 - "Work in progress · by Werner Bisschoff" and a status block describing a design and runnable check example, no runner.
 
-Prompts: What is the accurate public status sentence in your own words? May the site link to the Cambium repository, a demo or private contact route? Is there a start date that may be public? Which of the brand lines above are approved for use on your site as Cambium's brand copy, which should be rewritten, and which should be removed? How much should Cambium appear in the CV/PDFs while it is WIP? What does the runnable example prove, and what should readers not infer from it? Is there a public business identity/contact route yet?
+Prompts: What is the accurate public status sentence in your own words? May the site link to the Buildbard repository, a demo or private contact route? Is there a start date that may be public? Which of the brand lines above are approved for use on your site as Buildbard's brand copy, which should be rewritten, and which should be removed? How much should Buildbard appear in the CV/PDFs while it is WIP? What does the runnable example prove, and what should readers not infer from it? Is there a public business identity/contact route yet?
 
 ### Q18. DeviaTDD — status, links and claims
 
@@ -175,9 +175,9 @@ Prompts: Confirm the canonical repo and package/install links. Is "MIT-licensed"
 
 ### Q19. Writing and published notes
 
-Context: two notes are published and preserved with original titles, dates, authorship and links. The notes index and wrappers currently use design-pass wording; there is no approved contextual note linking them to Cambium. The audit recommends not writing new articles during the first release.
+Context: two notes are published and preserved with original titles, dates, authorship and links. The notes index and wrappers currently use design-pass wording; there is no approved contextual note linking them to Buildbard. The audit recommends not writing new articles during the first release.
 
-Prompts: Confirm the two notes should remain exactly as published (titles/dates/tags/bodies). Do you want any new wrapper/intro wording or an explicit DeviaTDD → Cambium context note? If yes, you will write that later in your own words; tell me whether you want it and roughly what you want readers to understand. Are there any other published pieces or links not currently in the repo?
+Prompts: Confirm the two notes should remain exactly as published (titles/dates/tags/bodies). Do you want any new wrapper/intro wording or an explicit DeviaTDD → Buildbard context note? If yes, you will write that later in your own words; tell me whether you want it and roughly what you want readers to understand. Are there any other published pieces or links not currently in the repo?
 
 ### Q20. Evidence and artefacts you can provide
 

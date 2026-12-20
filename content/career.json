@@ -268,10 +268,10 @@
       ]
     },
     {
-      "id": "cambium",
+      "id": "buildbard",
       "kind": "independent_project",
       "category_label": "Independent project · in development",
-      "name": "Cambium",
+      "name": "Buildbard",
       "role": "Author",
       "location": null,
       "start": null,
@@ -281,17 +281,17 @@
       "status": "in_development",
       "status_note": "In development. Design and a runnable check example exist; there is no runner yet.",
       "url": null,
-      "summary": "An engineering framework for AI-assisted development that follows earlier work on DeviaTDD and BuildBard. In development; the current repository contains a design and a runnable example, not a working runner.",
+      "summary": "An agentic software engineering framework that builds on earlier work on DeviaTDD and Buildbard v2. In development; the next version contains a design and a runnable example, not a working runner.",
       "highlights": [
         {
-          "id": "cambium-model",
-          "text": "Defines a supervised loop — Seed, Grow, Verify, Learn — separating generation from judgment, binding proof to intent and candidate, and keeping one explicit human decision per issue.",
-          "source": "cambium specs/constitution.md + README.md (design)"
+          "id": "buildbard-model",
+          "text": "Defines a supervised loop — Specify, Build, Verify, Learn — separating generation from judgment, binding proof to intent and candidate, and keeping one explicit human decision per issue.",
+          "source": "buildbard (next) specs/constitution.md + README.md (design)"
         },
         {
-          "id": "cambium-example",
+          "id": "buildbard-example",
           "text": "Includes a runnable example that deliberately breaks an implementation and confirms the target project's test catches the break.",
-          "source": "cambium examples/check.py"
+          "source": "buildbard (next) examples/check.py"
         }
       ]
     },

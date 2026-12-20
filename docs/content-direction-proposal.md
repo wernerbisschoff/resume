@@ -55,12 +55,12 @@ The subtitle, summary and headline in the PDFs/website CV also use design-pass w
   - `Software engineer at FiveWest, working on a dedicated outbox for durable webhook delivery and an AI-assisted development workflow.`
   - `Building [Kintree / Gremoire — choose one] for Divergent Tabletop, a community wiki and knowledge base the community can edit together.`
   - `Author of DeviaTDD.`
-  - `Developing Cambium (work in progress).`
+  - `Developing Buildbard (work in progress).`
 
 ### Contact band / contact page
 
 - **Home contact band heading:** `Let's talk.`
-- **Body:** `I'm open to interesting projects. Whether it's a role, a project, a technical question or something about Cambium, send me a message.`
+- **Body:** `I'm open to interesting projects. Whether it's a role, a project, a technical question or something about Buildbard, send me a message.`
 - **Contact page heading:** `Get in touch.`
 - **Contact page lead:** `Questions, roles, projects and technical conversations are all welcome.`
 - **Availability note:** `Open to interesting projects.` (your own words; confirm)
@@ -84,11 +84,11 @@ Context: current bullet says "Used perf and flamegraphs to trace latency in a C+
 
 Prompts: What did you personally do? What was the symptom, environment, workload and measurement method? Is "approximately 80% on some request calls" accurate, and what qualifies it? Was it production, a test bench or a reproduction? What changed in the architecture, and what was your role versus the team's? What remains uncertain or unverified? Any artifact you can share or refer to privately?
 
-### Q4. DeviaTDD, BuildBard and Cambium naming
+### Q4. DeviaTDD, Buildbard and Buildbard naming
 
-Context: you said "Buildbard is the successor to Deviate and the precursor to Cambium." DeviaTDD is public with notes and `github.com/wernerbisschoff/deviatdd`.
+Context: you said "Buildbard is the successor to Deviate and the precursor to Buildbard." DeviaTDD is public with notes and `github.com/wernerbisschoff/deviatdd`.
 
-Prompts: Confirm the DeviaTDD public URL, PyPI package/CLI names, license, and current status. May BuildBard or "Deviate" be named publicly yet? If not, should we just describe DeviaTDD and Cambium without the lineage? Is "Cambium is in development" accurate enough, or what public status sentence would you write? Which Cambium brand lines are approved for public use?
+Prompts: Confirm the DeviaTDD public URL, PyPI package/CLI names, license, and current status. May Buildbard or "Deviate" be named publicly yet? If not, should we just describe DeviaTDD and Buildbard without the lineage? Is "Buildbard is in development" accurate enough, or what public status sentence would you write? Which Buildbard brand lines are approved for public use?
 
 ### Q5. Kintree / Gremoire — canonical name, link and status
 
@@ -105,7 +105,7 @@ Context: your batch 1 and batch 2 annotations. Confirm or correct each:
 - Remove the FARO UX outcome framing; nothing was observed or measured. Drop the bullet from public CV/work copy entirely, or is there a simpler factual statement you want to write?
 - Remove AWS certification from all public outputs (you said you got derailed/behind schedule)?
 - FiveWest public-safe wording: may we say "payments and wallet systems", "automated crypto withdrawals", "dedicated outbox for durable webhook delivery" and "AI workflow" publicly? Are those built/in progress/being introduced?
-- Default role titles unless you correct them: FiveWest — Software Engineer; FARO Africa — Full-Stack Software Engineer; Ingenics Digital GmbH — Embedded Software Engineer (Contract through ViVa Outsourcing); UMAN Technologies — Software Developer; North-West University — Junior Lecturer; DeviaTDD — Author and maintainer; Cambium — Author; Divergent Tabletop — Founder. Any corrections?
+- Default role titles unless you correct them: FiveWest — Software Engineer; FARO Africa — Full-Stack Software Engineer; Ingenics Digital GmbH — Embedded Software Engineer (Contract through ViVa Outsourcing); UMAN Technologies — Software Developer; North-West University — Junior Lecturer; DeviaTDD — Author and maintainer; Buildbard — Author; Divergent Tabletop — Founder. Any corrections?
 - UMAN "led a small team using Agile practices": was that formal line management, technical coordination or ceremony ownership? Keep, rewrite or drop?
 - Contact: use `contact@bisschoff.dev`; omit phone/WhatsApp or list it? Approve `Open to interesting projects.`? Confirm dropping "Available for Contract", "currently accepting new projects" and the 24-hour response promise.
 
@@ -115,4 +115,4 @@ Context: the two DeviaTDD notes stay as published. There are no preserved public
 
 ### Q8. Contact page form wording and future writing
 
-Context: the form's current labels/placeholders still use design-pass copy ("Tell me about your project", "What problem are you solving and what's your timeline?"). Do you want the form to invite roles, projects, technical questions and Cambium questions equally? If you have your own wording, put it here; otherwise I will simplify the prompts with you in the next pass.
+Context: the form's current labels/placeholders still use design-pass copy ("Tell me about your project", "What problem are you solving and what's your timeline?"). Do you want the form to invite roles, projects, technical questions and Buildbard questions equally? If you have your own wording, put it here; otherwise I will simplify the prompts with you in the next pass.

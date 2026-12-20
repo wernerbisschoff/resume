@@ -1,0 +1,98 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import { CONTACT_INFO } from '~/config/contact';
+
+const metadata = {
+  title: 'Buildbard — Work in progress',
+  description:
+    'The next version of Buildbard is in development: a design and a runnable check example today, with no runner yet. By Werner Bisschoff.',
+  ignoreTitleTemplate: true,
+};
+---
+
+<Layout metadata={metadata} chrome={false} bodyClass="buildbard-page theme-buildbard">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="wrap buildbard-header">
+    <a class="buildbard-back" href="/"><span aria-hidden="true">←</span> Werner Bisschoff</a>
+    <a class="buildbard-header__logo" href="#main" aria-label="Buildbard, this page">
+      <img src="/brand/logos/buildbard-horizontal-light.svg" alt="" width="180" height="38" />
+    </a>
+    <p class="buildbard-header__return">
+      <a href="/work">Work</a>
+      <span aria-hidden="true">·</span>
+      <a href="/notes">Notes</a>
+    </p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="wrap buildbard-hero" aria-labelledby="buildbard-title">
+      <div class="buildbard-hero__copy">
+        <p class="eyebrow">Work in progress · by Werner Bisschoff</p>
+        <h1 id="buildbard-title">Engineering that remembers.</h1>
+        <p class="lead">Turn any repository into a self-improving software factory.</p>
+        <p class="buildbard-honesty">
+          Buildbard is an agentic software engineering framework. Its next version is in development: a design and a
+          runnable check example today; there is no runner yet.
+        </p>
+        <div class="btn-row">
+          <a class="cb-btn" href="#status">What exists today <span aria-hidden="true">↓</span></a>
+          <a class="cb-link" href={`mailto:${CONTACT_INFO.email}`}>Ask about Buildbard</a>
+        </div>
+      </div>
+
+      <aside class="buildbard-hero__card" aria-label="Buildbard at a glance">
+        <p class="buildbard-tagline">Specify. Build. Verify. Learn.</p>
+        <dl class="buildbard-facts">
+          <div><dt>Status</dt><dd>Next version in development</dd></div>
+          <div><dt>Present today</dt><dd>Design + runnable check example</dd></div>
+          <div><dt>Not yet present</dt><dd>Runner, hosted service</dd></div>
+          <div><dt>Scope of design</dt><dd>One operator · one local Git project · one issue at a time</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="wrap buildbard-section buildbard-status" id="status" aria-labelledby="status-title">
+      <div class="buildbard-status__main">
+        <p class="eyebrow">Current state</p>
+        <h2 id="status-title">The next version of Buildbard</h2>
+        <ul class="buildbard-status__list">
+          <li><strong>Design:</strong> constitution and first proof specification in the repository.</li>
+          <li>
+            <strong>Existing example:</strong> a runnable check that shows a test catching a deliberately broken implementation.
+          </li>
+          <li>
+            <strong>Not yet present:</strong> runner, capture tooling, supervised loop implementation and any hosted service.
+          </li>
+          <li><strong>Scope:</strong> one operator, one local Git project, one issue at a time.</li>
+        </ul>
+      </div>
+      <div class="buildbard-status__aside">
+        <p class="eyebrow">Links</p>
+        <p>No public documentation or demo is linked yet.</p>
+        <p><a class="cb-link" href="/work">See Werner's engineering work <span aria-hidden="true">→</span></a></p>
+        <p><a class="cb-link" href={`mailto:${CONTACT_INFO.email}`}>Ask about Buildbard</a></p>
+        <p class="buildbard-origin">
+          Buildbard by <a href="/">Werner Bisschoff</a>, Cape Town. Follows earlier work on
+          <a href="https://github.com/wernerbisschoff/deviatdd">DeviaTDD</a> and Buildbard v2.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="buildbard-footer">
+    <div class="wrap buildbard-footer__inner">
+      <p><strong>Buildbard</strong> · by <a href="/">Werner Bisschoff</a> · Cape Town, South Africa</p>
+      <p>
+        <a href="/">Personal site</a>
+        <span aria-hidden="true">·</span>
+        <a href="/work">Work</a>
+        <span aria-hidden="true">·</span>
+        <a href="/notes">Notes</a>
+        <span aria-hidden="true">·</span>
+        <a href={`mailto:${CONTACT_INFO.email}`}>Email</a>
+      </p>
+      <p class="buildbard-footer__status">Work in progress</p>
+    </div>
+  </footer>
+</Layout>

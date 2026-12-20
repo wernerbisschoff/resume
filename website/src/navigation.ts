@@ -5,7 +5,7 @@ export const headerData = {
   links: [
     { text: 'Work', href: getPermalink('/work') },
     { text: 'Notes', href: getBlogPermalink() },
-    { text: 'Cambium', href: getPermalink('/cambium') },
+    { text: 'Buildbard', href: getPermalink('/buildbard') },
     { text: 'CV', href: getPermalink('/resume') },
     { text: 'Contact', href: getPermalink('/contact') },
   ],

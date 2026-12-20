@@ -1,3 +1,6 @@
+/cambium /buildbard 301
+/cambium/ /buildbard 301
+
 # Redirect root domain to subdomain
 # https://developers.cloudflare.com/pages/configuration/redirects/
 

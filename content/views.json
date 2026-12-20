@@ -7,7 +7,7 @@
     "eyebrow": "Curriculum vitae",
     "title": "Werner Bisschoff",
     "subtitle": "Software engineer working across backend systems, embedded software and developer tooling.",
-    "summary": "Software engineer with a background in embedded firmware, IPC layers, backend services and infrastructure. I work on making software changes checkable — from Python hardware mocks and development containers to DeviaTDD and Cambium, tools for keeping AI-assisted changes tied to intent and proof.",
+    "summary": "Software engineer with a background in embedded firmware, IPC layers, backend services and infrastructure. I work on making software changes checkable — from Python hardware mocks and development containers to DeviaTDD and Buildbard, tools for keeping AI-assisted changes tied to intent and proof.",
     "bio": "I also founded Divergent Tabletop, a neurodivergent-focused peer community where I build Gremoire, its collaborative wiki and knowledge base, and run the community's operations. The work I enjoy most is owning a feature end to end, from the first investigation to the check that proves it works.",
     "employment": ["fivewest", "faro-africa", "ingenics-digital", "uman-technologies", "nwu-junior-lecturer"],
     "highlights": {
@@ -17,10 +17,10 @@
       "uman-technologies": ["uman-logging", "uman-redesign", "uman-ipc", "uman-mocks", "uman-docker", "uman-ipc-team"],
       "nwu-junior-lecturer": ["nwu-lecturing"]
     },
-    "independent": ["deviatdd", "cambium", "divergent-tabletop"],
+    "independent": ["deviatdd", "buildbard", "divergent-tabletop"],
     "highlightsIndependent": {
       "deviatdd": ["deviatdd-split", "deviatdd-method", "deviatdd-writing"],
-      "cambium": ["cambium-model", "cambium-example"],
+      "buildbard": ["buildbard-model", "buildbard-example"],
       "divergent-tabletop": ["divergent-community", "divergent-engine", "divergent-crdt", "divergent-supervision", "divergent-rls", "divergent-transactions", "divergent-ux"]
     },
     "skills": ["languages", "embedded-protocols", "systems-infrastructure", "practices"],
@@ -32,7 +32,7 @@
     "label": "Professional two-page PDF",
     "eyebrow": "Software Engineer · Cape Town, South Africa",
     "headline": "Backend systems, embedded software and developer tooling",
-    "summary": "Software engineer with experience across embedded firmware, IPC layers, backend services and infrastructure. My work centres on making software changes observable and verifiable: profiling a latency bottleneck in a C++ SOME/IP service, replacing hardware dependencies with mocks in CI, and building tools that separate agent generation from verification. Currently a Software Engineer at FiveWest and author of DeviaTDD and Cambium.",
+    "summary": "Software engineer with experience across embedded firmware, IPC layers, backend services and infrastructure. My work centres on making software changes observable and verifiable: profiling a latency bottleneck in a C++ SOME/IP service, replacing hardware dependencies with mocks in CI, and building tools that separate agent generation from verification. Currently a Software Engineer at FiveWest and author of DeviaTDD and Buildbard.",
     "employment": ["fivewest", "faro-africa", "ingenics-digital", "uman-technologies", "nwu-junior-lecturer"],
     "highlights": {
       "fivewest": ["fivewest-outbox", "fivewest-withdrawals", "fivewest-ai-workflow"],
@@ -41,10 +41,10 @@
       "uman-technologies": ["uman-logging", "uman-redesign", "uman-ipc", "uman-mocks", "uman-docker", "uman-ipc-team"],
       "nwu-junior-lecturer": ["nwu-lecturing"]
     },
-    "independent": ["deviatdd", "cambium", "divergent-tabletop"],
+    "independent": ["deviatdd", "buildbard", "divergent-tabletop"],
     "highlightsIndependent": {
       "deviatdd": ["deviatdd-split", "deviatdd-method"],
-      "cambium": ["cambium-model", "cambium-example"],
+      "buildbard": ["buildbard-model", "buildbard-example"],
       "divergent-tabletop": ["divergent-community", "divergent-engine", "divergent-crdt", "divergent-supervision"]
     },
     "skills": ["languages", "embedded-protocols", "systems-infrastructure", "practices"],
@@ -56,7 +56,7 @@
     "label": "ATS single-column PDF",
     "eyebrow": "Software Engineer",
     "headline": "Werner Bisschoff",
-    "summary": "Software engineer with experience across embedded firmware, IPC layers, backend services and infrastructure. Works with C/C++, Python and Elixir/OTP; builds test automation, hardware mocks and CI pipelines; uses performance profiling and spec-driven development. Author of DeviaTDD, an MIT-licensed Python CLI for spec-and-test-driven agent loops. Currently developing Cambium.",
+    "summary": "Software engineer with experience across embedded firmware, IPC layers, backend services and infrastructure. Works with C/C++, Python and Elixir/OTP; builds test automation, hardware mocks and CI pipelines; uses performance profiling and spec-driven development. Author of DeviaTDD, an MIT-licensed Python CLI for spec-and-test-driven agent loops. Currently developing Buildbard.",
     "employment": ["fivewest", "faro-africa", "ingenics-digital", "uman-technologies", "nwu-junior-lecturer"],
     "highlights": {
       "fivewest": ["fivewest-outbox", "fivewest-withdrawals", "fivewest-ai-workflow"],
@@ -65,10 +65,10 @@
       "uman-technologies": ["uman-logging", "uman-redesign", "uman-ipc", "uman-mocks", "uman-docker", "uman-ipc-team"],
       "nwu-junior-lecturer": ["nwu-lecturing"]
     },
-    "independent": ["deviatdd", "cambium", "divergent-tabletop"],
+    "independent": ["deviatdd", "buildbard", "divergent-tabletop"],
     "highlightsIndependent": {
       "deviatdd": ["deviatdd-split", "deviatdd-method"],
-      "cambium": ["cambium-example"],
+      "buildbard": ["buildbard-example"],
       "divergent-tabletop": ["divergent-community", "divergent-engine", "divergent-crdt", "divergent-supervision", "divergent-rls"]
     },
     "skills": ["languages", "embedded-protocols", "systems-infrastructure", "practices"],

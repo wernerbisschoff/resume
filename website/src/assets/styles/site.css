@@ -1,7 +1,7 @@
 /* ==========================================================================
    bisschoff.dev redesign prototype — shared design system
    Personal identity: warm editorial engineering journal (paper / charcoal / copper).
-   Cambium identity: scoped petrol / parchment / brass / gold.
+   Buildbard identity: scoped petrol / parchment / brass / gold.
    These tokens are proposed for the design review; the production site is untouched.
    ========================================================================== */
 
@@ -74,8 +74,8 @@
   --radius: 2px;
 }
 
-/* Cambium theme scopes. Only tokens change here; components stay shared. */
-.cambium-page {
+/* Buildbard theme scopes. Only tokens change here; components stay shared. */
+.buildbard-page {
   --paper: #fbf6e9;
   --paper-2: #f4eddd;
   --ink: #1d2a28;
@@ -86,7 +86,7 @@
   --rule: #ddd2be;
   --rule-strong: #c3b79f;
 }
-.theme-cambium {
+.theme-buildbard {
   --paper: #fbf6e9;
   --paper-2: #f4eddd;
   --ink: #1d2a28;
@@ -95,7 +95,7 @@
   --copper: #95600b;
   --copper-dark: #7a4d08;
 }
-.theme-cambium-dark {
+.theme-buildbard-dark {
   --ink: #fbf6e9;
   --ink-soft: #d3e2dc;
   --muted: #b9cec7;
@@ -222,7 +222,7 @@ main {
 }
 
 .site-main:focus,
-.cambium-page main:focus {
+.buildbard-page main:focus {
   outline: none;
 }
 
@@ -712,7 +712,7 @@ main {
   color: var(--ink-soft);
 }
 
-.cambium-panel {
+.buildbard-panel {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -721,16 +721,16 @@ main {
   background: var(--petrol);
   color: var(--parchment);
 }
-.cambium-panel .eyebrow {
+.buildbard-panel .eyebrow {
   color: var(--gold);
   margin-bottom: 0;
 }
-.cambium-panel__logo {
+.buildbard-panel__logo {
   width: min(100%, 214px);
   height: auto;
   margin: 18px 0 22px;
 }
-.cambium-panel__tagline {
+.buildbard-panel__tagline {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.09em;
@@ -738,21 +738,21 @@ main {
   color: var(--gold);
   margin: 0 0 16px;
 }
-.cambium-panel h3 {
+.buildbard-panel h3 {
   color: var(--parchment);
   font-size: clamp(1.42rem, 2.2vw, 1.76rem);
   line-height: 1.2;
   max-width: 15ch;
   margin: 0 0 12px;
 }
-.cambium-panel p {
+.buildbard-panel p {
   color: #d3e2dc;
   font-size: 0.94rem;
   line-height: 1.55;
   max-width: 34ch;
   margin: 0 0 12px;
 }
-.cambium-panel .cambium-panel__status {
+.buildbard-panel .buildbard-panel__status {
   font-size: 0.8rem;
   line-height: 1.5;
   color: var(--cb-dark-muted);
@@ -761,7 +761,7 @@ main {
   max-width: 38ch;
   margin: 10px 0 8px;
 }
-.cambium-link {
+.buildbard-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -774,11 +774,11 @@ main {
   border-bottom: 1px solid currentColor;
   padding-bottom: 2px;
 }
-.cambium-link:hover {
+.buildbard-link:hover {
   color: var(--copper-dark);
   border-bottom-color: currentColor;
 }
-.cambium-link span {
+.buildbard-link span {
   font-family: var(--font-mono);
   font-weight: 400;
   font-size: 0.88em;
@@ -2129,12 +2129,12 @@ main {
   outline: 2px solid var(--copper);
   outline-offset: 3px;
 }
-.component-card--cambium.theme-cambium-dark {
+.component-card--buildbard.theme-buildbard-dark {
   background: var(--petrol);
   border-color: #24514b;
   color: var(--parchment);
 }
-.component-card--cambium .eyebrow {
+.component-card--buildbard .eyebrow {
   color: var(--gold);
 }
 .component-card .theme-demo-title {
@@ -2151,10 +2151,10 @@ main {
   color: #d3e2dc;
   margin: 0 0 12px;
 }
-.component-card .cambium-link {
+.component-card .buildbard-link {
   color: var(--gold);
 }
-.component-card .cambium-link:hover {
+.component-card .buildbard-link:hover {
   color: var(--parchment);
 }
 .hero-compare {
@@ -2198,12 +2198,12 @@ main {
   color: var(--ink-soft);
 }
 
-/* ---------- Cambium page --------------------------------------------------- */
-.cambium-page {
+/* ---------- Buildbard page --------------------------------------------------- */
+.buildbard-page {
   background: var(--paper);
   color: var(--ink);
 }
-.cambium-header {
+.buildbard-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -2211,7 +2211,7 @@ main {
   padding-block: 17px;
   border-bottom: 1px solid var(--rule);
 }
-.cambium-back {
+.buildbard-back {
   justify-self: start;
   display: inline-flex;
   align-items: baseline;
@@ -2223,23 +2223,23 @@ main {
   text-decoration: none;
   white-space: nowrap;
 }
-.cambium-back:hover {
+.buildbard-back:hover {
   color: var(--copper);
 }
-.cambium-back span {
+.buildbard-back span {
   font-family: var(--font-mono);
   font-weight: 400;
 }
-.cambium-header__logo {
+.buildbard-header__logo {
   justify-self: center;
   display: inline-flex;
   align-items: center;
 }
-.cambium-header__logo img {
+.buildbard-header__logo img {
   width: 172px;
   height: auto;
 }
-.cambium-header__return {
+.buildbard-header__return {
   justify-self: end;
   margin: 0;
   font-size: 0.82rem;
@@ -2247,18 +2247,18 @@ main {
   color: var(--muted);
   text-align: right;
 }
-.cambium-header__return a {
+.buildbard-header__return a {
   color: var(--ink-soft);
   text-decoration: none;
   border-bottom: 1px solid var(--rule-strong);
   padding-bottom: 1px;
 }
-.cambium-header__return a:hover {
+.buildbard-header__return a:hover {
   color: var(--copper);
   border-bottom-color: var(--copper);
 }
 
-.cambium-hero {
+.buildbard-hero {
   max-width: none;
   width: 100%;
   margin: 0;
@@ -2270,14 +2270,14 @@ main {
   gap: clamp(30px, 5.5vw, 72px);
   align-items: start;
 }
-.cambium-hero__copy {
+.buildbard-hero__copy {
   min-width: 0;
 }
-.cambium-hero .eyebrow {
+.buildbard-hero .eyebrow {
   color: var(--gold);
   margin-bottom: 15px;
 }
-.cambium-hero h1 {
+.buildbard-hero h1 {
   color: var(--parchment);
   font-size: clamp(2.45rem, 5.4vw, 4.35rem);
   line-height: 1.05;
@@ -2285,14 +2285,14 @@ main {
   max-width: 14ch;
   margin: 0 0 18px;
 }
-.cambium-hero .lead {
+.buildbard-hero .lead {
   color: #d3e2dc;
   font-size: clamp(1.14rem, 1.7vw, 1.31rem);
   line-height: 1.55;
   max-width: 45ch;
   margin: 0 0 17px;
 }
-.cambium-honesty {
+.buildbard-honesty {
   font-size: 0.85rem;
   line-height: 1.56;
   color: var(--cb-dark-muted);
@@ -2301,36 +2301,30 @@ main {
   max-width: 55ch;
   margin: 0 0 21px;
 }
-.cambium-hero .cb-btn {
+.buildbard-hero .cb-btn {
   background: var(--gold);
   color: var(--petrol);
   border-color: var(--gold);
 }
-.cambium-hero .cb-btn:hover {
+.buildbard-hero .cb-btn:hover {
   background: var(--parchment);
   color: var(--petrol);
   border-color: var(--parchment);
 }
-.cambium-hero .cb-link {
+.buildbard-hero .cb-link {
   color: var(--gold);
 }
-.cambium-hero .cb-link:hover {
+.buildbard-hero .cb-link:hover {
   color: var(--parchment);
 }
-.cambium-hero__card {
+.buildbard-hero__card {
   min-width: 0;
   padding: 21px 21px 19px;
   background: #0e3a36;
   border: 1px solid #24514b;
   color: var(--parchment);
 }
-.cambium-hero__symbol {
-  width: 58px;
-  height: 58px;
-  color: var(--gold);
-  margin-bottom: 12px;
-}
-.cambium-tagline {
+.buildbard-tagline {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   line-height: 1.5;
@@ -2339,24 +2333,24 @@ main {
   color: var(--gold);
   margin: 0 0 12px;
 }
-.cambium-facts {
+.buildbard-facts {
   margin: 12px 0 0;
   padding: 0;
   border-top: 1px solid #24514b;
   display: grid;
 }
-.cambium-facts div {
+.buildbard-facts div {
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr);
   gap: 10px;
   padding: 8px 0;
   border-bottom: 1px solid #24514b;
 }
-.cambium-facts div:last-child {
+.buildbard-facts div:last-child {
   border-bottom: 0;
   padding-bottom: 0;
 }
-.cambium-facts dt {
+.buildbard-facts dt {
   font-family: var(--font-mono);
   font-size: 0.6rem;
   line-height: 1.5;
@@ -2365,31 +2359,31 @@ main {
   color: var(--cb-dark-muted);
   padding-top: 1px;
 }
-.cambium-facts dd {
+.buildbard-facts dd {
   margin: 0;
   font-size: 0.81rem;
   line-height: 1.45;
   color: var(--parchment);
 }
 
-.cambium-section {
+.buildbard-section {
   margin-top: clamp(40px, 5.6vw, 70px);
 }
-.cambium-section__head {
+.buildbard-section__head {
   max-width: 64ch;
   margin-bottom: clamp(20px, 3vw, 28px);
 }
-.cambium-section__head .eyebrow {
+.buildbard-section__head .eyebrow {
   margin-bottom: 8px;
   font-size: 0.67rem;
 }
-.cambium-section__head h2 {
+.buildbard-section__head h2 {
   font-size: clamp(1.85rem, 3.4vw, 2.55rem);
   line-height: 1.14;
   letter-spacing: -0.015em;
   margin: 0 0 11px;
 }
-.cambium-section__head p {
+.buildbard-section__head p {
   font-size: 0.96rem;
   line-height: 1.6;
   color: var(--ink-soft);
@@ -2557,7 +2551,7 @@ main {
 .loop-evidence p:last-child {
   margin-bottom: 0;
 }
-.cambium-loop-note {
+.buildbard-loop-note {
   margin: 24px 0 0;
   padding-top: 11px;
   border-top: 1px solid var(--rule);
@@ -2721,14 +2715,14 @@ main {
   font-weight: 400;
   font-size: 0.88em;
 }
-.cambium-page .cb-btn:focus-visible,
-.cambium-page .cb-link:focus-visible,
-.cambium-hero .cb-btn:focus-visible,
-.cambium-hero .cb-link:focus-visible {
+.buildbard-page .cb-btn:focus-visible,
+.buildbard-page .cb-link:focus-visible,
+.buildbard-hero .cb-btn:focus-visible,
+.buildbard-hero .cb-link:focus-visible {
   outline-color: var(--gold);
 }
 
-.cambium-status {
+.buildbard-status {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
   gap: clamp(24px, 5vw, 60px);
@@ -2736,33 +2730,33 @@ main {
   border-top: 1px solid var(--ink);
   padding-top: 18px;
 }
-.cambium-status__main {
+.buildbard-status__main {
   min-width: 0;
 }
-.cambium-status__main .eyebrow {
+.buildbard-status__main .eyebrow {
   margin-bottom: 8px;
   font-size: 0.64rem;
 }
-.cambium-status__main h2 {
+.buildbard-status__main h2 {
   font-size: clamp(1.7rem, 3vw, 2.2rem);
   line-height: 1.15;
   margin: 0 0 13px;
 }
-.cambium-status__list {
+.buildbard-status__list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   gap: 9px;
 }
-.cambium-status__list li {
+.buildbard-status__list li {
   position: relative;
   padding-left: 14px;
   font-size: 0.93rem;
   line-height: 1.56;
   color: var(--ink-soft);
 }
-.cambium-status__list li::before {
+.buildbard-status__list li::before {
   content: '';
   position: absolute;
   left: 0;
@@ -2771,10 +2765,10 @@ main {
   height: 5px;
   background: var(--copper);
 }
-.cambium-status__list strong {
+.buildbard-status__list strong {
   color: var(--ink);
 }
-.cambium-status__aside {
+.buildbard-status__aside {
   min-width: 0;
   border-top: 1px solid var(--rule);
   padding-top: 11px;
@@ -2782,22 +2776,22 @@ main {
   line-height: 1.56;
   color: var(--ink-soft);
 }
-.cambium-status__aside .eyebrow {
+.buildbard-status__aside .eyebrow {
   margin-bottom: 7px;
   font-size: 0.62rem;
 }
-.cambium-status__aside p {
+.buildbard-status__aside p {
   margin: 0 0 10px;
   max-width: 46ch;
 }
-.cambium-status__aside .cambium-origin {
+.buildbard-status__aside .buildbard-origin {
   font-size: 0.79rem;
   color: var(--muted);
   border-top: 1px solid var(--rule);
   padding-top: 11px;
   margin-top: 15px;
 }
-.cambium-footer {
+.buildbard-footer {
   background: var(--petrol);
   color: #d3e2dc;
   margin-top: clamp(48px, 6vw, 76px);
@@ -2805,34 +2799,34 @@ main {
   font-size: 0.83rem;
   line-height: 1.55;
 }
-.cambium-footer__inner {
+.buildbard-footer__inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: 10px 32px;
 }
-.cambium-footer p {
+.buildbard-footer p {
   margin: 0;
   max-width: 48ch;
 }
-.cambium-footer strong {
+.buildbard-footer strong {
   color: var(--parchment);
 }
-.cambium-footer a {
+.buildbard-footer a {
   color: var(--parchment);
   text-decoration: underline;
   text-underline-offset: 0.18em;
   text-decoration-color: #446a63;
 }
-.cambium-footer a:hover {
+.buildbard-footer a:hover {
   color: var(--gold);
 }
-.cambium-footer .prototype-chip {
+.buildbard-footer .prototype-chip {
   color: var(--cb-dark-muted);
   border-color: #446a63;
 }
-.cambium-footer__inner > p:nth-child(2) {
+.buildbard-footer__inner > p:nth-child(2) {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 10px;
@@ -2841,7 +2835,7 @@ main {
 /* ---------- Shared field-note cover + home-only bands --------------------- */
 /* Every personal page opens on a clay drafting-grid cover. The home page adds
    numbered section heads, a recessed notes band and a charcoal contact band;
-   all non-Cambium pages close on the charcoal footer. No gradients, blurred
+   all non-Buildbard pages close on the charcoal footer. No gradients, blurred
    shadows or new personal marks. */
 .site-header {
   border-top: 3px solid var(--copper);
@@ -3055,10 +3049,10 @@ main {
 @media (max-width: 960px) {
   .home-hero,
   .home-work-grid,
-  .cambium-hero,
+  .buildbard-hero,
   .cv-layout,
   .contact-layout,
-  .cambium-status,
+  .buildbard-status,
   .decision-layout,
   .study-layout,
   .note-layout {
@@ -3068,7 +3062,7 @@ main {
     max-width: 64ch;
     margin-top: 0;
   }
-  .cambium-hero__card {
+  .buildbard-hero__card {
     max-width: 440px;
   }
   .study-aside,
@@ -3097,7 +3091,7 @@ main {
     border-top: 1px solid var(--ink);
     padding-top: 16px;
   }
-  .cambium-hero {
+  .buildbard-hero {
     padding-inline: var(--gutter);
   }
 }
@@ -3296,15 +3290,15 @@ main {
   .form-note {
     flex-basis: 100%;
   }
-  .cambium-header {
+  .buildbard-header {
     grid-template-columns: minmax(0, 1fr) auto;
     padding-block: 13px;
     gap: 8px 16px;
   }
-  .cambium-header__logo img {
+  .buildbard-header__logo img {
     width: 142px;
   }
-  .cambium-header__return {
+  .buildbard-header__return {
     grid-column: 1 / -1;
     justify-self: start;
     text-align: left;
@@ -3312,21 +3306,21 @@ main {
     flex-wrap: wrap;
     gap: 4px 12px;
   }
-  .cambium-hero {
+  .buildbard-hero {
     gap: 26px;
     padding-top: 36px;
     padding-bottom: 36px;
   }
-  .cambium-hero h1 {
+  .buildbard-hero h1 {
     font-size: clamp(2.22rem, 9.2vw, 3rem);
   }
-  .cambium-hero__card {
+  .buildbard-hero__card {
     max-width: none;
   }
-  .cambium-section {
+  .buildbard-section {
     margin-top: clamp(36px, 8vw, 52px);
   }
-  .cambium-section__head h2 {
+  .buildbard-section__head h2 {
     font-size: clamp(1.68rem, 6.6vw, 2.15rem);
   }
   .check-example {
@@ -3371,13 +3365,13 @@ main {
   .decision-facts dt {
     padding-top: 0;
   }
-  .cambium-status {
+  .buildbard-status {
     padding-top: 16px;
   }
-  .cambium-footer {
+  .buildbard-footer {
     padding: 24px 0 28px;
   }
-  .cambium-footer__inner {
+  .buildbard-footer__inner {
     gap: 9px 22px;
   }
   .specimen-grid,
@@ -3435,7 +3429,7 @@ main {
   .btn {
     font-size: 0.86rem;
   }
-  .cambium-hero h1 {
+  .buildbard-hero h1 {
     font-size: clamp(2.02rem, 9.2vw, 2.55rem);
   }
   .loop-tabs button {
@@ -3444,7 +3438,7 @@ main {
   .check-example pre {
     font-size: 0.67rem;
   }
-  .cambium-facts div {
+  .buildbard-facts div {
     grid-template-columns: 78px minmax(0, 1fr);
     gap: 8px;
   }
@@ -3552,7 +3546,7 @@ main {
   padding-bottom: clamp(72px, 9vw, 120px);
   scroll-margin-top: 16px;
 }
-.cambium-footer__status {
+.buildbard-footer__status {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   line-height: 1.4;

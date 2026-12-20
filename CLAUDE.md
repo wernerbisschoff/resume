@@ -33,9 +33,9 @@ Generated output lives in `build/` (ignored): `build/cv/print/{professional,ats}
 - `resume/build-print.mjs` — renders the professional two-page A4 and ATS single-column Letter HTML from `content/`; validates view IDs.
 - `resume/print.css` — print styles, including `@font-face` paths into `website/public/brand/fonts/`.
 - `resume/export-resume.py` — Playwright export of both PDFs.
-- `website/` — Astro 5 + Tailwind 4 + DaisyUI site. Shared design tokens/components live in `src/assets/styles/site.css`; fonts, logos and portrait live in `public/brand/`. Pages: `/`, `/work`, `/notes` (and note detail), `/cambium`, `/resume`, `/contact`, `/privacy`, `/terms`.
+- `website/` — Astro 5 + Tailwind 4 + DaisyUI site. Shared design tokens/components live in `src/assets/styles/site.css`; fonts, logos and portrait live in `public/brand/`. Pages: `/`, `/work`, `/notes` (and note detail), `/buildbard`, `/resume`, `/contact`, `/privacy`, `/terms`.
 - `website/src/pages/resume.astro` consumes `content/career.json` + `content/views.json` (`website` view) and links to the two PDFs via `src/config/contact.ts`.
-- `website/src/pages/cambium.astro` — standalone Cambium-branded WIP page; uses scoped `.cambium-*` styles and its own chrome/theme.
+- `website/src/pages/buildbard.astro` — standalone Buildbard-branded WIP page; uses scoped `.buildbard-*` styles and its own chrome/theme.
 - `docs/` — content and résumé audits, authored-copy commissioning checklist, content model. These are working documents, not public copy.
 - `jobs/` — local job-scraping/matching tools. Profile input is `content/career.json`.
 
@@ -43,7 +43,7 @@ Generated output lives in `build/` (ignored): `build/cv/print/{professional,ats}
 
 - Do not duplicate career facts between `content/career.json`, templates or generated files.
 - Never render `content/star-stories.yaml` directly or copy its unverified claims; public selected work belongs in `content/work.yaml`. Preserve published note Markdown as the source for `/notes/...` articles.
-- Keep the Cambium page in its own brand theme while sharing fonts/assets; the personal site uses paper/charcoal/copper, Lora/IBM Plex Sans/DM Mono.
+- Keep the Buildbard page in its own brand theme while sharing fonts/assets; the personal site uses paper/charcoal/copper, Lora/IBM Plex Sans/DM Mono.
 - Do not change the contact form's Formspree endpoint or Turnstile site key; do not submit forms during tests.
 - Website deploy is a manual Cloudflare Pages upload of `website/dist`; see `website/DEPLOYMENT.md`. Do not deploy without an explicit request.
 - Release tags are pushed with `mise run publish`; the GitHub Actions workflow builds and attaches `W_Bisschoff_CV.pdf` and `W_Bisschoff_CV_ATS.pdf`. Old Typst CV sources have been removed.

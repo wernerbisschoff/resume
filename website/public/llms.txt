@@ -7,11 +7,11 @@ https://werner.bisschoff.dev — Werner Bisschoff's personal site (Cape Town, So
 https://werner.bisschoff.dev/work — Selected work: SOME/IP performance investigation, DeviaTDD, FiveWest webhook outbox, NFC e-ink R&D, Gremoire community wiki
 https://werner.bisschoff.dev/resume — CV, with links to the two-page and ATS PDF downloads
 https://werner.bisschoff.dev/notes — Engineering notes on DeviaTDD's micro-loop and SDD layers
-https://werner.bisschoff.dev/cambium — Cambium, a work-in-progress engineering framework for AI-assisted development
+https://werner.bisschoff.dev/buildbard — Buildbard, a work-in-progress agentic software engineering framework
 https://werner.bisschoff.dev/contact — Contact information
 
 ## About
-Werner Bisschoff is a software engineer based in Cape Town, South Africa, with a B.Eng. in Computer and Electronic Engineering from North-West University. His work spans backend systems, embedded firmware and developer tooling, with an emphasis on verification, testing and performance investigation. He is the author of DeviaTDD and is developing Cambium.
+Werner Bisschoff is a software engineer based in Cape Town, South Africa, with a B.Eng. in Computer and Electronic Engineering from North-West University. His work spans backend systems, embedded firmware and developer tooling, with an emphasis on verification, testing and performance investigation. He is the author of DeviaTDD and is developing Buildbard.
 
 ## Expertise
 - Languages: C/C++, Python, Elixir/OTP, SQL, Bash, JavaScript, React, Phoenix
@@ -28,7 +28,7 @@ Werner Bisschoff is a software engineer based in Cape Town, South Africa, with a
 
 ## Independent projects and community
 - DeviaTDD — independent open-source project; author and maintainer; MIT-licensed Python CLI (PyPI package deviatdd, command deviate) using spec-and-test-driven agent loops with human gates. https://github.com/wernerbisschoff/deviatdd
-- Cambium — independent project in development; follows earlier work on DeviaTDD and BuildBard. A design and a runnable check example exist; there is no runner yet.
+- Buildbard — independent project in development; an agentic software engineering framework. The next version has a design and a runnable check example, but no runner yet.
 - Divergent Tabletop — founder of a neurodivergent-focused peer community; builds Gremoire, its collaborative community wiki and knowledge base.
 
 ## Availability

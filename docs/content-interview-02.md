@@ -13,8 +13,8 @@ Add Plannotator comments on the question lines. Rough answers are best. I will n
 - You are stack-agnostic: you care about solving the problem and will learn the best tool for it.
 - Your energising work is investigating, choosing a stack, and setting up projects and scaffolding others can build on. (The ADHD aside is noted privately and will not be published.)
 - On AI: you want to write/review detailed specs, remain responsible for decisions, and use AI loops plus independent verification (different model/conversation) to produce proof you can check. Sandboxed/staging environments are useful; never production access.
-- You mentioned **BuildBard**, **Deviate** and test/spec-driven verification loops. We need to clarify the public naming/relationship between these, DeviaTDD and Cambium.
-- You are open to full-time remote employment and contract/consulting work; ideal is working on your own projects. Based in Cape Town; hybrid only when there is a specific reason, not fixed office days. Not actively looking, but don't want to hide that you're open to opportunities. Site should invite job enquiries first, Cambium enquiries second, plus technical questions.
+- You mentioned **Buildbard**, **Deviate** and test/spec-driven verification loops. We need to clarify the public naming/relationship between these, DeviaTDD and Buildbard.
+- You are open to full-time remote employment and contract/consulting work; ideal is working on your own projects. Based in Cape Town; hybrid only when there is a specific reason, not fixed office days. Not actively looking, but don't want to hide that you're open to opportunities. Site should invite job enquiries first, Buildbard enquiries second, plus technical questions.
 - FiveWest: public-safe topics you named are introducing a dedicated AI workflow, building a dedicated outbox for durable webhook delivery, automated crypto withdrawals, and adding functionality. You said you can't say too much publicly.
 - Public email: `contact@bisschoff.dev`. Phone: you don't answer calls but WhatsApp is possible. Availability wording: you feel more comfortable with something like "open to interesting projects" than "currently accepting new projects"; no decision on stating availability or response promises.
 
@@ -37,7 +37,7 @@ You asked me to look at the job history and suggest how to describe your current
 - **Ingenics (2023–2024):** embedded C++/FreeRTOS event-driven state machines for industrial IoT, ESP32/ESP-IDF/BLE/FOTA, WBUS3 over I2C with unit tests and hardware mocks, Python tooling. Strong evidence for embedded systems engineering and protocol work.
 - **FARO (2024–2025):** ERPNext/Python/JS/SQL, NFC/Expo e-paper application, reverse-engineering an undocumented e-ink format, AWS/Pulumi/Inngest/PayloadCMS, introducing a testing framework under constraints, questioning a "training gap" explanation. Evidence of breadth and ownership across hardware-adjacent and backend/web work.
 - **FiveWest (2026–present):** payments and wallet systems; dedicated outbox for durable webhook delivery; automated crypto withdrawals; introducing a dedicated AI workflow. Current, active software engineering.
-- **Independent/community (2025–present):** DeviaTDD, Cambium, Divergent Tabletop community and collaborative community software. Strongest evidence for project initiation, scaffolding, developer tooling, verification discipline and designing systems/processes from scratch.
+- **Independent/community (2025–present):** DeviaTDD, Buildbard, Divergent Tabletop community and collaborative community software. Strongest evidence for project initiation, scaffolding, developer tooling, verification discipline and designing systems/processes from scratch.
 
 **Recurring thread:** you work across layers and like building the systems, scaffolding and proof that let a feature or team move reliably. Your strongest differentiation is not a tech-stack list or "AI engineer"; it is an engineer who can investigate a system, pick an approach, build the enabling pieces, and verify the result.
 
@@ -45,9 +45,9 @@ You asked me to look at the job history and suggest how to describe your current
 
 | Direction | Emphasises | Evidence it draws on | Trade-off / risk |
 | --- | --- | --- | --- |
-| A. Systems breadth across embedded, backend and developer tooling | Breadth across hardware-adjacent software, services and tooling | UMAN, Ingenics, FARO, DeviaTDD/Cambium | Risk of sounding unfocused; best when paired with a specific focus sentence |
+| A. Systems breadth across embedded, backend and developer tooling | Breadth across hardware-adjacent software, services and tooling | UMAN, Ingenics, FARO, DeviaTDD/Buildbard | Risk of sounding unfocused; best when paired with a specific focus sentence |
 | B. Backend/platform ownership with a systems background | Current payments/wallet work, durable delivery, IPC/RPC, feature ownership end to end | FiveWest, UMAN, FARO | Public limits on current employer details; narrower than your embedded history |
-| C. Builder of developer systems and verification tooling | Starting projects, scaffolding, specs and proof loops for AI-assisted engineering | DeviaTDD, Cambium, UMAN mocks/CI, Divergent Tabletop | Cambium is WIP; must not overstate; could narrow you to "AI engineer" if used alone |
+| C. Builder of developer systems and verification tooling | Starting projects, scaffolding, specs and proof loops for AI-assisted engineering | DeviaTDD, Buildbard, UMAN mocks/CI, Divergent Tabletop | Buildbard is WIP; must not overstate; could narrow you to "AI engineer" if used alone |
 
 My recommendation as a starting discussion point: use **Software engineer** as the plain public title, then a specific one-line descriptor that combines B (what you do now/next) with the systems-breadth evidence from A/C. "Systems engineer" is defensible from the history but may point people toward hardware/embedded only; "Hybrid" is confusing. Treat this as discussion, not approved wording.
 
@@ -72,7 +72,7 @@ Context — current `content/career.json` rows:
 - **Ingenics Digital GmbH (through ViVa Outsourcing)** — Embedded Software Engineer, Mar 2023–May 2024, Remote, marked Contract. Legacy variants: "Firmware Engineer (Contract)", "Enterprise Infrastructure & Tooling Engineer".
 - **UMAN Technologies** — Software Developer, Mar 2021–Dec 2022, Cape Town. One bullet says "led a small team using Agile practices".
 - **North-West University** — Junior Lecturer, Feb 2020–Dec 2020, Potchefstroom.
-- **Independent/community:** DeviaTDD (Author and maintainer, May 2026–Present, independent open source); Cambium (Author, in development); Divergent Tabletop (Founder and Host, Jul 2025–Present, community leadership). Older sources also call Divergent Tabletop "Principal Systems Architect" and "Kintree".
+- **Independent/community:** DeviaTDD (Author and maintainer, May 2026–Present, independent open source); Buildbard (Author, in development); Divergent Tabletop (Founder and Host, Jul 2025–Present, community leadership). Older sources also call Divergent Tabletop "Principal Systems Architect" and "Kintree".
 
 Prompts: Correct any date, location, company, contract label or title. Which single public title should each multi-title role use? For UMAN, what exactly was your leadership/coordination role? For Divergent Tabletop, what is your public title? Should "Kintree", "Gremoire" and "Divergent Tabletop" naming be clarified (you wrote "kintree/gremoire" in relation to the community wiki CRDT)?
 
@@ -100,11 +100,11 @@ Context: current CV says Divergent Tabletop is a neurodivergent-focused peer com
 
 Prompts: What is the accurate public description of the community and your role? What are Kintree and Gremoire, and which name should the work use now? Which software is actually built/deployed/used by the community, and what is its honest status? What was measured/observed for sub-50ms, if anything? What can be public versus private about community size/events/members? Is there a working public link or repo? What else should I know about this work so I can ask better follow-ups?
 
-### Q7. BuildBard, Deviate, DeviaTDD and Cambium — naming and public status
+### Q7. Buildbard, Deviate, DeviaTDD and Buildbard — naming and public status
 
-Context: in Q3 you mentioned "Buildbard, the software factory" and "Buildbard Deviate" applying test/spec-driven development with multiple loops verifying itself. In the repo, DeviaTDD is the MIT Python CLI (PyPI `deviatdd`, CLI `deviate`) with notes and `github.com/wernerbisschoff/deviatdd`; Cambium is a separate WIP with design + runnable check example, no runner, and its repo explicitly says no hosted service/BuildBard migration. Live `/cambium` uses these brand lines: "The living engineering layer for your codebase.", "Turn a software request into a change you can verify in one command.", "Seed. Grow. Verify. Learn."
+Context: in Q3 you mentioned "Buildbard, the software factory" and "Buildbard Deviate" applying test/spec-driven development with multiple loops verifying itself. In the repo, DeviaTDD is the MIT Python CLI (PyPI `deviatdd`, CLI `deviate`) with notes and `github.com/wernerbisschoff/deviatdd`; Buildbard is a separate WIP with design + runnable check example, no runner, and its repo explicitly says no hosted service/Buildbard migration. Live `/buildbard` uses these brand lines: "Engineering that remembers.", "Turn any repository into a self-improving software factory.", "Specify. Build. Verify. Learn."
 
-Prompts: What is BuildBard, and how (if at all) should it be named publicly on your site or CV? Is it the same as/related to DeviaTDD or Cambium, or separate? Confirm canonical public links/status for DeviaTDD (GitHub, PyPI, license, current description). For Cambium: what is your accurate public status sentence, can we link its repo/demo or not yet, is there a public start date, and which of the three brand lines above are approved for use? What should the runnable example say/prove, and what should readers not infer? Should Cambium appear in the CV/PDF now; if yes, how much? Any business/identity details for Cambium you want public?
+Prompts: What is Buildbard, and how (if at all) should it be named publicly on your site or CV? Is it the same as/related to DeviaTDD or Buildbard, or separate? Confirm canonical public links/status for DeviaTDD (GitHub, PyPI, license, current description). For Buildbard: what is your accurate public status sentence, can we link its repo/demo or not yet, is there a public start date, and which of the three brand lines above are approved for use? What should the runnable example say/prove, and what should readers not infer? Should Buildbard appear in the CV/PDF now; if yes, how much? Any business/identity details for Buildbard you want public?
 
 ### Q8. Which work should lead the work page, and what evidence exists?
 
@@ -114,7 +114,7 @@ Prompts: Which studies do you actually want on the work page now? Mark each curr
 
 ### Q9. Writing, notes and other public material
 
-Context: the two published DeviaTDD notes remain exactly as written. Wrappers on `/notes` are still design-pass wording. No approved contextual note links them to Cambium. No public artifacts/audits are in the repo.
+Context: the two published DeviaTDD notes remain exactly as written. Wrappers on `/notes` are still design-pass wording. No approved contextual note links them to Buildbard. No public artifacts/audits are in the repo.
 
 Prompts: Keep the two articles exactly as published (titles/dates/tags/bodies)? Do you want a short contextual note or intro connecting the DeviaTDD writing to your current work, and if yes what do you want readers to understand? (You will write/approve it later.) Are there any other published pieces, talks, repos, demos or links we should include? What artifacts exist outside the repo (rough notes, commits, test commands/output, screenshots, benchmark setups) that you're willing to use privately as evidence or publish? Which are confidential?
 

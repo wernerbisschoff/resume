@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+<title>Buildbard — symbol currentColor</title>
+<g transform="translate(4 4) scale(1)">
+<g id="minstrel" transform="translate(0 4.5) scale(.64)" fill="currentColor">
+  <path id="crown" d="M10 58Q13 48 31 27Q37 20 46 24L60 30Q57 40 49 53Q30 49 10 58Z"/>
+  <path id="brim" d="M2 65Q24 51 55 60L84 45Q84 68 67 77Q57 84 38 77Q20 71 2 77Z"/>
+  <path id="feather" fill="currentColor" d="M52 55Q61 42 65 26Q71 6 98 5Q89 12 85 22L76 25L83 26Q77 37 65 41L83 16Q68 30 56 56Z"/>
+</g>
+</g>
+</svg>

@@ -282,7 +282,7 @@ export const getContactPageSchema = (): object => ({
   '@type': 'ContactPage',
   url: `${CONTACT_INFO.siteUrl}/contact`,
   name: `Contact ${CONTACT_INFO.name}`,
-  description: 'Get in touch about roles, projects, technical questions or Cambium.',
+  description: 'Get in touch about roles, projects, technical questions or Buildbard.',
   about: { '@id': id.person },
   mainEntity: { '@id': id.person },
   contactPoint: {
