@@ -893,7 +893,7 @@ main {
   color: var(--copper-dark);
   border-bottom-color: var(--copper-dark);
 }
-.study-header h1 {
+.study-header h2 {
   font-size: clamp(2.3rem, 5.4vw, 4.1rem);
   line-height: 1.07;
   letter-spacing: -0.022em;
@@ -961,7 +961,7 @@ main {
   color: rgb(42 36 24 / 80%);
   max-width: 65ch;
 }
-.prose h2 {
+.prose h3 {
   font-size: clamp(1.48rem, 2.5vw, 1.85rem);
   line-height: 1.2;
   margin: 0 0 12px;
@@ -3199,7 +3199,7 @@ main {
     gap: 11px 18px;
     margin-top: 22px;
   }
-  .study-header h1 {
+  .study-header h2 {
     font-size: clamp(2.05rem, 8.5vw, 2.85rem);
   }
   .study-layout {
@@ -3433,7 +3433,7 @@ main {
   .cv-section__meta {
     letter-spacing: 0.015em;
   }
-  .study-header h1 {
+  .study-header h2 {
     font-size: clamp(1.92rem, 9.2vw, 2.4rem);
   }
   .note-header h1 {

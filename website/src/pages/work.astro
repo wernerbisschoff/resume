@@ -88,7 +88,7 @@ const tierLabel = (entry: WorkEntry) =>
             <p class="study-crumbs">
               <a href="#case-study-index">Work</a> <span aria-hidden="true">/</span> {study.category}
             </p>
-            <h1>{study.title}</h1>
+            <h2>{study.title}</h2>
           </header>
         </div>
 
@@ -96,14 +96,14 @@ const tierLabel = (entry: WorkEntry) =>
           <div class="study-main">
             {study.problem && (
               <section class="prose" id={`problem-${study.id}`}>
-                <h2>Problem</h2>
+                <h3>Problem</h3>
                 <p>{study.problem}</p>
               </section>
             )}
 
             {study.constraints && (
               <section class="prose" id={`constraints-${study.id}`}>
-                <h2>Constraints</h2>
+                <h3>Constraints</h3>
                 <ul>
                   {study.constraints.map((constraint) => (
                     <li>{constraint}</li>
@@ -114,14 +114,14 @@ const tierLabel = (entry: WorkEntry) =>
 
             {study.solution && (
               <section class="prose" id={`solution-${study.id}`}>
-                <h2>Solution</h2>
+                <h3>Solution</h3>
                 <p>{study.solution}</p>
               </section>
             )}
 
             {study.outcome && (
               <section class="prose" id={`outcome-${study.id}`}>
-                <h2>Outcome</h2>
+                <h3>Outcome</h3>
                 <ul>
                   {study.outcome.map((result) => (
                     <li>{result}</li>
@@ -132,14 +132,14 @@ const tierLabel = (entry: WorkEntry) =>
 
             {study.tier === 'supporting' && (
               <section class="prose" id={`summary-${study.id}`}>
-                <h2>Summary</h2>
+                <h3>Summary</h3>
                 <p>{study.summary}</p>
               </section>
             )}
 
             {study.evidence_note && (
               <section class="prose" id={`evidence-${study.id}`}>
-                <h2>Evidence note</h2>
+                <h3>Evidence note</h3>
                 <p>{study.evidence_note}</p>
               </section>
             )}

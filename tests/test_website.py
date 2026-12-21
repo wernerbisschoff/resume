@@ -7,6 +7,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'website/dist'
+browser_executable = runpy.run_path(str(ROOT / 'resume/export-resume.py'))['browser_executable']
 
 
 class WebsiteTests(unittest.TestCase):
@@ -19,10 +20,26 @@ class WebsiteTests(unittest.TestCase):
                 self.assertFalse('AstroWind LLC' in html or 'This Privacy Policy is just a Demo' in html)
                 self.assertFalse('href="/privacy"' in html or 'href="/terms"' in html)
 
-    def test_contact_handles_verification_rejection_and_acceptance(self):
-        chrome = runpy.run_path(str(ROOT / 'resume/export-resume.py'))['browser_executable']()
+    def test_work_has_one_page_title_and_nested_case_studies(self):
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(executable_path=chrome)
+            browser = playwright.chromium.launch(executable_path=browser_executable())
+            page = browser.new_page()
+            page.route('**/*', lambda route: route.abort())
+            page.set_content((DIST / 'work/index.html').read_text())
+            self.assertEqual(page.locator('h1').count(), 1)
+            studies = page.locator('main article.study').all()
+            self.assertTrue(studies)
+            for study in studies:
+                self.assertEqual(study.locator('header h2').count(), 1)
+                sections = study.locator('section').all()
+                self.assertTrue(sections)
+                for section in sections:
+                    self.assertEqual(section.locator('h3').count(), 1)
+            browser.close()
+
+    def test_contact_handles_verification_rejection_and_acceptance(self):
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(executable_path=browser_executable())
             page = browser.new_page()
             page.route('**/*', lambda route: route.abort())
             page.set_content((DIST / 'contact/index.html').read_text())

@@ -21,6 +21,11 @@ run = "python3 resume/export-resume.py --out build/cv"
 description = "Validate shared career data and resume print build"
 run = "node resume/build-print.mjs"
 
+[tasks.test]
+description = "Build the website and run résumé and browser regression tests"
+depends = ["website-build"]
+run = "node --test tests/resume-selection.test.mjs && python3 tests/test_website.py"
+
 [tasks.lint]
 description = "Syntax-check resume build and export scripts"
 run = "node --check resume/build-print.mjs && python3 -m py_compile resume/export-resume.py"
