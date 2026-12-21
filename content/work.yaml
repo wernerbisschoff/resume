@@ -17,22 +17,19 @@
     - perf
     - Flamegraphs
   summary: >-
-    Profiling severe latency in a C++ SOME/IP request loop, tracing it to JSON
-    serialization and verbose logging, and helping drive a redesign that phased out JSON.
+    I used perf and flamegraphs to trace latency in a C++ SOME/IP request loop to
+    JSON serialization and verbose logging.
   problem: >-
-    A C++ library for customer hardware had severe latency problems. I investigated the
-    performance bottleneck and helped address it.
+    A C++ library for customer hardware had severe latency problems.
   constraints:
-    - Severe latency affected use of the C++ library for customer hardware
     - The root cause was hidden in the request-handling path
     - The investigation spanned production and reproduction environments
   solution: >-
     I used perf to profile hot paths, generated flamegraphs, and traced the problem to
     JSON serialization in the request-handling loop. Verbose logging on every JSON
-    operation made it worse. We reduced unnecessary logging as a first step. I then
-    participated in the design discussion and helped drive the architecture redesign that
-    phased out JSON serialization for dynamic payload creation, self-teaching SOME/IP from
-    its specifications to check the new approach's compliance.
+    operation made it worse. We reduced unnecessary logging as a first step.
+    The team redesigned how it assembled dynamic packets to phase out JSON serialization.
+    I studied the SOME/IP specifications to check the new approach's compliance.
   outcome:
     - We reduced unnecessary logging in the request loop
     - The investigation contributed to the team's wider redesign to phase out JSON serialization
@@ -56,19 +53,15 @@
     An MIT-licensed Python CLI that orchestrates spec-and-test-driven agent loops with
     human gates, separating generation from verification.
   problem: >-
-    AI-assisted development could drift from the intended outcome, and generation and
-    verification were not cleanly separated. I wanted a framework that kept work aligned
-    with the intended outcome and applied across projects and languages.
+    AI-assisted development could drift from the intended outcome. I wanted to separate
+    the agent writing the code from the one checking it.
   constraints:
-    - AI-assisted development needed structured specifications before coding
-    - Generation and verification needed to be separated
-    - The approach needed to be repeatable across projects and languages
+    - The approach needed to work across projects and languages
+    - Specifications needed to be in place before coding
   solution: >-
-    I designed and published DeviaTDD, a Spec-Driven Development framework that combines
-    Acceptance Test Driven Development, Test Driven Development and Test Driven Agentic
-    Development. Structured specifications before coding create checkpoints that surface
-    misalignment earlier. Generation is separated from verification: Judge is isolated from
-    Green, and failed verification rolls Git back to the red commit.
+    I designed DeviaTDD to isolate the verifier (Judge) from the implementation agent
+    (Green). If verification fails, DeviaTDD rolls Git back to the red commit.
+    Structured specifications create checkpoints to surface misalignment before coding.
   outcome:
     - Published as an MIT-licensed Python CLI (PyPI package deviatdd, command deviate)
     - Published technical notes on the micro-loop and SDD layers
@@ -79,9 +72,9 @@
   category: Current work · FiveWest
   status: In progress
   summary: >-
-    At FiveWest I am building a dedicated outbox for durable webhook delivery and
-    bringing in an AI-assisted development workflow. I am also working on automated
-    crypto withdrawals.
+    I implemented a transactional outbox for payment webhooks behind a delivery-mode flag.
+    The Python service uses SQLAlchemy and PostgreSQL for durable event storage and FastAPI
+    for webhook inspection and replay. It supports automatic retries, idempotency and crash recovery.
 
 - id: nfc-e-ink-label-app
   tier: supporting
@@ -112,6 +105,6 @@
     - PostgreSQL
     - CRDT
   summary: >-
-    Gremoire is the collaborative wiki and knowledge base for Divergent Tabletop, intended
-    for community members to edit and add to as they see fit. I founded the community and
-    built Gremoire as a real-time editing system using Elixir/OTP and CRDTs.
+    Gremoire is a collaborative wiki prototype for Divergent Tabletop. It’s designed for
+    members to sign in with a magic link, add or edit pages and browse other members’ contributions.
+    I built the real-time editing engine with Elixir/OTP and CRDTs.

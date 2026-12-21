@@ -29,7 +29,7 @@ Werner Bisschoff is a software engineer based in Cape Town, South Africa, with a
 ## Independent projects and community
 - DeviaTDD — independent open-source project; author and maintainer; MIT-licensed Python CLI (PyPI package deviatdd, command deviate) using spec-and-test-driven agent loops with human gates. https://github.com/wernerbisschoff/deviatdd
 - Buildbard — independent project in development; an agentic software engineering framework. The next version has a design and a runnable check example, but no runner yet.
-- Divergent Tabletop — founder of a neurodivergent-focused peer community; builds Gremoire, its collaborative community wiki and knowledge base.
+- Divergent Tabletop — founder of a neurodivergent-focused peer community; builds Gremoire, its collaborative wiki prototype.
 
 ## Availability
 Open to interesting projects.

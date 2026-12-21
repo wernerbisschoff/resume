@@ -43,8 +43,8 @@
       "highlights": [
         {
           "id": "fivewest-outbox",
-          "text": "Building a dedicated outbox for durable webhook delivery.",
-          "source": "experience.yaml / fivewest"
+          "text": "Implemented a transactional outbox for payment webhooks in Python with SQLAlchemy and PostgreSQL behind a delivery-mode flag. The system supports automatic retries, idempotency and crash recovery, with FastAPI endpoints for inspection and replay.",
+          "source": "FiveWest editorial interview, 2026-12-21"
         },
         {
           "id": "fivewest-withdrawals",
@@ -94,7 +94,7 @@
         },
         {
           "id": "faro-testing",
-          "text": "Championed a testing framework despite no allocated time; worked around Frappe's non-reproducible suite and backfilled regression and integration tests that ran on GitHub CI for every PR.",
+          "text": "Backfilled regression and integration tests that ran on GitHub CI for every pull request.",
           "source": "star-stories.yaml / testing-framework"
         },
         {
@@ -135,7 +135,7 @@
       "highlights": [
         {
           "id": "ingenics-fsm",
-          "text": "Designed an event-driven finite state machine framework in C++ and FreeRTOS for I2C industrial IoT devices; the customer built its customer-facing products on it.",
+          "text": "Designed an event-driven finite state machine framework in C++ and FreeRTOS for I2C industrial IoT devices; the customer built its products on it.",
           "source": "star-stories.yaml / finite-state-machine-framework"
         },
         {
@@ -186,7 +186,7 @@
         },
         {
           "id": "uman-redesign",
-          "text": "Participated in design discussions and helped drive an architecture redesign to phase out JSON serialization from dynamic payload creation; also self-taught SOME/IP from specifications to check the new approach's compliance.",
+          "text": "The team redesigned how it assembled dynamic packets to phase out JSON serialization. I studied the SOME/IP specifications to check the new approach's compliance.",
           "source": "star-stories.yaml / some-ip-performance-investigation",
           "attribution": "Team change: architecture redesign."
         },
@@ -307,10 +307,10 @@
       "start_label": "Jul 2025",
       "end_label": "Present",
       "status": "active",
-      "status_note": "Neurodivergent-focused peer community. Software is built inside the community role.",
+      "status_note": "Neurodivergent-focused peer community. Gremoire is the community’s collaborative wiki prototype.",
       "url": null,
       "aliases": ["Gremoire"],
-      "summary": "Founded a neurodivergent-focused peer community; manages event operations and a WhatsApp-based community platform, and builds Gremoire, the community's collaborative wiki and knowledge base.",
+      "summary": "Founded a neurodivergent-focused peer community; manages event operations and a WhatsApp-based community platform, and builds Gremoire, the community's collaborative wiki prototype.",
       "highlights": [
         {
           "id": "divergent-community",
