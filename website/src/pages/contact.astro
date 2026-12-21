@@ -151,7 +151,7 @@ const contactSchema = getContactPageSchema();
           formStatus.textContent = 'Thank you — your message has been sent.';
           formStatus.className = 'form-status is-success';
           formStatus.classList.remove('hidden');
-          form.form.reset();
+          form.reset();
         } else {
           throw new Error('Form submission failed');
         }
