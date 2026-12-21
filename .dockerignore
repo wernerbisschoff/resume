@@ -9,6 +9,5 @@
 !website/nginx/nginx.conf
 !website/src/**
 !website/public/**
-!website/vendor/**
 **/.env*
 **/*.af

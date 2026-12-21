@@ -1,15 +1,14 @@
 ---
-import '~/assets/styles/tailwind.css';
+import '~/assets/styles/base.css';
 import '~/assets/styles/site.css';
 
-import { I18N } from 'astrowind:config';
+import { I18N } from '~/config/site';
 
 import CommonMeta from '~/components/common/CommonMeta.astro';
 import Favicons from '~/components/Favicons.astro';
 import Metadata from '~/components/common/Metadata.astro';
 import SiteVerification from '~/components/common/SiteVerification.astro';
 import Analytics from '~/components/common/Analytics.astro';
-import BasicScripts from '~/components/common/BasicScripts.astro';
 import Header from '~/components/Header.astro';
 import Footer from '~/components/Footer.astro';
 
@@ -27,7 +26,7 @@ const { language, textDirection } = I18N;
 ---
 
 <!doctype html>
-<html lang={language} dir={textDirection} data-theme="notebook">
+<html lang={language} dir={textDirection}>
   <head>
     <CommonMeta />
     <Favicons />
@@ -55,6 +54,5 @@ const { language, textDirection } = I18N;
       )
     }
     {chrome && <Footer />}
-    <BasicScripts />
   </body>
 </html>

@@ -161,7 +161,7 @@ test("website resume honors highlight order and rejects invalid highlight ids", 
   };
   try {
     for (const file of ["content/career.json", "content/work.yaml", "website/src", "website/public",
-      "website/vendor", "website/package.json", "website/astro.config.ts", "website/tsconfig.json"]) {
+      "website/package.json", "website/astro.config.ts", "website/tsconfig.json"]) {
       cpSync(path.join(ROOT, file), path.join(sandbox, file), { recursive: true });
     }
     symlinkSync(path.join(ROOT, "website/node_modules"), path.join(site, "node_modules"), "dir");

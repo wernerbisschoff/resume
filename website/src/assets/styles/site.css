@@ -1,9 +1,4 @@
-/* ==========================================================================
-   bisschoff.dev redesign prototype — shared design system
-   Personal identity: warm editorial engineering journal (paper / charcoal / copper).
-   Buildbard identity: scoped petrol / parchment / brass / gold.
-   These tokens are proposed for the design review; the production site is untouched.
-   ========================================================================== */
+/* Shared styles for the personal site and Buildbard. */
 
 @font-face {
   font-family: 'Lora';
@@ -280,6 +275,10 @@ main {
 }
 
 .btn {
+  vertical-align: middle;
+  text-align: center;
+  touch-action: manipulation;
+  user-select: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -957,6 +956,9 @@ main {
   margin-top: clamp(28px, 4vw, 40px);
 }
 .prose {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: rgb(42 36 24 / 80%);
   max-width: 65ch;
 }
 .prose h2 {
@@ -979,7 +981,18 @@ main {
   padding-left: 1.25em;
   margin: 0.8em 0 0;
 }
+.prose ul {
+  list-style: disc;
+}
+.prose ul > li::marker {
+  color: rgb(42 36 24 / 50%);
+}
+.prose ol {
+  list-style: decimal;
+}
 .prose li {
+  margin-top: 0.5em;
+  padding-left: 0.375em;
   line-height: 1.55;
   margin-bottom: 0.4em;
 }

@@ -9,7 +9,6 @@ FROM deps AS build
 COPY website/astro.config.ts website/tsconfig.json ./
 COPY website/src ./src
 COPY website/public ./public
-COPY website/vendor ./vendor
 COPY content/career.json content/views.json content/work.yaml /app/content/
 RUN npm run build
 
