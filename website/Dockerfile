@@ -10,6 +10,7 @@ COPY website/astro.config.ts website/tsconfig.json ./
 COPY website/src ./src
 COPY website/public ./public
 COPY content/career.json content/views.json content/work.yaml /app/content/
+COPY resume/selection.mjs /app/resume/
 RUN npm run build
 
 FROM nginx:stable-alpine AS deploy

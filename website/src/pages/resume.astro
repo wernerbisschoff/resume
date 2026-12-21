@@ -2,6 +2,7 @@
 import Layout from '~/layouts/Layout.astro';
 import fs from 'node:fs';
 import { CONTACT_INFO } from '~/config/contact';
+import { select, selectHighlights } from '../../../resume/selection.mjs';
 
 const metadata = {
   title: 'Werner Bisschoff — Resume',
@@ -100,29 +101,10 @@ const views = JSON.parse(fs.readFileSync('../content/views.json', 'utf-8')) as {
 const view = views.website;
 const P = career.person;
 
-function select<T extends { id: string }>(entries: T[], ids: string[], label: string): T[] {
-  return ids.map((id) => {
-    const entry = entries.find((item) => item.id === id);
-    if (!entry) throw new Error(`${label}: unknown id "${id}"`);
-    return entry;
-  });
-}
-
 const employment = select(career.employment, view.employment, 'website employment');
 const independent = select(career.independent, view.independent, 'website independent');
 const skillGroups = select(career.skills, view.skills, 'website skills');
 const education = career.education[0];
-
-function selectedHighlights(entry: { id: string; highlights: Highlight[] }, ids: string[] = []): string[] {
-  const seen = new Set<string>();
-  return ids.map((id) => {
-    if (seen.has(id)) throw new Error(`highlights for ${entry.id}: duplicate highlight id "${id}"`);
-    seen.add(id);
-    const highlight = entry.highlights.find((item) => item.id === id);
-    if (!highlight) throw new Error(`highlights for ${entry.id}: unknown highlight id "${id}"`);
-    return highlight.text;
-  });
-}
 
 function employmentLabel(entry: EmploymentEntry): string {
   return entry.kind === 'contract' ? 'Contract' : 'Employment';
@@ -186,8 +168,8 @@ function employmentLabel(entry: EmploymentEntry): string {
                 </p>
                 <p class="cv-entry__type">{employmentLabel(entry)}</p>
                 <ul>
-                  {selectedHighlights(entry, view.highlights[entry.id]).map((item) => (
-                    <li>{item}</li>
+                  {selectHighlights(entry, view.highlights[entry.id]).map((item) => (
+                    <li>{item.text}</li>
                   ))}
                 </ul>
               </article>
@@ -215,8 +197,8 @@ function employmentLabel(entry: EmploymentEntry): string {
                 <p class="cv-entry__role">{entry.role}</p>
                 <p class="cv-entry__status">{entry.status_note}</p>
                 <ul>
-                  {selectedHighlights(entry, view.highlightsIndependent[entry.id]).map((item) => (
-                    <li>{item}</li>
+                  {selectHighlights(entry, view.highlightsIndependent[entry.id]).map((item) => (
+                    <li>{item.text}</li>
                   ))}
                 </ul>
                 {entry.url && (

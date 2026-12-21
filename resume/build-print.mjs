@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { select, selectHighlights } from "./selection.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -11,25 +12,6 @@ function load(rel) {
   } catch (error) {
     throw new Error(`Cannot load ${rel}: ${error.message}`);
   }
-}
-
-function select(entries, ids, label) {
-  return ids.map((id) => {
-    const entry = entries.find((item) => item.id === id);
-    if (!entry) throw new Error(`${label}: unknown id "${id}"`);
-    return entry;
-  });
-}
-
-function selectHighlights(entry, ids) {
-  const seen = new Set();
-  return ids.map((id) => {
-    if (seen.has(id)) throw new Error(`highlights for ${entry.id}: duplicate highlight id "${id}"`);
-    seen.add(id);
-    const highlight = entry.highlights.find((item) => item.id === id);
-    if (!highlight) throw new Error(`highlights for ${entry.id}: unknown highlight id "${id}"`);
-    return highlight;
-  });
 }
 
 const highlightBullets = (entry, ids) =>

@@ -16,6 +16,7 @@ function buildPrint(mutateViews) {
     mkdirSync(path.join(sandbox, "resume"), { recursive: true });
     mkdirSync(path.join(sandbox, "content"), { recursive: true });
     copyFileSync(path.join(ROOT, "resume/build-print.mjs"), path.join(sandbox, "resume/build-print.mjs"));
+    copyFileSync(path.join(ROOT, "resume/selection.mjs"), path.join(sandbox, "resume/selection.mjs"));
     copyFileSync(path.join(ROOT, "content/career.json"), path.join(sandbox, "content/career.json"));
     const mutated = JSON.parse(JSON.stringify(views));
     mutateViews?.(mutated);
@@ -160,7 +161,7 @@ test("website resume honors highlight order and rejects invalid highlight ids", 
     }
   };
   try {
-    for (const file of ["content/career.json", "content/work.yaml", "website/src", "website/public",
+    for (const file of ["resume/selection.mjs", "content/career.json", "content/work.yaml", "website/src", "website/public",
       "website/package.json", "website/astro.config.ts", "website/tsconfig.json"]) {
       cpSync(path.join(ROOT, file), path.join(sandbox, file), { recursive: true });
     }
