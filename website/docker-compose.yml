@@ -1,6 +1,8 @@
 services:
   astrowind:
-    build: .
+    build:
+      context: ..
+      dockerfile: website/Dockerfile
     container_name: astrowind
     ports:
       - 8080:8080

@@ -1,17 +1,20 @@
 FROM node:lts AS base
-WORKDIR /app
+WORKDIR /app/website
 
 FROM base AS deps
-COPY package*.json ./
+COPY website/package*.json ./
 RUN npm install
 
-FROM base AS build
-COPY --from=deps /app/node_modules ./node_modules
-COPY . .
+FROM deps AS build
+COPY website/astro.config.ts website/tsconfig.json ./
+COPY website/src ./src
+COPY website/public ./public
+COPY website/vendor ./vendor
+COPY content/career.json content/views.json content/work.yaml /app/content/
 RUN npm run build
 
 FROM nginx:stable-alpine AS deploy
-COPY --from=build /app/dist /usr/share/nginx/html
-COPY ./nginx/nginx.conf /etc/nginx/nginx.conf
+COPY --from=build /app/website/dist /usr/share/nginx/html
+COPY website/nginx/nginx.conf /etc/nginx/nginx.conf
 
 EXPOSE 8080

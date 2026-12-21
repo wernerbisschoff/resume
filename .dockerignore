@@ -1,0 +1,14 @@
+**
+!content/career.json
+!content/views.json
+!content/work.yaml
+!website/package.json
+!website/package-lock.json
+!website/astro.config.ts
+!website/tsconfig.json
+!website/nginx/nginx.conf
+!website/src/**
+!website/public/**
+!website/vendor/**
+**/.env*
+**/*.af
