@@ -14,7 +14,7 @@ https://werner.bisschoff.dev/contact — Contact information
 Werner Bisschoff is a software engineer based in Cape Town, South Africa, with a B.Eng. in Computer and Electronic Engineering from North-West University. His work spans backend systems, embedded firmware and developer tooling, with an emphasis on verification, testing and performance investigation. He is the author of DeviaTDD and is developing Buildbard.
 
 ## Expertise
-- Languages: C/C++, Python, Elixir/OTP, SQL, Bash, JavaScript, React, Phoenix
+- Languages & frameworks: C/C++, Python, Elixir/OTP, SQL, Bash, JavaScript, React, Phoenix
 - Embedded and protocols: FreeRTOS, ESP32 / ESP-IDF, I2C, UART, SPI, BLE (NimBLE), NFC APDU (ISO 14443-4), Cap'n Proto, hardware-in-the-loop testing
 - Systems and infrastructure: Linux, Docker, PostgreSQL, Pulumi, AWS, CI/CD, Ecto.Multi, Oban, Inngest, PayloadCMS, ERPNext / Frappe
 - Engineering practice: test-driven development, acceptance-test-driven development, spec-driven development, performance profiling (perf, flamegraphs), hardware mocks and simulators, test automation (pytest), technical writing

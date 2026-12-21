@@ -21,6 +21,20 @@ function select(entries, ids, label) {
   });
 }
 
+function selectHighlights(entry, ids) {
+  const seen = new Set();
+  return ids.map((id) => {
+    if (seen.has(id)) throw new Error(`highlights for ${entry.id}: duplicate highlight id "${id}"`);
+    seen.add(id);
+    const highlight = entry.highlights.find((item) => item.id === id);
+    if (!highlight) throw new Error(`highlights for ${entry.id}: unknown highlight id "${id}"`);
+    return highlight;
+  });
+}
+
+const highlightBullets = (entry, ids) =>
+  selectHighlights(entry, ids).map((h) => `<li>${esc(h.text)}</li>`).join("");
+
 const career = load("content/career.json");
 const views = load("content/views.json");
 const P = career.person;
@@ -47,10 +61,7 @@ function kindLabel(entry) {
 }
 
 function profEmployment(entry, ids) {
-  const bullets = entry.highlights
-    .filter((h) => ids.includes(h.id))
-    .map((h) => `<li>${esc(h.text)}</li>`)
-    .join("");
+  const bullets = highlightBullets(entry, ids);
   const type = kindLabel(entry);
   const typeHtml = type === "Employment" ? "" : `<p class="p-type">${esc(type)}</p>`;
   return `<div class="p-entry">
@@ -65,15 +76,12 @@ function profEmployment(entry, ids) {
 }
 
 function profIndependent(entry, ids) {
-  const bullets = entry.highlights
-    .filter((h) => ids.includes(h.id))
-    .map((h) => `<li>${esc(h.text)}</li>`)
-    .join("");
-  const dates = entry.start_label ? `${entry.start_label} – ${entry.end_label}` : "In development";
+  const bullets = highlightBullets(entry, ids);
+  const dates = entry.start_label ? `<span class="p-dates">${esc(entry.start_label)} – ${esc(entry.end_label)}</span>` : "";
   return `<div class="p-entry">
   <div class="p-entry-head">
     <p class="p-role">${esc(entry.name)} · ${esc(entry.role)}</p>
-    <span class="p-dates">${esc(dates)}</span>
+    ${dates}
   </div>
   <p class="p-type">${esc(entry.category_label)}${entry.url ? ` · ${esc(entry.url.replace(/^https:\/\//, ""))}` : ""}</p>
   <p class="p-org">${esc(entry.status_note)}</p>
@@ -97,11 +105,12 @@ function professionalHtml() {
     )
     .join("");
 
-  const writingHtml = career.writing
-    .map(
-      (note) => `<li>${esc(note.title)}<span>${esc(note.date_label)} · werner.bisschoff.dev/notes/${esc(note.id)}</span></li>`
-    )
-    .join("");
+  const writingSection = view.showWriting
+    ? `<section class="p-section">
+          <div class="p-section-title"><h2>Selected writing</h2><span>Preserved originals</span></div>
+          <ul class="p-writing">${career.writing.map((note) => `<li>${esc(note.title)}<span>${esc(note.date_label)} · werner.bisschoff.dev/notes/${esc(note.id)}</span></li>`).join("")}</ul>
+        </section>`
+    : "";
 
   return `<!doctype html>
 <html lang="en">
@@ -159,10 +168,7 @@ function professionalHtml() {
             .map((entry) => profIndependent(entry, view.highlightsIndependent[entry.id] || []))
             .join("\n")}
         </section>
-        <section class="p-section">
-          <div class="p-section-title"><h2>Selected writing</h2><span>Preserved originals</span></div>
-          <ul class="p-writing">${writingHtml}</ul>
-        </section>
+        ${writingSection}
       </div>
       <aside>
         <div class="p-aside-block">
@@ -195,10 +201,7 @@ function professionalHtml() {
 }
 
 function atsEmployment(entry, ids) {
-  const bullets = entry.highlights
-    .filter((h) => ids.includes(h.id))
-    .map((h) => `<li>${esc(h.text)}</li>`)
-    .join("");
+  const bullets = highlightBullets(entry, ids);
   return `<div class="ats-entry">
   <p class="ats-role">${esc(entry.role)}</p>
   <p class="ats-org"><strong>${esc(entry.organization)}</strong>${entry.organization_note ? ` (${esc(entry.organization_note)})` : ""} — ${esc(entry.location)} — ${esc(entry.start_label)} – ${esc(entry.end_label)} (${esc(kindLabel(entry))})</p>
@@ -207,14 +210,11 @@ function atsEmployment(entry, ids) {
 }
 
 function atsIndependent(entry, ids) {
-  const bullets = entry.highlights
-    .filter((h) => ids.includes(h.id))
-    .map((h) => `<li>${esc(h.text)}</li>`)
-    .join("");
-  const dates = entry.start_label ? `${entry.start_label} – ${entry.end_label}` : "In development";
+  const bullets = highlightBullets(entry, ids);
+  const dates = entry.start_label ? ` — ${esc(entry.start_label)} – ${esc(entry.end_label)}` : "";
   return `<div class="ats-entry">
   <p class="ats-role">${esc(entry.name)} — ${esc(entry.role)}</p>
-  <p class="ats-org">${esc(entry.category_label)} — ${esc(dates)}${entry.url ? ` — ${esc(entry.url.replace(/^https:\/\//, ""))}` : ""}</p>
+  <p class="ats-org">${esc(entry.category_label)}${dates}${entry.url ? ` — ${esc(entry.url.replace(/^https:\/\//, ""))}` : ""}</p>
   <p>${esc(entry.status_note)}</p>
   <ul>${bullets}</ul>
 </div>`;
@@ -239,9 +239,10 @@ function atsHtml() {
     .map((group) => `<p class="ats-skill"><strong>${esc(group.label)}:</strong> ${group.items.map(esc).join(", ")}</p>`)
     .join("\n");
 
-  const writingHtml = career.writing
-    .map((note) => `<li>${esc(note.title)} (${esc(note.date_label)})</li>`)
-    .join("");
+  const writingSection = view.showWriting
+    ? `<h2>Selected Writing</h2>
+    <ul>${career.writing.map((note) => `<li>${esc(note.title)} (${esc(note.date_label)})</li>`).join("")}</ul>`
+    : "";
 
   return `<!doctype html>
 <html lang="en">
@@ -278,8 +279,7 @@ function atsHtml() {
       <p>${esc(education.details[0])}</p>
     </div>
 
-    <h2>Selected Writing</h2>
-    <ul>${writingHtml}</ul>
+    ${writingSection}
   </article>
 </body>
 </html>

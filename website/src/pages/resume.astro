@@ -113,8 +113,15 @@ const independent = select(career.independent, view.independent, 'website indepe
 const skillGroups = select(career.skills, view.skills, 'website skills');
 const education = career.education[0];
 
-function selectedHighlights(entry: { highlights: Highlight[] }, ids: string[] = []): string[] {
-  return entry.highlights.filter((highlight) => ids.includes(highlight.id)).map((highlight) => highlight.text);
+function selectedHighlights(entry: { id: string; highlights: Highlight[] }, ids: string[] = []): string[] {
+  const seen = new Set<string>();
+  return ids.map((id) => {
+    if (seen.has(id)) throw new Error(`highlights for ${entry.id}: duplicate highlight id "${id}"`);
+    seen.add(id);
+    const highlight = entry.highlights.find((item) => item.id === id);
+    if (!highlight) throw new Error(`highlights for ${entry.id}: unknown highlight id "${id}"`);
+    return highlight.text;
+  });
 }
 
 function employmentLabel(entry: EmploymentEntry): string {

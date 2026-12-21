@@ -270,7 +270,7 @@
     {
       "id": "buildbard",
       "kind": "independent_project",
-      "category_label": "Independent project · in development",
+      "category_label": "Independent project",
       "name": "Buildbard",
       "role": "Author",
       "location": null,
@@ -368,7 +368,7 @@
   "skills": [
     {
       "id": "languages",
-      "label": "Languages",
+      "label": "Languages & frameworks",
       "items": ["C", "C++", "Python", "Elixir/OTP", "SQL", "Bash", "JavaScript", "React", "Phoenix"]
     },
     {
