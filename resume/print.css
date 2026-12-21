@@ -260,6 +260,7 @@ body.pdf-ats {
 .pdf-ats .ats-title { margin: 0 0 5pt; font-size: 11pt; font-weight: 700; }
 .pdf-ats .ats-contact { margin: 0 0 11pt; font-size: 9.5pt; line-height: 1.45; }
 .pdf-ats h2 {
+  break-after: avoid;
   margin: 12pt 0 5pt;
   padding: 0 0 2pt;
   border-bottom: 0.75pt solid #111;
