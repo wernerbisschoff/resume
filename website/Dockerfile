@@ -1,9 +1,9 @@
-FROM node:lts AS base
+FROM node:22 AS base
 WORKDIR /app/website
 
 FROM base AS deps
 COPY website/package*.json ./
-RUN npm install
+RUN npm ci
 
 FROM deps AS build
 COPY website/astro.config.ts website/tsconfig.json ./

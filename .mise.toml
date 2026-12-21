@@ -32,7 +32,7 @@ run = "node --check resume/build-print.mjs && python3 -m py_compile resume/expor
 
 [tasks.dev]
 description = "Start Astro website dev server"
-run = "cd website && pnpm dev"
+run = "cd website && npm run dev"
 
 [tasks.clean]
 description = "Remove generated resume artifacts"
@@ -40,7 +40,7 @@ run = "rm -rf build/cv"
 
 [tasks.setup]
 description = "Install all tools and dependencies for both projects"
-run = "mise install && pnpm --prefix website install && mise run hooks"
+run = "mise install && npm --prefix website ci && mise run hooks"
 
 [tasks.hooks]
 description = "Install git hooks from .githooks/ into repo hooks directory"
@@ -69,9 +69,9 @@ run = "mise tasks --no-header"
 # ──────────────────────────────────────────────
 
 [tasks.website-setup]
-description = "Install website dependencies (Node + pnpm)"
+description = "Install website dependencies (Node + npm)"
 dir = "website"
-run = "mise install && pnpm install"
+run = "mise install && npm ci"
 
 [tasks.website-check]
 description = "Run all website validation checks"

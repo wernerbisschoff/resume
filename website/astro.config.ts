@@ -4,8 +4,6 @@ import { fileURLToPath } from 'url';
 import { defineConfig } from 'astro/config';
 
 import sitemap from '@astrojs/sitemap';
-import mdx from '@astrojs/mdx';
-import icon from 'astro-icon';
 import compress from 'astro-compress';
 
 import { SITE } from './src/config/site';
@@ -22,24 +20,6 @@ export default defineConfig({
 
   integrations: [
     sitemap(),
-    mdx(),
-    icon({
-      include: {
-        tabler: ['*'],
-        'flat-color-icons': [
-          'template',
-          'gallery',
-          'approval',
-          'document',
-          'advertising',
-          'currency-exchange',
-          'voice-presentation',
-          'business-contact',
-          'database',
-        ],
-      },
-    }),
-
     compress({
       CSS: true,
       HTML: {

@@ -7,7 +7,7 @@ export async function getStaticPaths() {
   // returns every entry including draft: true.
   const posts = await getCollection('post', (entry) => import.meta.env.DEV || entry.data.draft !== true);
   return posts.map((post) => ({
-    params: { slug: post.id.replace(/\.mdx?$/, '') },
+    params: { slug: post.id.replace(/\.md$/, '') },
   }));
 }
 

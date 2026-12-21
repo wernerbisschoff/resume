@@ -146,17 +146,17 @@ Any static assets, like images, can be placed in the `public/` directory if they
 
 ### Commands
 
-All commands are run from the root of the project, from a terminal:
+Run these commands from `website/`:
 
-| Command          | Action                                             |
-| :--------------- | :------------------------------------------------- |
-| `pnpm install`   | Installs dependencies                              |
-| `pnpm dev`       | Starts local dev server at `localhost:4321`        |
-| `pnpm build`     | Build your production site to `./dist/`            |
-| `pnpm preview`   | Preview your build locally, before deploying       |
-| `pnpm check`     | Check your project for errors                      |
-| `pnpm fix`       | Run Eslint and format codes with Prettier          |
-| `pnpm astro ...` | Run CLI commands like `astro add`, `astro preview` |
+| Command              | Action                                         |
+| :------------------- | :--------------------------------------------- |
+| `npm ci`             | Install dependencies from the lockfile         |
+| `npm run dev`        | Start the local dev server at `localhost:4321` |
+| `npm run build`      | Build the production site in `./dist/`         |
+| `npm run preview`    | Preview the build locally                      |
+| `npm run check`      | Check the project for errors                   |
+| `npm run fix`        | Run ESLint and Prettier                        |
+| `npm run astro -- …` | Run Astro CLI commands                         |
 
 <br>
 
@@ -262,7 +262,7 @@ To customize Font families, Colors or more Elements refer to the following files
 You can create an optimized production build with:
 
 ```shell
-pnpm build
+npm run build
 ```
 
 Now, your website is ready to be deployed. All generated files are located at

@@ -4,30 +4,30 @@ opentofu = "1.11.5"
 
 [tasks]
 # === Dependency Management ===
-setup = "pnpm install && mise run hooks"
+setup = "npm ci && mise run hooks"
 
 # === Git Hooks (delegated to root) ===
 hooks = { description = "Install git hooks (delegated to repo root)", run = "cd .. && mise run hooks" }
 uninstall-hooks = { description = "Remove git hooks (delegated to repo root)", run = "cd .. && mise run uninstall-hooks" }
 
 # === Validation ===
-check = "pnpm check"
-check-astro = "pnpm check:astro"
-check-eslint = "pnpm check:eslint"
-check-prettier = "pnpm check:prettier"
-lint = "pnpm check:eslint"
+check = "npm run check"
+check-astro = "npm run check:astro"
+check-eslint = "npm run check:eslint"
+check-prettier = "npm run check:prettier"
+lint = "npm run check:eslint"
 
 # === Auto-Fix ===
-format = "pnpm fix:prettier"
-fix = "pnpm fix"
-fix-eslint = "pnpm fix:eslint"
-fix-prettier = "pnpm fix:prettier"
+format = "npm run fix:prettier"
+fix = "npm run fix"
+fix-eslint = "npm run fix:eslint"
+fix-prettier = "npm run fix:prettier"
 
 # === Build & Development ===
-build = "pnpm build"
-build-check = "pnpm build"
-dev = "pnpm astro dev --host 0.0.0.0"
-preview = "pnpm preview"
+build = "npm run build"
+build-check = "npm run build"
+dev = "npm run dev -- --host 0.0.0.0"
+preview = "npm run preview"
 
 # === Utility ===
 clean = "rm -rf dist .astro"
