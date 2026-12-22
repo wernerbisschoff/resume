@@ -35,7 +35,7 @@ const { language, textDirection } = I18N;
     <Analytics />
   </head>
 
-  <body class:list={['site-body', bodyClass]}>
+  <body class:list={['site-body', bodyClass, ...(chrome ? ['trail-page'] : [])]}>
     {
       chrome && (
         <a class="skip-link" href="#main">

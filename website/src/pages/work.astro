@@ -81,7 +81,12 @@ const tierLabel = (entry: WorkEntry) =>
 
   {
     work.map((study) => (
-      <article class="study" id={`study-${study.id}`}>
+      <article
+        class="study"
+        id={`study-${study.id}`}
+        data-trail-tile
+        data-trail-state={study.tier === 'lead' ? 'decided' : undefined}
+      >
         {study.id === 'gremoire-community-wiki' && <span id="study-kintree-crdt-architecture" aria-hidden="true" />}
         <div class="page-cover">
           <header class="wrap study-header">
@@ -91,7 +96,6 @@ const tierLabel = (entry: WorkEntry) =>
             <h2>{study.title}</h2>
           </header>
         </div>
-
         <div class="wrap study-layout">
           <div class="study-main">
             {study.problem && (

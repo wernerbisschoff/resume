@@ -3570,3 +3570,143 @@ main {
 .hidden {
   display: none !important;
 }
+
+/* ---------- Catacomb Trail (all chrome pages + Buildbard tokens) ---------- */
+/* Spec: docs/catacomb-trail-design-spec.md. Scoped to .trail-page (added by
+   Layout to every chrome page) and .trail-brand (Buildbard tokens only).
+   Existing section order, copy and card layouts are preserved. */
+.trail-page {
+  --trail-ground: #161d1a;
+  --trail-ground-2: #202923;
+  --trail-tile: #222d27;
+  --trail-tile-open: #28352d;
+  --trail-bone: #ece5d3;
+  --trail-bone-dim: #c9c0aa;
+  --trail-route: #7fb3a3;
+  --trail-decided: #d29a45;
+  --trail-focus: #ffd88a;
+  --paper: var(--trail-ground);
+  --paper-2: var(--trail-ground-2);
+  --ink: var(--trail-bone);
+  --ink-soft: var(--trail-bone-dim);
+  --muted: var(--trail-bone-dim);
+  --charcoal: var(--trail-ground-2);
+  --clay: var(--trail-ground-2);
+  --rule: #3c4a41;
+  --rule-strong: #5a6d61;
+  --copper: var(--trail-route);
+  --copper-dark: #b7dccc;
+  background: linear-gradient(var(--trail-ground), var(--trail-ground-2));
+}
+html:has(body.trail-page) {
+  background: var(--trail-ground, #161d1a);
+}
+.trail-page::selection {
+  background: var(--trail-decided);
+  color: var(--trail-ground);
+}
+.trail-page :focus-visible {
+  outline: 3px solid var(--trail-focus);
+  outline-offset: 3px;
+}
+.trail-page .btn--primary:hover {
+  color: var(--trail-ground);
+  background: var(--trail-route);
+  border-color: var(--trail-route);
+}
+.trail-page .home-contact-band .eyebrow,
+.trail-page .home-contact-band .text-link {
+  color: var(--trail-route);
+}
+.trail-page .home-contact-band .btn--primary {
+  color: var(--trail-ground);
+  background: var(--trail-bone);
+  border-color: var(--trail-bone);
+}
+.trail-page .home-contact-band .btn--primary:hover {
+  color: var(--trail-ground);
+  background: var(--trail-route);
+  border-color: var(--trail-route);
+}
+/* Contact band + footer use --paper as light text on --charcoal; the trail
+   remap flips both, so pin those surfaces to bone explicitly. */
+.trail-page .home-contact-band,
+.trail-page .site-footer {
+  color: var(--trail-bone);
+}
+.trail-page .home-contact-band h2,
+.trail-page .site-footer__name,
+.trail-page .site-footer .footer-links a,
+.trail-page .home-contact-band .btn:not(.btn--primary) {
+  color: var(--trail-bone);
+}
+.trail-page .home-contact-band .btn:not(.btn--primary) {
+  border-color: var(--rule-strong);
+}
+.trail-page .home-contact-band .btn:not(.btn--primary):hover {
+  color: var(--trail-bone);
+  border-color: var(--trail-bone);
+}
+.trail-page .home-contact-band .text-link:hover {
+  color: var(--trail-bone);
+}
+.trail-page .home-contact-band :focus-visible {
+  outline-color: var(--trail-focus);
+}
+/* .prose hardcodes dark-brown body text for the light theme. */
+.trail-page .prose {
+  color: var(--trail-bone-dim);
+}
+.trail-page .prose ul > li::marker {
+  color: var(--trail-route);
+}
+[data-trail-tile] {
+  border-left: 3px solid var(--trail-route);
+}
+[data-trail-tile][data-trail-state='decided'] {
+  border-left-color: var(--trail-decided);
+}
+/* Buildbard: trail tokens only — logo, tagline and facts stay as they are. */
+.buildbard-page.trail-brand {
+  --petrol: #202923;
+  --gold: #d29a45;
+  --cb-dark-muted: #c9c0aa;
+}
+.buildbard-page.trail-brand .buildbard-hero__card {
+  background: #222d27;
+  border-color: #3c4a41;
+}
+.buildbard-page.trail-brand .buildbard-facts {
+  border-top-color: #3c4a41;
+}
+.buildbard-page.trail-brand .buildbard-facts div {
+  border-bottom-color: #3c4a41;
+}
+.buildbard-page.trail-brand .buildbard-status__list {
+  border-left: 2px solid #3c4a41;
+  padding-left: 20px;
+}
+.buildbard-page.trail-brand .buildbard-status__list li::before {
+  left: -25px;
+  top: 0.42em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7fb3a3;
+}
+@media print {
+  body.trail-page {
+    --paper: #fff;
+    --paper-2: #fff;
+    --ink: #111;
+    --ink-soft: #333;
+    --muted: #555;
+    --clay: #fff;
+    --charcoal: #fff;
+    background: #fff;
+  }
+  [data-trail-tile] {
+    border-left: 0;
+    background: transparent !important;
+  }
+}
