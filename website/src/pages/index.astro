@@ -51,7 +51,7 @@ const work = yaml.load(fs.readFileSync('../content/work.yaml', 'utf-8')) as Arra
         </div>
       </div>
 
-      <aside class="home-hero__now" id="tile-currently" data-trail-tile aria-labelledby="now-title">
+      <aside class="home-hero__now" data-trail-tile aria-labelledby="now-title">
         <p class="eyebrow" id="now-title">Currently</p>
         <ul>
           <li>
@@ -89,8 +89,8 @@ const work = yaml.load(fs.readFileSync('../content/work.yaml', 'utf-8')) as Arra
         work
           .filter((study) => study.tier === 'lead')
           .map((study) => (
-            <article class="home-work-feature" id={`tile-${study.id}`} data-trail-tile data-trail-state="decided">
-              <p class="eyebrow">{study.category}</p>
+            <article class="home-work-feature" data-trail-tile data-trail-state="decided">
+              <p class="eyebrow">{study.category} · Lead study</p>
               <h3>
                 <a href={`/work#study-${study.id}`}>{study.title}</a>
               </h3>
@@ -105,7 +105,7 @@ const work = yaml.load(fs.readFileSync('../content/work.yaml', 'utf-8')) as Arra
   </section>
 
   <div class="home-notes-band">
-    <section class="wrap home-notes" id="tile-notes" data-trail-tile aria-labelledby="notes-title">
+    <section class="wrap home-notes" data-trail-tile aria-labelledby="notes-title">
       <div class="section-head">
         <div class="section-head__title">
           <span class="section-head__index" aria-hidden="true">02</span>
@@ -142,7 +142,7 @@ const work = yaml.load(fs.readFileSync('../content/work.yaml', 'utf-8')) as Arra
   </div>
 
   <div class="home-contact-band">
-    <section class="wrap home-contact" id="tile-contact" data-trail-tile aria-labelledby="contact-title">
+    <section class="wrap home-contact" data-trail-tile aria-labelledby="contact-title">
       <div class="home-contact__copy">
         <p class="eyebrow">
           <span class="home-contact__num" aria-hidden="true">03</span> Contact

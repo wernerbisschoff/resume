@@ -25,18 +25,15 @@ Reuse the site’s existing font variables; do not add webfonts for this directi
 | --- | --- | --- |
 | `--trail-ground` | `#161d1a` | Page ground (top) |
 | `--trail-ground-2` | `#202923` | Page ground (bottom) |
-| `--trail-tile` | `#222d27` | Unrevealed tile |
-| `--trail-tile-open` | `#28352d` | Revealed tile |
 | `--trail-bone` | `#ece5d3` | Primary text |
 | `--trail-bone-dim` | `#c9c0aa` | Secondary text |
-| `--trail-line` | `#3c4a41` | Borders, route base |
 | `--trail-route` | `#7fb3a3` | Route, in-progress/unmapped nodes, waypoint labels |
-| `--trail-decided` | `#d29a45` | Kept decisions only: decided nodes, waypoint labels, revealed index entries |
-| `--trail-focus` | `#ffd88a` | Focus outline and current-tile outline |
+| `--trail-decided` | `#d29a45` | Lead case studies (decided border), paired with visible tier text |
+| `--trail-focus` | `#ffd88a` | Focus outline |
 
 Colour rules:
 
-- Ochre is reserved for decisions that are kept and for focus/current state. It is never decoration.
+- Ochre marks lead case studies and text selection; lead tiles also carry visible tier text, so state is never colour alone.
 - Verdigris marks the route and work in progress.
 - State is always carried by text (“Decision kept”, “Next step”, “Open route”), never colour alone.
 - Before shipping, verify every text/background pairing meets WCAG AA; adjust bone-dim or tile values if it fails.
@@ -47,23 +44,21 @@ Use the existing site stacks in `website/src/assets/styles/site.css`:
 
 - Display: `--font-display` (Lora, Georgia, serif) — trailhead title and tile headings.
 - Body: `--font-body` (IBM Plex Sans) — tile body, next-step line, footer.
-- Labels: `--font-mono` (DM Mono) — eyebrows, waypoint labels, progress status, tile toggle context.
+- Labels: `--font-mono` (DM Mono) — eyebrows and waypoint labels.
 
 Scale (from the tightened prototype):
 
-- Trailhead H1: `clamp(2.5rem, 6vw, 4.4rem)`, max-width `13ch`, tight line-height.
-- Tile H2: `clamp(1.7rem, 3vw, 2.3rem)`.
-- Waypoint label: mono, `0.76rem`, uppercase, `letter-spacing: 0.12em`.
+- Trailhead H1: existing `.home-hero h1` scale (`clamp(2.65rem, 6.4vw, 5rem)`, max-width `15ch`).
+- Tile headings: existing component scales (no trail-specific type sizes).
+- Waypoint label: existing `.eyebrow` (mono, `0.72rem`, `letter-spacing: 0.085em`).
 - Body copy: inherited site size/line-height; secondary copy uses bone-dim.
 
 ## 4. Layout
 
-- Trail column: centred, `min(920px, 100% - 2rem)`; wider site sections (notes list, contact band) may keep the existing `--content` measure.
-- Route: a 3px vertical line at `left: 0.85rem`, gradient from decided ochre to route verdigris, inside a `padding-left: 2.4rem` trail; nodes are 1.15rem circles offset into that gutter.
-- Tiles: existing site card layouts with a 3px verdigris route border on the left; decided entries use ochre.
-- Header spacing is compact: trailhead padding about `2.75rem` top, `1.5rem` bottom; tile gap about 1rem.
-- Homepage index (“whole map”): removed at Werner's request; no index box on the homepage.
-- Breakpoints: index collapses at 640px; trail gutter shrinks to `1.8rem` (node offset `-1.62rem`) at 560px.
+- Measure: existing `.wrap` (`--content` + gutters) on all pages; no separate trail column.
+- Route: 3px verdigris left border on tiles (6px ochre for lead/decided tiles, which also carry visible tier text); work-page tiles are indented to the content column edge.
+- Tiles: existing site card layouts with the route border above.
+- Homepage index box: removed at Werner's request.
 
 ## 5. Interaction
 
@@ -78,8 +73,8 @@ Canonical facts stay in `content/career.json`, editorial selection in `content/v
 
 Phase 1 (scope of first implementation, decided 22 Dec 2026):
 
-- `website/src/pages/index.astro` — preserve the existing section order and copy: hero becomes the trailhead with “Currently” as the opening waypoints; lead studies only become tiles, in `work.yaml` order; notes and contact remain the final stretch and map exit. Supporting entries stay on `/work` only.
-- `website/src/pages/work.astro` — each study is a tile; index anchors land on the matching tile; waypoint label carries category/status from `work.yaml`.
+- `website/src/pages/index.astro` — preserve the existing section order and copy: hero becomes the trailhead with “Currently” as the opening waypoints; Currently, lead-study cards, notes and contact carry tile borders (studies in `work.yaml` order); notes and contact remain the final stretch and map exit. Supporting entries stay on `/work` only.
+- `website/src/pages/work.astro` — each study is a tile; index anchors land on the matching tile; category in crumbs plus a visible tier label in the header.
 - `website/src/pages/buildbard.astro` — tokens only: trail colours and waypoint styling, while keeping the existing Buildbard logo, tagline (“Specify. Build. Verify. Learn.”), and honest current-state facts (“design + runnable example; no runner yet”) unchanged. Its existing dark theme (`theme-buildbard`) converges on the tokens above rather than inventing a second dark scheme.
 
 All chrome pages are styled (scope superseded 22 Dec 2026 at Werner's request): resume/CV web page, notes/blog, contact, category/tag listings, and 404 included, via the `Layout.astro` default. PDF print output unchanged. Buildbard (`chrome={false}`) keeps its token-only treatment.
@@ -97,7 +92,7 @@ Existing positioning decisions remain governed by `docs/content-direction-propos
 
 Decisions resolved 22 Dec 2026:
 
-1. Scope: core pages only — homepage, work, and Buildbard. Resume, blog body, notes, and contact form stay unchanged in phase 1.
+1. Scope: core pages only — homepage, work, and Buildbard. Resume, blog body, notes, and contact form stay unchanged in phase 1 (superseded by decision 5).
 2. Homepage tile order: preserve existing sections and copy (trailhead + Currently, lead studies, notes, contact).
 3. Buildbard: converge tokens only; keep logo, tagline, and facts as they are.
 4. Interaction: no tile hiding/revealing (Werner, 22 Dec 2026) — tiles are static and always visible.
@@ -115,7 +110,7 @@ Decisions resolved 22 Dec 2026:
 - No JavaScript needed: all tile content readable; index anchors land on tiles.
 - Keyboard-only: logical order through index and links; focus always visible.
 - No reveal/fold controls exist; nothing is hidden at any viewport.
-- Reduced motion: no smooth scrolling or view-transition surprises.
+- Reduced motion: no new motion added by the trail theme; pre-existing site handling unchanged.
 - Desktop and mobile screenshots inspected; no equal-weight clutter, route never overlaps text.
-- Contrast measured for bone/bone-dim on both grounds and both tile colours.
+- Contrast measured for bone/bone-dim on both grounds, form-status colours, and print resets.
 - `mise run website-check` passes. If implementation touches `content/career.json` or `content/views.json`, also run `mise run resume-pdf` and visually check both PDFs per `AGENTS.md`.

@@ -3578,8 +3578,6 @@ main {
 .trail-page {
   --trail-ground: #161d1a;
   --trail-ground-2: #202923;
-  --trail-tile: #222d27;
-  --trail-tile-open: #28352d;
   --trail-bone: #ece5d3;
   --trail-bone-dim: #c9c0aa;
   --trail-route: #7fb3a3;
@@ -3596,6 +3594,7 @@ main {
   --rule-strong: #5a6d61;
   --copper: var(--trail-route);
   --copper-dark: #b7dccc;
+  color-scheme: dark;
   background: linear-gradient(var(--trail-ground), var(--trail-ground-2));
 }
 html:has(body.trail-page) {
@@ -3608,6 +3607,9 @@ html:has(body.trail-page) {
 .trail-page :focus-visible {
   outline: 3px solid var(--trail-focus);
   outline-offset: 3px;
+}
+.trail-page .site-main:focus {
+  outline: none;
 }
 .trail-page .btn--primary:hover {
   color: var(--trail-ground);
@@ -3622,11 +3624,6 @@ html:has(body.trail-page) {
   color: var(--trail-ground);
   background: var(--trail-bone);
   border-color: var(--trail-bone);
-}
-.trail-page .home-contact-band .btn--primary:hover {
-  color: var(--trail-ground);
-  background: var(--trail-route);
-  border-color: var(--trail-route);
 }
 /* Contact band + footer use --paper as light text on --charcoal; the trail
    remap flips both, so pin those surfaces to bone explicitly. */
@@ -3650,9 +3647,6 @@ html:has(body.trail-page) {
 .trail-page .home-contact-band .text-link:hover {
   color: var(--trail-bone);
 }
-.trail-page .home-contact-band :focus-visible {
-  outline-color: var(--trail-focus);
-}
 /* .prose hardcodes dark-brown body text for the light theme. */
 .trail-page .prose {
   color: var(--trail-bone-dim);
@@ -3660,11 +3654,24 @@ html:has(body.trail-page) {
 .trail-page .prose ul > li::marker {
   color: var(--trail-route);
 }
-[data-trail-tile] {
+/* Contact form status colours are hardcoded dark for the light theme. */
+.trail-page .form-status.is-error {
+  border-left-color: #dd7f66;
+  color: #f3a693;
+}
+.trail-page .form-status.is-success {
+  border-left-color: #7fae5f;
+  color: #b7dba0;
+}
+.trail-page [data-trail-tile] {
   border-left: 3px solid var(--trail-route);
 }
-[data-trail-tile][data-trail-state='decided'] {
+.trail-page [data-trail-tile][data-trail-state='decided'] {
   border-left-color: var(--trail-decided);
+  border-left-width: 6px;
+}
+.trail-page .study[data-trail-tile] {
+  margin-left: max(var(--gutter), calc((100vw - var(--content)) / 2));
 }
 /* Buildbard: trail tokens only — logo, tagline and facts stay as they are. */
 .buildbard-page.trail-brand {
@@ -3694,8 +3701,26 @@ html:has(body.trail-page) {
   border-radius: 50%;
   background: #7fb3a3;
 }
+.buildbard-page.trail-brand :focus-visible {
+  outline-color: #7a4d08;
+}
+.buildbard-page.trail-brand .buildbard-hero :focus-visible,
+.buildbard-page.trail-brand .buildbard-footer :focus-visible {
+  outline-color: #d29a45;
+}
 @media print {
+  html:has(body.trail-page) {
+    background: #fff;
+  }
   body.trail-page {
+    color-scheme: light;
+    --trail-ground: #fff;
+    --trail-ground-2: #fff;
+    --trail-bone: #111;
+    --trail-bone-dim: #333;
+    --trail-route: #954323;
+    --trail-decided: #76351b;
+    --trail-focus: #111;
     --paper: #fff;
     --paper-2: #fff;
     --ink: #111;
@@ -3703,10 +3728,26 @@ html:has(body.trail-page) {
     --muted: #555;
     --clay: #fff;
     --charcoal: #fff;
+    --copper: #954323;
+    --copper-dark: #76351b;
     background: #fff;
   }
-  [data-trail-tile] {
+  .trail-page .home-contact-band p:not(.eyebrow) {
+    color: #111;
+  }
+  .trail-page .form-status.is-error {
+    border-left-color: #8a2a1a;
+    color: #6f2014;
+  }
+  .trail-page .form-status.is-success {
+    border-left-color: #4a6e2a;
+    color: #334d1c;
+  }
+  .trail-page [data-trail-tile] {
     border-left: 0;
     background: transparent !important;
+  }
+  .trail-page .study[data-trail-tile] {
+    margin-left: 0;
   }
 }
