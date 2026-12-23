@@ -63,7 +63,7 @@ export const getPersonSchema = (): object => ({
   name: CONTACT_INFO.name,
   givenName: 'Werner',
   familyName: 'Bisschoff',
-  alternateName: ['W. Bisschoff', 'Werner Bisschof'],
+  alternateName: ['W. Bisschoff'],
   jobTitle: CONTACT_INFO.jobTitle,
   description:
     `${CONTACT_INFO.name} is a software engineer based in ${CONTACT_INFO.location}, ` +
@@ -313,7 +313,6 @@ export const getKnowledgeGraph = (): object => ({
     getOccupationSchema(),
     getAlumniSchema(),
     getCredentialSchema(),
-    getFaqSchema(),
   ],
 });
 

@@ -19,7 +19,9 @@ export default defineConfig({
   trailingSlash: SITE.trailingSlash ? 'always' : 'never',
 
   integrations: [
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.includes('/blog') && !page.includes('/tag/'),
+    }),
     compress({
       CSS: true,
       HTML: {

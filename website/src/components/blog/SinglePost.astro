@@ -11,9 +11,26 @@ const { post } = Astro.props;
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const personId = `${CONTACT_INFO.siteUrl}#person`;
+const postUrl = `${CONTACT_INFO.siteUrl}${getPermalink(post.permalink, 'post')}`;
+const blogPostingSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.excerpt || '',
+  datePublished: post.publishDate.toISOString(),
+  dateModified: (post.updateDate || post.publishDate).toISOString(),
+  author: { '@id': personId },
+  publisher: { '@id': personId },
+  mainEntityOfPage: postUrl,
+  url: postUrl,
+  inLanguage: 'en',
+};
 ---
 
 <article class="note-article">
+  <script type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)} />
   <div class="page-cover">
     <header class="wrap note-header">
       <p class="study-crumbs">

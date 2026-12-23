@@ -1,5 +1,5 @@
 # Sitemap for LLMs
-# Last updated: 19 December 2026
+# Last updated: 22 December 2026
 # Factual summary of Werner Bisschoff's public site for AI search engines.
 
 ## Site Overview
