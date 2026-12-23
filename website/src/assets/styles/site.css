@@ -3701,13 +3701,6 @@ html:has(body.trail-page) {
   border-radius: 50%;
   background: #7fb3a3;
 }
-.buildbard-page.trail-brand :focus-visible {
-  outline-color: #7a4d08;
-}
-.buildbard-page.trail-brand .buildbard-hero :focus-visible,
-.buildbard-page.trail-brand .buildbard-footer :focus-visible {
-  outline-color: #d29a45;
-}
 @media print {
   html:has(body.trail-page) {
     background: #fff;

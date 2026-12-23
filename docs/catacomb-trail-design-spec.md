@@ -75,9 +75,9 @@ Phase 1 (scope of first implementation, decided 22 Dec 2026):
 
 - `website/src/pages/index.astro` — preserve the existing section order and copy: hero becomes the trailhead with “Currently” as the opening waypoints; Currently, lead-study cards, notes and contact carry tile borders (studies in `work.yaml` order); notes and contact remain the final stretch and map exit. Supporting entries stay on `/work` only.
 - `website/src/pages/work.astro` — each study is a tile; index anchors land on the matching tile; category in crumbs plus a visible tier label in the header.
-- `website/src/pages/buildbard.astro` — tokens only: trail colours and waypoint styling, while keeping the existing Buildbard logo, tagline (“Specify. Build. Verify. Learn.”), and honest current-state facts (“design + runnable example; no runner yet”) unchanged. Its existing dark theme (`theme-buildbard`) converges on the tokens above rather than inventing a second dark scheme.
+- `website/src/pages/buildbard.astro` — fully trail-themed dark page: trail colours, waypoint styling, and the dark-background logo, while keeping the existing Buildbard logo, tagline (“Specify. Build. Verify. Learn.”), and honest current-state facts (“design + runnable example; no runner yet”) unchanged. Its existing dark theme (`theme-buildbard`) converges on the tokens above rather than inventing a second dark scheme.
 
-All chrome pages are styled (scope superseded 22 Dec 2026 at Werner's request): resume/CV web page, notes/blog, contact, category/tag listings, and 404 included, via the `Layout.astro` default. PDF print output unchanged. Buildbard (`chrome={false}`) keeps its token-only treatment.
+All chrome pages are styled (scope superseded 22 Dec 2026 at Werner's request): resume/CV web page, notes/blog, contact, category/tag listings, and 404 included, via the `Layout.astro` default. PDF print output unchanged. Buildbard (`chrome={false}`) is fully dark with its dark-background logo.
 
 Implementation files: `website/src/assets/styles/site.css` (scoped `.trail-page` / `.trail-brand` rules)
 `website/src/layouts/Layout.astro` (trail default), `website/src/pages/index.astro`,
@@ -97,6 +97,7 @@ Decisions resolved 22 Dec 2026:
 3. Buildbard: converge tokens only; keep logo, tagline, and facts as they are.
 4. Interaction: no tile hiding/revealing (Werner, 22 Dec 2026) — tiles are static and always visible.
 5. Scope: all chrome pages styled, not only core pages (Werner, 22 Dec 2026); contrast verified AA-or-better on every page at desktop and mobile sizes, including the `--paper`-as-text band/footer surfaces and hardcoded `.prose` colour.
+6. Buildbard: fully dark mode (Werner, 22 Dec 2026) — `trail-page` added, dark-background logo swapped in, light-section focus override removed.
 
 ## 8. Accessibility and print
 
